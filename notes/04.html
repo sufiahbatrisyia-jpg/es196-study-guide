@@ -1,0 +1,273 @@
+<section id="c04-obj">
+<h2>Learning objectives</h2>
+<ul class="obj">
+<li>Recognise roller, pin (hinge), fixed and sliding-clamp supports and the reactions each provides.</li>
+<li>Decide whether a planar structure is statically determinate.</li>
+<li>Find support reactions of simply supported, overhanging and cantilever beams under point, uniform, triangular and inclined loads.</li>
+<li>Find reactions of structures with internal hinges by splitting them into parts.</li>
+</ul>
+</section>
+
+<section id="c04-idea">
+<h2>The big idea</h2>
+<div class="plain">
+<p><b>In plain words.</b> A support stops a structure moving in certain directions. Wherever it stops a movement, it must push back with a force (or a moment, if it stops rotation). Those push-backs are the <b>reactions</b>. Knowing which movements each support blocks tells you which unknown reactions to draw.</p>
+<p><b>Analogy.</b> A skateboard on the floor (roller) can roll sideways and tilt, but cannot sink into the floor: the floor pushes up only. A door hinge (pin) lets the door turn but holds it in place up/down and sideways. A shelf bracket screwed into the wall (fixed) stops everything, including the shelf tipping.</p>
+</div>
+<p class="bm"><b>BM:</b> Setiap pergerakan yang dihalang oleh penyokong = satu daya tindak balas (reaction) yang tidak diketahui. Roller = 1, pin = 2, fixed = 3.</p>
+</section>
+
+<section id="c04-sup">
+<h2>Types of supports</h2>
+<figure class="dg">
+<svg viewBox="0 0 640 230" role="img" aria-label="Roller, pin and fixed supports with their reactions">
+<rect width="640" height="230" class="bgp"/>
+<text x="40" y="24" class="d-t">Roller</text><text x="250" y="24" class="d-t">Pin (hinge)</text><text x="460" y="24" class="d-t">Fixed (built-in)</text>
+<path d="M30 90 H150" class="mem"/><use href="#roller" x="90" y="90" width="40" height="38"/>
+<path d="M90 185 V138" class="d-r" marker-end="url(#ag)"/><text x="98" y="180" class="d-tg">Ry</text>
+<text x="30" y="215" class="d-ts">1 unknown, ⟂ to rolling surface</text>
+<path d="M240 90 H360" class="mem"/><use href="#pin" x="300" y="90" width="40" height="34"/>
+<path d="M300 185 V134" class="d-r" marker-end="url(#ag)"/><text x="308" y="180" class="d-tg">Ry</text>
+<path d="M240 140 H286" class="d-r" marker-end="url(#ag)"/><text x="240" y="132" class="d-tg">Rx</text>
+<text x="240" y="215" class="d-ts">2 unknowns</text>
+<use href="#fixL" x="470" y="90" width="14" height="60"/><path d="M470 90 H600" class="mem"/>
+<path d="M440 150 V100" class="d-r" marker-end="url(#ag)"/><text x="418" y="170" class="d-tg">Ry</text>
+<path d="M420 90 H462" class="d-r" marker-end="url(#ag)" transform="translate(0,0)"/><text x="412" y="80" class="d-tg">Rx</text>
+<path d="M520 60 a26 26 0 1 0 0 60" class="d-m" marker-end="url(#ap)"/><text x="530" y="60" class="d-tp">M</text>
+<text x="440" y="215" class="d-ts">3 unknowns</text>
+</svg>
+<figcaption>Fig 4.1 Each blocked movement gives one unknown reaction.</figcaption>
+</figure>
+<div class="tblw"><table class="tbl">
+<thead><tr><th>Support</th><th>Blocks</th><th>Leaves free</th><th>Reactions (unknowns)</th></tr></thead>
+<tbody>
+<tr><td><b>Roller</b></td><td>movement normal to the rolling surface</td><td>movement along the surface, rotation</td><td>1: force ⟂ surface ($R_y$ on level ground)</td></tr>
+<tr><td><b>Pin / hinge</b></td><td>horizontal and vertical movement</td><td>rotation</td><td>2: $R_x$, $R_y$ (one force of unknown size and direction)</td></tr>
+<tr><td><b>Fixed / built-in</b></td><td>horizontal, vertical, rotation</td><td>nothing</td><td>3: $R_x$, $R_y$, $M$</td></tr>
+<tr><td><b>Fixed with free translation</b> (sliding clamp)</td><td>vertical movement, rotation</td><td>horizontal movement</td><td>2: $R_y$, $M$</td></tr>
+</tbody></table></div>
+<p>A roller on an <b>inclined</b> surface gives one reaction perpendicular to that surface: it has both $x$ and $y$ components, linked by the angle (see Example 4.5). Different books use different symbols; always read the support from what it blocks.</p>
+</section>
+
+<section id="c04-det">
+<h2>Statical determinacy</h2>
+<p>Each rigid member in a plane has 3 degrees of freedom, so it gives 3 equilibrium equations ($\sum F_x,\sum F_y,\sum M$).</p>
+<ul>
+<li><b>Statically determinate:</b> a stable structure whose reactions and internal forces can all be found from equilibrium alone. Number of independent equations = number of unknowns.</li>
+<li><b>Statically indeterminate:</b> stable, but there are more unknowns than independent equations; you would need deformations as well (not examined by equilibrium alone).</li>
+<li><b>Mechanism (unstable):</b> fewer unknowns than equations, or reactions arranged so they cannot stop a motion (e.g. all reactions parallel, or all passing through one point).</li>
+</ul>
+<div class="key">$$\text{For } n \text{ rigid parts joined by hinges:}\quad r=3n \Rightarrow \text{determinate (if stable)},\quad r>3n \Rightarrow \text{indeterminate},\quad r<3n\Rightarrow\text{mechanism}$$ where $r$ counts support reactions <b>plus</b> the 2 internal force components at each hinge connecting two parts.</div>
+<h3>Statically determinate beams (one rigid body, 3 unknowns)</h3>
+<div class="tblw"><table class="tbl">
+<thead><tr><th>Beam</th><th>Supports</th><th>Unknowns</th></tr></thead>
+<tbody>
+<tr><td>Simply supported</td><td>pin + roller at the ends</td><td>$x_A, y_A, y_B$ = 3</td></tr>
+<tr><td>Overhanging</td><td>pin + roller, beam continues past a support</td><td>$x_A, y_A, y_B$ = 3</td></tr>
+<tr><td>Cantilever</td><td>one fixed end, one free end</td><td>$x_A, y_A, m_A$ = 3</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="c04-method">
+<h2>The lecturer's procedure</h2>
+<ol class="steps">
+<li><b>Identify the types of supports</b> and how many unknowns each gives.</li>
+<li><b>Define the unknown reactions</b> ($x_A$, $y_A$, $y_B$, $m_A$…) and draw them in an assumed direction. A negative answer later just means the opposite direction.</li>
+<li><b>Resolve forces</b> into components along perpendicular axes (inclined loads, inclined rollers). Replace distributed loads by their resultants.</li>
+<li><b>Apply equilibrium</b> in the resolved directions: $\sum F_x=0$, $\sum F_y=0$, $\sum M_A=0$ (take moments about the pin so that two unknowns drop out).</li>
+<li>Solve the 3 equations for the 3 unknowns, then check with $\sum M_B=0$.</li>
+</ol>
+</section>
+
+<section id="c04-ex">
+<h2>Worked examples: beams (lecture W1-04, Examples #1–#8)</h2>
+<p>Beam AB of span $L$, pin at A, roller at B (Examples 1–6); cantilever fixed at A (Examples 7–8). Anticlockwise positive.</p>
+<figure class="dg">
+<svg viewBox="0 0 600 170" role="img" aria-label="Simply supported beam with point load F at distance a">
+<rect width="600" height="170" class="bgp"/>
+<path d="M80 80 H520" class="mem"/><use href="#pin" x="80" y="80" width="40" height="34"/><use href="#roller" x="520" y="80" width="40" height="38"/>
+<path d="M240 20 V74" class="d-f" marker-end="url(#ar)"/><text x="250" y="34" class="d-tr">F</text>
+<path d="M80 160 V122" class="d-r" marker-end="url(#ag)"/><text x="88" y="156" class="d-tg">yA</text>
+<path d="M30 130 H66" class="d-r" marker-end="url(#ag)"/><text x="22" y="124" class="d-tg">xA</text>
+<path d="M520 160 V126" class="d-r" marker-end="url(#ag)"/><text x="528" y="156" class="d-tg">yB</text>
+<path d="M80 52 H240" class="d-d" marker-start="url(#ab)" marker-end="url(#ab)"/><text x="152" y="46" class="d-tb">a</text>
+<text x="66" y="70" class="d-t">A</text><text x="530" y="70" class="d-t">B</text>
+<path d="M80 30 H520" class="d-d dash"/><text x="380" y="26" class="d-tb">L</text>
+</svg>
+<figcaption>Fig 4.2 Example #1: simply supported beam with a point load.</figcaption>
+</figure>
+
+<div class="ex" id="c04-e1"><h4>Example 4.1 (#1): one point load</h4>
+<div class="exq">Vertical load $F$ at distance $a$ from A. Find the reactions.</div>
+<details><summary>Step-by-step solution</summary><ol class="sol">
+<li>Pin A → $x_A,y_A$; roller B → $y_B$. Three unknowns, three equations.</li>
+<li>$\sum F_x=0$: $x_A=0$.</li>
+<li>$\sum M_A=0$: $y_BL-Fa=0\Rightarrow y_B=\dfrac{Fa}{L}$. ($y_A$ and $x_A$ pass through A, zero arm.)</li>
+<li>$\sum F_y=0$: $y_A+y_B-F=0\Rightarrow y_A=F-\dfrac{Fa}{L}=\dfrac{F(L-a)}{L}$.</li>
+<li>Check $\sum M_B$: $-y_AL+F(L-a)=0$ ✓. Load at midspan: $y_A=y_B=F/2$.</li></ol></details></div>
+
+<div class="ex" id="c04-e2"><h4>Example 4.2 (#2): two point loads</h4>
+<div class="exq">$P$ at $a$ and $Q$ at $b$ from A.</div>
+<details><summary>Step-by-step solution</summary><ol class="sol">
+<li>$x_A=0$.</li>
+<li>$\sum M_A$: $y_BL-Pa-Qb=0\Rightarrow y_B=\dfrac{Pa+Qb}{L}$.</li>
+<li>$\sum F_y$: $y_A=P+Q-y_B=\dfrac{P(L-a)+Q(L-b)}{L}$. (Superposition of Example 4.1 twice.)</li></ol></details></div>
+
+<div class="ex" id="c04-e3"><h4>Example 4.3 (#3): inclined load at midspan</h4>
+<div class="exq">Force $P$ at $L/2$, inclined at angle $\alpha$ to the beam, pointing down and to the left.</div>
+<details><summary>Step-by-step solution</summary><ol class="sol">
+<li>Resolve: along the beam $P\cos\alpha$ (to the left), across the beam $P\sin\alpha$ (down).</li>
+<li>$\sum F_x=0$: $x_A-P\cos\alpha=0\Rightarrow x_A=P\cos\alpha$ (to the right). Only the pin can take horizontal force.</li>
+<li>$\sum M_A=0$: $y_BL-P\sin\alpha\cdot\tfrac L2=0\Rightarrow y_B=\tfrac12P\sin\alpha$.</li>
+<li>$\sum F_y=0$: $y_A=P\sin\alpha-y_B=\tfrac12P\sin\alpha$.</li></ol></details></div>
+
+<div class="ex" id="c04-e4"><h4>Example 4.4 (#4–#6): distributed loads</h4>
+<div class="exq">(#4) uniform $w$ [N/m] over the whole span; (#5) triangular load, $w$ at A falling to 0 at B; (#6) uniform $w_1$ plus triangular $w_2$ (max at A).</div>
+<details><summary>Step-by-step solution</summary><ol class="sol">
+<li><b>#4:</b> resultant $wL$ at $L/2$. $\sum M_A$: $y_BL-wL\cdot\tfrac L2=0\Rightarrow y_B=\tfrac{wL}2$; $y_A=\tfrac{wL}2$. Units: (N/m)(m) = N.</li>
+<li><b>#5:</b> resultant $\tfrac{wL}2$ at the centroid, $L/3$ from the tall end A. $y_BL-\tfrac{wL}2\cdot\tfrac L3=0\Rightarrow y_B=\tfrac{wL}6$; $y_A=\tfrac{wL}2-\tfrac{wL}6=\tfrac{wL}3$.</li>
+<li><b>#6:</b> superpose: $y_B=\tfrac{w_1L}2+\tfrac{w_2L}6$, $y_A=\tfrac{w_1L}2+\tfrac{w_2L}3=\tfrac{(3w_1+2w_2)L}{6}$.</li>
+<li>Watch where the distributed load sits (the lecturer's note: "watch out where the load is"); the resultant always acts at the centroid of the load area.</li></ol></details></div>
+
+<div class="ex" id="c04-e5"><h4>Example 4.5 (#7–#8): cantilevers</h4>
+<div class="exq">Cantilever fixed at A, length $L$. (#7) point load $F$ at distance $a$; (#8) uniform load $w$ over the whole length.</div>
+<details><summary>Step-by-step solution</summary><ol class="sol">
+<li>Fixed support → $x_A,y_A,m_A$ (assume $m_A$ anticlockwise).</li>
+<li><b>#7:</b> $x_A=0$; $y_A-F=0\Rightarrow y_A=F$; $\sum M_A$: $m_A-Fa=0\Rightarrow m_A=Fa$ (anticlockwise, it resists the clockwise turning of the load).</li>
+<li><b>#8:</b> $x_A=0$; $y_A=wL$; $m_A-wL\cdot\tfrac L2=0\Rightarrow m_A=\tfrac{wL^2}2$.</li></ol></details></div>
+
+<div class="ex" id="c04-e6"><h4>Example 4.6 (numerical, overhanging beam)</h4>
+<div class="exq">Beam ABC: pin at A, roller at B ($AB=6\ \text{m}$), overhang $BC=2\ \text{m}$. Loads: UDL 10 kN/m on AB, point load 20 kN at C. Find the reactions.</div>
+<details><summary>Step-by-step solution</summary><ol class="sol">
+<li>UDL resultant $10\times6=60\ \text{kN}$ at 3 m from A.</li>
+<li>$\sum M_A=0$: $6y_B-60(3)-20(8)=0\Rightarrow y_B=\dfrac{180+160}{6}=56.67\ \text{kN}$.</li>
+<li>$\sum F_y=0$: $y_A=60+20-56.67=23.33\ \text{kN}$; $x_A=0$.</li>
+<li><b>Check</b> $\sum M_B$: $-6y_A+60(3)-20(2)=-140+180-40=0$ ✓.</li></ol></details></div>
+</section>
+
+<section id="c04-hinge">
+<h2>Structures with internal hinges (Examples Class W2-08a)</h2>
+<p>An internal hinge transmits force ($x$ and $y$ components) but <b>no moment</b>. Split the structure at the hinge: each part is a rigid body with its own 3 equations, and the hinge forces act equal and opposite on the two parts (Newton III). Global equilibrium alone is not enough when there are more than 3 reactions.</p>
+<p>A <b>two-force member</b> (a straight or bent member pinned at both ends with no load between) carries a force along the line joining its two pins. Spotting one saves equations.</p>
+
+<figure class="dg">
+<svg viewBox="0 0 560 250" role="img" aria-label="Krenk exercise 1.14 frame with inclined roller">
+<rect width="560" height="250" class="bgp"/>
+<path d="M120 190 V70 H440" class="mem"/>
+<g class="d-q"><path d="M120 40 H440"/>
+<path d="M140 40 V64" marker-end="url(#ao)"/><path d="M200 40 V64" marker-end="url(#ao)"/><path d="M260 40 V64" marker-end="url(#ao)"/><path d="M320 40 V64" marker-end="url(#ao)"/><path d="M380 40 V64" marker-end="url(#ao)"/><path d="M430 40 V64" marker-end="url(#ao)"/></g>
+<text x="90" y="40" class="d-to">p</text>
+<use href="#pin" x="440" y="70" width="40" height="34"/>
+<g transform="rotate(45 120 190)"><use href="#roller" x="120" y="190" width="40" height="38"/></g>
+<path d="M120 190 L176 134" class="d-r" marker-end="url(#ag)"/><text x="160" y="160" class="d-tg">rA (45°)</text>
+<text x="96" y="186" class="d-t">A</text><text x="96" y="66" class="d-t">C</text><text x="448" y="62" class="d-t">B</text>
+<path d="M120 232 H280" class="d-d" marker-start="url(#ab)" marker-end="url(#ab)"/><text x="195" y="248" class="d-tb">L</text>
+<path d="M280 232 H440" class="d-d" marker-start="url(#ab)" marker-end="url(#ab)"/><text x="355" y="248" class="d-tb">L</text>
+<path d="M500 70 V190" class="d-d" marker-start="url(#ab)" marker-end="url(#ab)"/><text x="508" y="135" class="d-tb">L</text>
+</svg>
+<figcaption>Fig 4.3 Krenk Exercise 1.14 (in-class Example #1): roller at A on a 45° surface, pin at B, UDL $p$ on CB.</figcaption>
+</figure>
+<div class="ex" id="c04-e7"><h4>Example 4.7: Krenk Exercise 1.14 (inclined roller)</h4>
+<div class="exq">Frame A–C–B as in Fig 4.3. A: roller on a surface inclined at 45°, so its reaction $r_A$ acts at 45° (components $r_A\cos45^\circ$ right, $r_A\sin45^\circ$ up). B: pin ($B_x$, $B_y$). Load $p$ per unit length on CB (length $2L$). Find the reactions.</div>
+<details><summary>Step-by-step solution</summary><ol class="sol">
+<li>Unknowns $r_A, B_x, B_y$: three, one rigid body → determinate.</li>
+<li>Resultant of the load: $2pL$ downward at the middle of CB, i.e. at $x=L$ (horizontal distance $L$ from B).</li>
+<li>$\sum M_B=0$ (removes $B_x$, $B_y$): position of A relative to B is $(-2L,-L)$; with $r_A=(r_A/\sqrt2,\ r_A/\sqrt2)$: $M=xF_y-yF_x=(-2L)\frac{r_A}{\sqrt2}-(-L)\frac{r_A}{\sqrt2}=-\frac{Lr_A}{\sqrt2}$. Load at $(-L,0)$: $(-L)(-2pL)=+2pL^2$.</li>
+<li>$-\dfrac{Lr_A}{\sqrt2}+2pL^2=0\Rightarrow r_A=2\sqrt2\,pL$, so $r_{Ax}=r_{Ay}=2pL$.</li>
+<li>$\sum F_x=0$: $2pL+B_x=0\Rightarrow B_x=-2pL$ (acts to the left).</li>
+<li>$\sum F_y=0$: $2pL+B_y-2pL=0\Rightarrow B_y=0$. ✓ matches the lecture ($y_B=0$, $r_A=2\sqrt2pL$).</li>
+<li>Physical check (three-force body): the 45° line of $r_A$ through A meets the vertical line of the load resultant at $(L,L)$. Three forces in equilibrium must meet at one point, so the force at B also passes through $(L,L)$; from B $(2L,L)$ that line is horizontal, so $B_y=0$. ✓</li></ol></details></div>
+
+<div class="ex" id="c04-e8"><h4>Example 4.8: Krenk Exercise 1.15 (frame with a two-force column)</h4>
+<div class="exq">Pins at A $(0,0)$ and D $(2L,0)$. Column AB (height $L$) is rigidly joined at B to an inclined rafter BC rising to C $(2L,2L)$. C is a hinge connecting the rafter to column CD (height $2L$). The rafter carries a load $p$ per unit horizontal length (resultant $2pL$ at $x=L$). Find the reactions.</div>
+<details><summary>Step-by-step solution</summary><ol class="sol">
+<li>Four reactions ($x_A,y_A,x_D,y_D$) but two parts (ABC and CD) joined by hinge C → determinate.</li>
+<li>CD is pinned at both ends and unloaded: a <b>two-force member</b>, so its force acts along CD, which is vertical. Hence $x_D=0$ (and the hinge force at C is vertical).</li>
+<li>Global $\sum M_A=0$: $y_D(2L)-2pL(L)=0\Rightarrow y_D=pL$.</li>
+<li>Global $\sum F_y=0$: $y_A+y_D-2pL=0\Rightarrow y_A=pL$.</li>
+<li>Global $\sum F_x=0$: $x_A+x_D=0\Rightarrow x_A=0$.</li>
+<li>Hinge force on CD at C: $y_C=-pL$ (downwards on CD, i.e. CD is in compression with force $pL$). ✓ (lecture: $x_C=0$, $y_D=pL$, $y_A=pL$).</li></ol></details></div>
+
+<figure class="dg">
+<svg viewBox="0 0 560 230" role="img" aria-label="Example 3 frame with hinge at C">
+<rect width="560" height="230" class="bgp"/>
+<path d="M120 180 V80 H460 V180" class="mem"/>
+<path d="M100 192 l-8 10 M112 192 l-8 10 M124 192 l-8 10 M136 192 l-8 10" class="hatch"/>
+<path d="M92 182 H148" class="gnd"/><path d="M92 182 V192 H148 V182" class="gnd" fill="none"/>
+<use href="#roller" x="460" y="185" width="40" height="38"/>
+<circle cx="290" cy="80" r="7" class="j"/>
+<g class="d-q"><path d="M120 50 H290"/><path d="M140 50 V74" marker-end="url(#ao)"/><path d="M180 50 V74" marker-end="url(#ao)"/><path d="M220 50 V74" marker-end="url(#ao)"/><path d="M260 50 V74" marker-end="url(#ao)"/></g><text x="100" y="48" class="d-to">p</text>
+<path d="M400 60 a22 22 0 1 1 -32 22" class="d-m" marker-end="url(#ap)"/><text x="410" y="52" class="d-tp">2pL² (clockwise)</text>
+<text x="98" y="76" class="d-t">B</text><text x="282" y="66" class="d-t">C</text><text x="470" y="76" class="d-t">D</text><text x="96" y="178" class="d-t">A</text><text x="470" y="176" class="d-t">E</text>
+<path d="M120 215 H290" class="d-d" marker-start="url(#ab)" marker-end="url(#ab)"/><text x="200" y="228" class="d-tb">L</text>
+<path d="M290 215 H460" class="d-d" marker-start="url(#ab)" marker-end="url(#ab)"/><text x="370" y="228" class="d-tb">L</text>
+</svg>
+<figcaption>Fig 4.4 Examples Class #3: fixed at A, hinge at C, roller at E; UDL on BC, couple $2pL^2$ on CD.</figcaption>
+</figure>
+<div class="ex" id="c04-e9"><h4>Example 4.9: Examples Class #3 (fixed + hinge + roller)</h4>
+<div class="exq">Frame A–B–C–D–E (Fig 4.4): A fixed, B at $(0,L)$, hinge C at $(L,L)$, D at $(2L,L)$, roller E at $(2L,0)$. UDL $p$ on BC; clockwise couple $2pL^2$ on CD. Find all external reactions and the hinge forces.</div>
+<details><summary>Step-by-step solution</summary><ol class="sol">
+<li>Unknowns: $x_A,y_A,m_A,y_E$ = 4 > 3, so split at C. Hinge forces $x_C,y_C$ (2 more); two parts × 3 equations = 6 ✓ determinate.</li>
+<li><b>Part CDE</b> (no $m$ at C because it is a hinge). $\sum M_C=0$: E is at $(L,-L)$ from C: $L\,y_E-2pL^2=0\Rightarrow y_E=2pL$.</li>
+<li>$\sum F_x$ (CDE): $x_C=0$. $\sum F_y$ (CDE): $y_C+y_E=0\Rightarrow y_C=-2pL$ (force on CDE at C is $2pL$ downward).</li>
+<li><b>Part ABC</b> receives the opposite hinge force: $2pL$ <b>upward</b> at C.</li>
+<li>$\sum F_y$ (ABC): $y_A+2pL-pL=0\Rightarrow y_A=-pL$ (A pulls down).</li>
+<li>$\sum M_A$ (ABC): $m_A+2pL(L)-pL\left(\tfrac L2\right)=0\Rightarrow m_A=-\tfrac32pL^2$ (clockwise). $x_A=0$.</li>
+<li><b>Global check</b> $\sum M_A$: $m_A+y_E(2L)-pL\frac L2-2pL^2=-1.5pL^2+4pL^2-0.5pL^2-2pL^2=0$ ✓.</li></ol></details></div>
+
+<div class="ex" id="c04-e10"><h4>Example 4.10: Examples Class #4 (three bodies at one hinge, "be careful at node B")</h4>
+<div class="exq">Pins at A $(0,0)$ and C $(2L,0)$; roller at E $(3L,0)$. Bars AB and CB meet the apex hinge B $(L,L)$. Beam BD runs horizontally to D $(3L,L)$, and DE drops to the roller. Load $F$ down at $x=2L$ on BD; clockwise couple $2FL$ on DE. Find all reactions and the bar forces.</div>
+<details><summary>Step-by-step solution</summary><ol class="sol">
+<li>AB and CB are pinned at both ends with no load between: <b>two-force members</b> (forces $N_1$, $N_2$ along the bars, tension +).</li>
+<li><b>Part BDE.</b> Roller E has only a vertical reaction, so the horizontal hinge force on BDE at B is zero. $\sum M_B=0$: E at $(2L,-L)$ from B, F at $(L,0)$: $2L\,y_E-FL-2FL=0\Rightarrow y_E=\tfrac32F$.</li>
+<li>$\sum F_y$ (BDE): $y_B+\tfrac32F-F=0\Rightarrow y_B=-\tfrac F2$: the pin pushes BDE down with $F/2$, so BDE pulls the pin <b>up</b> with $F/2$.</li>
+<li><b>Node B (the pin).</b> Bar AB in tension pulls B towards A, direction $(-1,-1)/\sqrt2$; bar CB towards C, $(1,-1)/\sqrt2$; plus $F/2$ upward from BDE.<br>$\sum F_x$: $-\frac{N_1}{\sqrt2}+\frac{N_2}{\sqrt2}=0\Rightarrow N_1=N_2$.<br>$\sum F_y$: $-\frac{N_1+N_2}{\sqrt2}+\frac F2=0\Rightarrow N_1=N_2=\frac{F}{2\sqrt2}=0.354F$ (tension).</li>
+<li><b>Reactions</b> (equal and opposite to the bar pulls): $x_A=-\tfrac F4,\ y_A=-\tfrac F4$; $x_C=+\tfrac F4,\ y_C=-\tfrac F4$; $y_E=\tfrac32F$.</li>
+<li><b>Global check:</b> $\sum F_x=-\tfrac F4+\tfrac F4=0$ ✓; $\sum F_y=-\tfrac F4-\tfrac F4+\tfrac32F-F=0$ ✓; $\sum M_A=y_C(2L)+y_E(3L)-F(2L)-2FL=-\tfrac12FL+\tfrac92FL-4FL=0$ ✓.</li></ol></details></div>
+</section>
+
+<section id="c04-steps">
+<h2>Step-by-step: reactions of any beam or frame</h2>
+<ol class="steps">
+<li>Draw the FBD: replace each support by its reactions (roller 1, pin 2, fixed 3, sliding clamp 2), assumed positive directions.</li>
+<li>Replace distributed loads by resultants (area, at centroid). Resolve inclined loads and inclined roller reactions.</li>
+<li>Count: unknown reactions $r$ vs $3\times$(number of parts). If $r>3$ for one body, look for internal hinges and two-force members.</li>
+<li>Take moments about the point with the most unknowns (usually the pin) → first unknown directly.</li>
+<li>$\sum F_y=0$, $\sum F_x=0$ for the rest. With a hinge, use the part with fewest unknowns first, taking $\sum M_{hinge}=0$ on it.</li>
+<li>Check with moments about a different point. State directions in words.</li>
+</ol>
+</section>
+
+<section id="c04-mist">
+<h2>Common mistakes</h2>
+<ul class="mist">
+<li><b>Giving a roller a horizontal reaction.</b> A roller only pushes perpendicular to its surface.</li>
+<li><b>Forgetting the fixed-end moment</b> $m_A$ on a cantilever.</li>
+<li><b>Taking moments of a hinge force about the hinge</b>, or putting a moment at an internal hinge. An internal hinge carries no moment.</li>
+<li><b>Using the full length of a triangular load as the lever arm.</b> It acts at $L/3$ from the tall end.</li>
+<li><b>Not applying Newton III at a cut:</b> hinge forces on the two parts must be equal and opposite.</li>
+</ul>
+</section>
+
+<section id="c04-sum">
+<h2>Summary</h2>
+<div class="sum"><ul>
+<li>Roller 1, pin 2, fixed 3, sliding clamp 2 unknowns.</li>
+<li>One rigid body in 2D: 3 equations → at most 3 reactions for determinacy. Hinges add parts and equations.</li>
+<li>Standard results: point load $y_A=F(L-a)/L$, $y_B=Fa/L$; UDL $wL/2$ each; triangle $wL/3$ (tall end), $wL/6$; cantilever $y_A=F$, $m_A=Fa$ or $wL$, $wL^2/2$.</li>
+<li>Two-force members carry force along the line joining their pins.</li>
+</ul></div>
+</section>
+
+<section id="c04-pq">
+<h2>Practice questions</h2>
+<div class="pq" id="c04-p1"><span class="lv l1">L1</span> How many unknown reactions does a beam with one fixed end and one roller have? Is it determinate?
+<details><summary>Show worked answer</summary>3 + 1 = 4 unknowns, 3 equations → statically indeterminate (degree 1).</details></div>
+<div class="pq" id="c04-p2"><span class="lv l2">L2</span> Simply supported beam, span 8 m, 24 kN at 3 m from A. Find $y_A$, $y_B$.
+<details><summary>Show worked answer</summary>$y_B=24(3)/8=9\ \text{kN}$, $y_A=24(5)/8=15\ \text{kN}$. Check sum 24 ✓.</details></div>
+<div class="pq" id="c04-p3"><span class="lv l3">L3</span> Cantilever 3 m, fixed at A: UDL 4 kN/m over the whole length plus 10 kN at the free end. Find the reactions.
+<details><summary>Show worked answer</summary>$x_A=0$; $y_A=4(3)+10=22\ \text{kN}$; $m_A=12(1.5)+10(3)=18+30=48\ \text{kN·m}$ (anticlockwise).</details></div>
+<div class="pq" id="c04-p4"><span class="lv l4">L4</span> Simply supported beam AB, span 6 m: triangular load from 0 at A to 9 kN/m at B, plus a 12 kN·m clockwise couple at midspan. Find the reactions.
+<details><summary>Show worked answer</summary>Resultant $\tfrac12(9)(6)=27\ \text{kN}$ at $\tfrac23(6)=4\ \text{m}$ from A. $\sum M_A$: $6y_B-27(4)-12=0\Rightarrow y_B=20\ \text{kN}$. $y_A=27-20=7\ \text{kN}$. Check $\sum M_B$: $-6(7)+27(2)-12=-42+54-12=0$ ✓.</details></div>
+</section>
+<p class="src">Sources: Lecture W1 (04) Forces, constraints and statically determinate beams, slides 7–28 (Examples #1–#8, slides 17–27). Examples Class W2 (08a), Examples #1–#4 (Krenk Exercises 1.14, 1.15). Krenk &amp; Høgsberg §1.5 (excluding 1.5.4).</p>

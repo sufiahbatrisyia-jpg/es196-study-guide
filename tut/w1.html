@@ -1,0 +1,93 @@
+<section id="t1-info">
+<h2>About this tutorial</h2>
+<p>Week 1: moments of a force, couples, resolving forces, and moments in 3D (Chapters <a href="#c01">1</a>–<a href="#c03">3</a>). Each exercise has the question, the Data Book pages, a full step-by-step solution, and a mark scheme (green badges show marks for each step, out of the total in the heading). Sign convention: anticlockwise moments positive.</p>
+<div class="db"><b>Data Book:</b> §1.6 Trigonometry pp.7–8 (sin, cos, tan, Pythagoras); §1.17 Vectors p.18 (components, cross product $\mathbf r\times\mathbf F$ as a determinant).</div>
+</section>
+
+<section id="t1-e1">
+<h2>Exercise 1: moment to open a door [2 marks]</h2>
+<div class="ex" id="t1-q1"><div class="exq">A force F = 20 N is applied perpendicular (90°) to the door at distance b = 35 cm from the hinge, rotating it anticlockwise. Find the moment. (Ans. M = 7 N·m)</div>
+<details><summary>Step-by-step solution</summary><ol class="sol">
+<li>Perpendicular force, so $M=F\,d$. <span class="ms">1</span></li>
+<li>$M=20\times0.35=7$ N·m, positive (anticlockwise). <span class="ms">1</span></li></ol></details></div>
+</section>
+
+<section id="t1-e2">
+<h2>Exercise 2: arm of a couple [2 marks]</h2>
+<div class="ex" id="t1-q2"><div class="exq">Two equal and opposite forces F = 200 N form a couple of moment M = 40 N·m. Find the arm a. (Ans. a = 0.2 m)</div>
+<details><summary>Step-by-step solution</summary><ol class="sol">
+<li>Couple moment $M=F\,a$ (independent of the point). <span class="ms">1</span></li>
+<li>$a=M/F=40/200=0.2$ m. <span class="ms">1</span></li></ol></details></div>
+</section>
+
+<section id="t1-e3">
+<h2>Exercise 3: resultant moment on a pinned bar [4 marks]</h2>
+<figure class="dg">
+<svg viewBox="0 0 520 170" role="img" aria-label="Bar 1 m pinned 25 cm from left with 10 N up at left end and 5 N up at right end">
+<rect width="520" height="170" class="bgp"/>
+<rect x="80" y="90" width="360" height="12" class="fill-o"/>
+<path d="M170 102 l-14 24 h28 z" class="fill-k"/>
+<path d="M82 150 V94" class="d-f" marker-end="url(#ar)"/><text x="60" y="40" class="d-tr">F₁ = 10 N</text><path d="M82 90 V50" class="d-f" marker-end="url(#ar)"/>
+<path d="M438 90 V50" class="d-f" marker-end="url(#ar)"/><text x="410" y="40" class="d-tr">F₂ = 5 N</text>
+<path d="M80 76 H170" class="d-d" marker-start="url(#ab)" marker-end="url(#ab)"/><text x="108" y="72" class="d-tb">25 cm</text>
+<path d="M170 76 H440" class="d-d" marker-start="url(#ab)" marker-end="url(#ab)"/><text x="290" y="72" class="d-tb">75 cm</text>
+<text x="160" y="150" class="d-ts">pivot</text>
+</svg>
+<figcaption>Both forces act upwards (Week 1 Tutorial Fig 3).</figcaption>
+</figure>
+<div class="ex" id="t1-q3"><div class="exq">A 1 m bar is pinned 25 cm from its left end. 10 N acts upward at the left end and 5 N upward at the right end. Resultant moment about the pin and its sign? (Ans. M<sub>R</sub> = 1.25 N·m, positive)</div>
+<details><summary>Step-by-step solution</summary><ol class="sol">
+<li>F₁ (up, 0.25 m left of the pin) turns the bar clockwise: $M_1=-10(0.25)=-2.5$ N·m. <span class="ms">1</span></li>
+<li>F₂ (up, 0.75 m right of the pin) turns it anticlockwise: $M_2=+5(0.75)=+3.75$ N·m. <span class="ms">1</span></li>
+<li>$M_R=-2.5+3.75=1.25$ N·m <span class="ms">1</span>, positive ⇒ anticlockwise. <span class="ms">1</span></li></ol></details></div>
+</section>
+
+<section id="t1-e4">
+<h2>Exercise 4: components of three forces [6 marks]</h2>
+<div class="ex" id="t1-q4"><div class="exq">At point A of a bracket: F₁ = 600 N at 35° above +x; F₂ = 500 N up and to the left along a 3–4–5 slope (3 vertical, 4 horizontal); F₃ = 800 N from A towards B, where B is 0.2 m further right and 0.4 m lower than A (A is 0.2 m from the wall and 0.1 m above the x-axis; B is 0.4 m from the wall and 0.3 m below). Find the x and y components. (Ans. 491, 344; −400, 300; 358, −716 N)</div>
+<details><summary>Step-by-step solution</summary><ol class="sol">
+<li>F₁: $F_{1x}=600\cos35°=491$ N, $F_{1y}=600\sin35°=344$ N. <span class="ms">2</span></li>
+<li>F₂ (3–4–5 triangle, so cos = 4/5, sin = 3/5, pointing left): $F_{2x}=-500(4/5)=-400$ N, $F_{2y}=+500(3/5)=300$ N. <span class="ms">2</span></li>
+<li>F₃: line AB has Δx = 0.2 m, Δy = −0.4 m, length $\sqrt{0.2^2+0.4^2}=0.447$ m (angle $\tan^{-1}(0.2/0.4)=26.57°$ from the vertical). $F_{3x}=800(0.2/0.447)=358$ N, $F_{3y}=-800(0.4/0.447)=-716$ N. <span class="ms">2</span></li></ol></details>
+<p class="tip">Always attach the sign from the arrow's direction, not from the trig function: F₂ points left, so $F_{2x}$ is negative; F₃ points down, so $F_{3y}$ is negative.</p></div>
+</section>
+
+<section id="t1-e5">
+<h2>Exercise 5: moment about a point [5 marks]</h2>
+<figure class="dg">
+<svg viewBox="0 0 460 230" role="img" aria-label="Post O with arm to A, 600 N at 40 degrees below horizontal">
+<rect width="460" height="230" class="bgp"/>
+<rect x="110" y="40" width="16" height="170" class="fill-gr"/><path d="M118 40 H220 L126 110" class="mem"/>
+<circle cx="118" cy="205" r="5" class="j"/><text x="100" y="224" class="d-t">O</text>
+<circle cx="220" cy="40" r="5" class="j"/><text x="222" y="30" class="d-t">A</text>
+<path d="M220 40 L320 124" class="d-f" marker-end="url(#ar)"/><text x="300" y="150" class="d-tr">600 N</text>
+<path d="M270 40 A50 50 0 0 1 258 72" class="d-m"/><text x="276" y="62" class="d-tp">40°</text>
+<path d="M220 40 H300" class="dash"/>
+<path d="M118 20 H220" class="d-d" marker-start="url(#ab)" marker-end="url(#ab)"/><text x="158" y="16" class="d-tb">2 m</text>
+<path d="M70 40 V205" class="d-d" marker-start="url(#ab)" marker-end="url(#ab)"/><text x="40" y="126" class="d-tb">4 m</text>
+<path d="M118 205 L220 40" class="dash"/>
+</svg>
+<figcaption>A is 2 m right of and 4 m above O; the force points down-right at 40° below the horizontal.</figcaption>
+</figure>
+<div class="ex" id="t1-q5"><div class="exq">Find the moment about O of the 600 N force at A. (Ans. M<sub>O</sub> = −2610 N·m, clockwise)</div>
+<details><summary>Step-by-step solution</summary><ol class="sol">
+<li>Components: $F_x=600\cos40°=459.6$ N (→), $F_y=-600\sin40°=-385.7$ N (↓). <span class="ms">1</span></li>
+<li>Position of A from O: x = 2 m, y = 4 m. Use $M_O=xF_y-yF_x$ (Varignon). <span class="ms">1</span></li>
+<li>$F_x$ (→) at 4 m above O turns clockwise: $-4(459.6)=-1838.5$ N·m. <span class="ms">1</span></li>
+<li>$F_y$ (↓) at 2 m right of O turns clockwise: $2(-385.7)=-771.4$ N·m. <span class="ms">1</span></li>
+<li>$M_O=-2610$ N·m (clockwise). <span class="ms">1</span></li></ol></details>
+<p class="warn">Common error: $M=F\times|OA|=600\times2\sqrt5=2683$ N·m is wrong, because OA is not perpendicular to the force. Use the perpendicular distance or components.</p></div>
+</section>
+
+<section id="t1-e6">
+<h2>Exercise 6: moments in space (high difficulty) [8 marks]</h2>
+<div class="ex" id="t1-q6"><div class="exq">Forces $\mathbf v_1=(4,3,3)$, $\mathbf v_2=(4,-4,2)$, $\mathbf v_3=(-5,3,-4)$ are applied at $\mathbf d_1=(1,-3,2)$, $\mathbf d_2=(2,1,1)$, $\mathbf d_3=(1,2,3)$. (1) Sketch; (2) moment of each force; (3) resultant moment. (Ans. M₁ = −15i + 5j + 15k, M₂ = 6i − 12k, M₃ = −17i − 11j + 13k; M<sub>R</sub> = −26i − 6j + 16k)</div>
+<details><summary>Step-by-step solution</summary><ol class="sol">
+<li>(1) Sketch: right-handed x, y, z axes; draw each position vector from the origin to its point and the force arrow starting at that point. <span class="ms">1</span></li>
+<li>$\mathbf M=\mathbf d\times\mathbf v=\begin{vmatrix}\mathbf i&amp;\mathbf j&amp;\mathbf k\\d_x&amp;d_y&amp;d_z\\v_x&amp;v_y&amp;v_z\end{vmatrix}=(d_yv_z-d_zv_y)\mathbf i-(d_xv_z-d_zv_x)\mathbf j+(d_xv_y-d_yv_x)\mathbf k$ <span class="ms">1</span></li>
+<li>$\mathbf M_1$: i: $(-3)(3)-(2)(3)=-15$; j: $-[(1)(3)-(2)(4)]=5$; k: $(1)(3)-(-3)(4)=15$ ⇒ $-15\mathbf i+5\mathbf j+15\mathbf k$. <span class="ms">2</span></li>
+<li>$\mathbf M_2$: i: $(1)(2)-(1)(-4)=6$; j: $-[(2)(2)-(1)(4)]=0$; k: $(2)(-4)-(1)(4)=-12$ ⇒ $6\mathbf i-12\mathbf k$. <span class="ms">1</span></li>
+<li>$\mathbf M_3$: i: $(2)(-4)-(3)(3)=-17$; j: $-[(1)(-4)-(3)(-5)]=-11$; k: $(1)(3)-(2)(-5)=13$ ⇒ $-17\mathbf i-11\mathbf j+13\mathbf k$. <span class="ms">1</span></li>
+<li>$\mathbf M_R=\sum\mathbf M_i=(-15+6-17)\mathbf i+(5+0-11)\mathbf j+(15-12+13)\mathbf k=-26\mathbf i-6\mathbf j+16\mathbf k$. <span class="ms">2</span></li></ol></details>
+<p class="tip">Order matters: $\mathbf M=\mathbf d\times\mathbf F$ (position first). Swapping gives the opposite sign.</p></div>
+</section>

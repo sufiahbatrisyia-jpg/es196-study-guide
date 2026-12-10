@@ -1,0 +1,182 @@
+<section id="p1-info">
+<h2>About this paper</h2>
+<p>This is an <b>original practice paper</b> written in the format and style of the ES196 mock: 2 hours, all four questions, 25 marks each, Data Book allowed. It tests the same skills with new numbers and adds a few traps the lecturer likes, such as a member that actually buckles, picking which principal stress an angle gives, and a T-section where the neutral axis is not at mid-depth. All answers were checked by two independent routes.</p>
+<div class="tip">Sit it in 2 hours without the solutions open. Then mark yourself with the badges. A score of 60 or more out of 100 is a comfortable pass level.</div>
+</section>
+
+<section id="p1-q1">
+<h2>Question 1: overhanging beam [25 marks]</h2>
+<figure class="dg">
+<svg viewBox="0 0 420 150" role="img" aria-label="Beam A to C 8 m; pin at A, roller at B at 6 m; 20 kN at 2 m; 10 kN/m on the overhang BC">
+<rect width="420" height="150" class="bgp"/>
+<path d="M40 80 H360" class="mem"/>
+<use href="#pin" x="40" y="80"/><use href="#roller" x="280" y="80"/>
+<path d="M120 26 V74" class="d-f" marker-end="url(#ar)"/><text x="126" y="36" class="d-tr">20 kN</text>
+<path d="M280 50 H360" class="d-d"/><path d="M290 50 V72 M310 50 V72 M330 50 V72 M350 50 V72" class="d-d" marker-end="url(#ab)"/>
+<text x="290" y="42" class="d-tb">10 kN/m</text>
+<text x="34" y="70" class="d-t">A</text><text x="114" y="98" class="d-t">D</text><text x="270" y="70" class="d-t">B</text><text x="366" y="84" class="d-t">C</text>
+<path d="M40 128 H360" class="d-ax"/><text x="72" y="142" class="d-ts">2 m</text><text x="192" y="142" class="d-ts">4 m</text><text x="312" y="142" class="d-ts">2 m</text>
+</svg>
+<figcaption>Beam ABC, with a pin at A, a roller at B and a free overhang BC.</figcaption>
+</figure>
+<div class="ex" id="p1-q1a"><div class="exq">(a) Determine the reactions at A and B. <b>[6]</b></div>
+<details><summary>Step-by-step solution</summary><ol class="sol">
+<li>FBD: x<sub>A</sub>, y<sub>A</sub> at the pin; y<sub>B</sub> at the roller. The UDL resultant is $10(2)=20$ kN, acting at x = 7 m. <span class="ms">2</span></li>
+<li>$\sum F_x=0$ ⇒ $x_A=0$. $\sum M_A=0$: $6y_B-20(2)-20(7)=0$ ⇒ $y_B=30$ kN ↑. <span class="ms">2</span></li>
+<li>$\sum F_y=0$: $y_A=40-30=10$ kN ↑. Check $\sum M_B$: $-10(6)+20(4)-20(1)=0$ ✓. <span class="ms">2</span></li></ol></details></div>
+
+<div class="ex" id="p1-q1b"><div class="exq">(b) Write V(x) and M(x) for each segment. <b>[10]</b></div>
+<details><summary>Step-by-step solution</summary><ol class="sol">
+<li><b>AD</b>, 0 ≤ x &lt; 2: $V=10$ kN; $M=10x$ ⇒ M(2) = 20 kN·m. <span class="ms">3</span></li>
+<li><b>DB</b>, 2 &lt; x &lt; 6: $V=10-20=-10$ kN; $M=10x-20(x-2)=40-10x$ ⇒ M(6) = −20 kN·m. <span class="ms">3</span></li>
+<li><b>BC</b>, using u from the free end C (0 ≤ u ≤ 2): the right-hand part carries 10u kN at u/2, so $M=-5u^2$ (hogging) and $V=+10u$. At B (u = 2): M = −20 ✓, V = +20 kN. <span class="ms">3</span></li>
+<li>Check the jump at B: V goes from −10 to +20, a jump of 30 = y<sub>B</sub> ✓. <span class="ms">1</span></li></ol></details></div>
+
+<div class="ex" id="p1-q1c"><div class="exq">(c) Draw the SFD and BMD, giving the maximum sagging and hogging moments and the point of contraflexure. <b>[9]</b></div>
+<figure class="dg">
+<svg viewBox="0 0 420 240" role="img" aria-label="SFD: +10, -10, +20 falling to 0; BMD: +20 at D, zero at 4 m, -20 at B, parabola to 0 at C">
+<rect width="420" height="240" class="bgp"/>
+<text x="6" y="16" class="d-tb">V (kN)</text>
+<path d="M40 60 H360" class="d-ax"/>
+<path d="M40 60 V40 H120 V80 H280 V20 L360 60 Z" class="area-p fill-b"/>
+<text x="70" y="36" class="d-tb">+10</text><text x="190" y="96" class="d-tr">−10</text><text x="286" y="18" class="d-tb">+20</text>
+<text x="6" y="118" class="d-tp">M (kN·m, sagging below)</text>
+<path d="M40 170 H360" class="d-ax"/>
+<path d="M40 170 L120 210 L280 130 Q320 170 360 170 Z" class="area-p fill-p"/>
+<text x="110" y="228" class="d-tp">+20</text><text x="262" y="124" class="d-tr">−20</text>
+<circle cx="200" cy="170" r="4" class="j"/><text x="190" y="160" class="d-tg">x = 4 m</text>
+<text x="32" y="196" class="d-t">A</text><text x="364" y="196" class="d-t">C</text>
+</svg>
+<figcaption>40 px/m. The contraflexure point is where M changes sign, which is not where V = 0.</figcaption>
+</figure>
+<details><summary>Marking points</summary><ol class="sol">
+<li>SFD: +10 on AD, −10 on DB, jump to +20 at B, linear to 0 at C (slope −10 kN/m). <span class="ms">3</span></li>
+<li>BMD: linear to +20 at D, linear to −20 at B, parabola to 0 at C with a horizontal tangent (V = 0 at the free end). <span class="ms">3</span></li>
+<li>Max sagging +20 kN·m at D; max hogging −20 kN·m at B; contraflexure where $40-10x=0$, i.e. x = 4 m. <span class="ms">3</span></li></ol></details></div>
+</section>
+
+<section id="p1-q2">
+<h2>Question 2: truss with a buckling member [25 marks]</h2>
+<figure class="dg">
+<svg viewBox="0 0 420 200" role="img" aria-label="Truss: bottom A C E B at 4 m spacing; top D above C and F above E at 3 m; diagonals AD, DE, FB; 30 kN at C, 18 kN at E, 12 kN horizontal at D">
+<rect width="420" height="200" class="bgp"/>
+<path d="M50 150 H350 M50 150 L150 75 H250 L350 150 M150 75 V150 M250 75 V150 M150 75 L250 150" class="mem"/>
+<g><circle cx="50" cy="150" r="4" class="j"/><circle cx="150" cy="150" r="4" class="j"/><circle cx="250" cy="150" r="4" class="j"/><circle cx="350" cy="150" r="4" class="j"/><circle cx="150" cy="75" r="4" class="j"/><circle cx="250" cy="75" r="4" class="j"/></g>
+<use href="#pin" x="50" y="150"/><use href="#roller" x="350" y="150"/>
+<path d="M150 150 V190" class="d-f" marker-end="url(#ar)"/><text x="156" y="190" class="d-tr">30 kN</text>
+<path d="M250 150 V190" class="d-f" marker-end="url(#ar)"/><text x="256" y="190" class="d-tr">18 kN</text>
+<path d="M100 75 H144" class="d-f" marker-end="url(#ar)"/><text x="88" y="68" class="d-tr">12 kN</text>
+<text x="34" y="146" class="d-t">A</text><text x="140" y="142" class="d-t">C</text><text x="256" y="142" class="d-t">E</text><text x="358" y="146" class="d-t">B</text>
+<text x="142" y="66" class="d-t">D</text><text x="246" y="66" class="d-t">F</text>
+<text x="90" y="30" class="d-ts">bays 4 m × 3, height 3 m</text>
+</svg>
+<figcaption>m = 9, j = 6: m + 3 = 2j, so the truss is determinate. All members are 40 × 40 mm solid square steel, E = 200 GPa.</figcaption>
+</figure>
+<div class="ex" id="p1-q2a"><div class="exq">(a) Find the reactions at A (pin) and B (roller). <b>[4]</b></div>
+<details><summary>Step-by-step solution</summary><ol class="sol">
+<li>$\sum F_x$: $x_A+12=0$ ⇒ $x_A=-12$ kN (acts ←). <span class="ms">1</span></li>
+<li>$\sum M_A$ (anticlockwise +): $12y_B-30(4)-18(8)-12(3)=0$. The 12 kN at D, 3 m up, turns clockwise about A. So $y_B=300/12=25$ kN ↑. <span class="ms">2</span></li>
+<li>$y_A=48-25=23$ kN ↑. <span class="ms">1</span></li></ol></details>
+<p class="warn">The most common slip here is forgetting the horizontal load in the moment equation. Its lever arm about A is the height (3 m), not the 4 m horizontal distance.</p></div>
+
+<div class="ex" id="p1-q2b"><div class="exq">(b) Find the forces in AD, AC, CD, DF, DE and CE, stating tension or compression. <b>[14]</b></div>
+<details><summary>Step-by-step solution</summary><ol class="sol">
+<li>Tension +. AD and DE are 5 m long (3-4-5), so sin = 0.6 and cos = 0.8. <span class="ms">1</span></li>
+<li><b>Joint A</b>, vertical: $23+0.6F_{AD}=0$ ⇒ $F_{AD}=-38.3$ kN (<b>C</b>). <span class="ms">2</span></li>
+<li><b>Joint A</b>, horizontal: $-12+F_{AC}+0.8F_{AD}=0$ ⇒ $F_{AC}=12+30.67=+42.7$ kN (<b>T</b>). <span class="ms">2</span></li>
+<li><b>Joint C</b>: vertical $F_{CD}-30=0$ ⇒ $F_{CD}=+30$ kN (<b>T</b>); horizontal ⇒ $F_{CE}=F_{AC}=+42.7$ kN. <span class="ms">2</span></li>
+<li><b>Section</b> through DF, DE and CE (left part A, C, D). $\sum M_E=0$: $-23(8)+30(4)-12(3)-3F_{DF}=0$ ⇒ $F_{DF}=-33.3$ kN (<b>C</b>). <span class="ms">3</span></li>
+<li>$\sum M_D=0$: $-23(4)-12(3)+3F_{CE}=0$ ⇒ $F_{CE}=+42.7$ kN (<b>T</b>) ✓ (agrees with joint C). <span class="ms">2</span></li>
+<li>$\sum F_y$: $23-30-0.6F_{DE}=0$ ⇒ $F_{DE}=-11.7$ kN (<b>C</b>). Check $\sum F_x$: $-12+12-33.3+0.8(-11.7)+42.7=0$ ✓. <span class="ms">2</span></li></ol></details></div>
+
+<div class="ex" id="p1-q2c"><div class="exq">(c) Check DF for Euler buckling (pinned–pinned). If it is unsafe, find the smallest square side giving a safety factor of 2. Also find the change in length of DF. <b>[7]</b></div>
+<details><summary>Step-by-step solution</summary><ol class="sol">
+<li>$I=\frac{40^4}{12}=2.133\times10^5$ mm⁴; $L_E=4000$ mm. $P_{cr}=\frac{\pi^2(200\,000)(2.133\times10^5)}{4000^2}=26.3$ kN. <span class="ms">2</span></li>
+<li>$26.3&lt;33.3$ kN, so <b>DF buckles</b>. That is unsafe. <span class="ms">1</span></li>
+<li>For SF = 2 we need $P_{cr}\ge66.7$ kN: $I\ge\frac{66\,667(4000)^2}{\pi^2(200\,000)}=5.40\times10^5$ mm⁴ ⇒ $b^4\ge12(5.40\times10^5)$ ⇒ $b\ge50.5$ mm, so use <b>51 mm</b>. <span class="ms">2</span></li>
+<li>For the original 40 mm bar: $\delta=\frac{NL}{EA}=\frac{-33\,333(4000)}{200\,000(1600)}=-0.417$ mm (shortening). <span class="ms">2</span></li></ol></details>
+<p class="tip">Note that the compression member with the largest force (AD, −38.3 kN) is 5 m long. Check it too: $P_{cr}=\pi^2EI/5000^2=16.8$ kN, so it is unsafe as well. In design, check every compression member, not just the one you are asked about.</p></div>
+</section>
+
+<section id="p1-q3">
+<h2>Question 3: plane stress, Mohr's circle and yield [25 marks]</h2>
+<div class="ex" id="p1-q3a"><div class="exq">At a point, σ<sub>x</sub> = −40 MPa, σ<sub>y</sub> = +60 MPa and τ<sub>xy</sub> = +30 MPa. (a) Draw Mohr's circle; find σ₁, σ₂, τ<sub>max</sub> and the principal directions, stating which angle gives σ₁. <b>[9]</b></div>
+<figure class="dg">
+<svg viewBox="0 0 420 280" role="img" aria-label="Mohr circle centre 10 radius 58.3; X(-40,30) below axis, Y(60,-30) above">
+<rect width="420" height="280" class="bgp"/>
+<path d="M20 140 H400" class="d-ax"/><path d="M180 14 V270" class="d-ax"/>
+<text x="392" y="132" class="d-ts">σ</text><text x="186" y="268" class="d-ts">τ (+ down)</text>
+<circle cx="200" cy="140" r="117" fill="none" class="d-d"/>
+<path d="M100 200 L300 80" class="d-m"/>
+<circle cx="100" cy="200" r="4" class="j"/><text x="30" y="222" class="d-tp">X (−40, 30)</text>
+<circle cx="300" cy="80" r="4" class="j"/><text x="306" y="74" class="d-tp">Y (60, −30)</text>
+<circle cx="317" cy="140" r="4" class="j"/><text x="322" y="158" class="d-tg">σ₁ = 68.3</text>
+<circle cx="83" cy="140" r="4" class="j"/><text x="26" y="132" class="d-tg">σ₂ = −48.3</text>
+<circle cx="200" cy="140" r="3" class="j"/><text x="204" y="132" class="d-ts">C(10,0)</text>
+</svg>
+<figcaption>2 px/MPa. X lies below the axis on the left, so σ₂ is the nearest principal point to X.</figcaption>
+</figure>
+<details><summary>Step-by-step solution</summary><ol class="sol">
+<li>$C=\frac{-40+60}{2}=10$ MPa; $R=\sqrt{\left(\frac{-40-60}{2}\right)^2+30^2}=\sqrt{2500+900}=58.31$ MPa. <span class="ms">3</span></li>
+<li>$\sigma_1=68.3$, $\sigma_2=-48.3$ MPa; $\tau_{\max}=R=58.3$ MPa. <span class="ms">2</span></li>
+<li>$\tan2\theta_p=\frac{2(30)}{-40-60}=-0.6$ ⇒ $2\theta_p=-30.96°$ ⇒ $\theta_p=-15.5°$. <span class="ms">2</span></li>
+<li>Substitute back: $\sigma_{x'}(-15.5°)=10-50(0.8575)+30(-0.5145)=-48.3=\sigma_2$. So $\theta_{p2}=-15.5°$ and <b>$\theta_{p1}=74.5°$</b>. <span class="ms">2</span></li></ol></details>
+<p class="warn">Because σ<sub>x</sub> &lt; σ<sub>y</sub>, the arctan angle gives σ₂, not σ₁. Writing "θ<sub>p1</sub> = −15.5°" loses the marks.</p></div>
+
+<div class="ex" id="p1-q3b"><div class="exq">(b) Find σ<sub>x′</sub>, σ<sub>y′</sub> and τ<sub>x′y′</sub> for an element rotated 20° anticlockwise. <b>[8]</b></div>
+<details><summary>Step-by-step solution</summary><ol class="sol">
+<li>θ = +20°, 2θ = 40°: cos 40° = 0.7660, sin 40° = 0.6428. Average 10, half-difference −50. <span class="ms">2</span></li>
+<li>$\sigma_{x'}=10+(-50)(0.7660)+30(0.6428)=-9.0$ MPa. <span class="ms">2</span></li>
+<li>$\sigma_{y'}=20-(-9.0)=29.0$ MPa. <span class="ms">2</span></li>
+<li>$\tau_{x'y'}=-(-50)(0.6428)+30(0.7660)=55.1$ MPa (≤ R = 58.3 ✓). <span class="ms">2</span></li></ol></details></div>
+
+<div class="ex" id="p1-q3c"><div class="exq">(c) The material is ductile steel with σ<sub>Y</sub> = 250 MPa. Find the factor of safety against yield by Tresca and by von Mises. Which is more conservative? <b>[8]</b></div>
+<details><summary>Step-by-step solution</summary><ol class="sol">
+<li>Plane stress, so σ₃ = 0. σ₁ and σ₂ have opposite signs, so Tresca uses $|\sigma_1-\sigma_2|=116.6$ MPa. <span class="ms">2</span></li>
+<li>Tresca: $SF=250/116.6=2.14$. <span class="ms">2</span></li>
+<li>von Mises: $\sigma_v=\sqrt{\sigma_1^2-\sigma_1\sigma_2+\sigma_2^2}=\sqrt{4666+3300+2334}=101.5$ MPa. Check: $\sqrt{\sigma_x^2-\sigma_x\sigma_y+\sigma_y^2+3\tau^2}=\sqrt{10\,300}$ ✓. <span class="ms">2</span></li>
+<li>$SF=250/101.5=2.46$. Tresca gives the lower SF, so it is the more conservative criterion. <span class="ms">2</span></li></ol></details></div>
+</section>
+
+<section id="p1-q4">
+<h2>Question 4: T-beam (bending, shear and deflection) [25 marks]</h2>
+<figure class="dg">
+<svg viewBox="0 0 420 180" role="img" aria-label="Simply supported 5 m beam with 8 kN/m; T-section flange 150 by 20 on top of web 20 by 180">
+<rect width="420" height="180" class="bgp"/>
+<path d="M30 110 H230" class="mem"/><use href="#pin" x="30" y="110"/><use href="#roller" x="230" y="110"/>
+<path d="M30 80 H230" class="d-d"/><path d="M50 80 V102 M90 80 V102 M130 80 V102 M170 80 V102 M210 80 V102" class="d-d" marker-end="url(#ab)"/>
+<text x="100" y="72" class="d-tb">8 kN/m</text><text x="110" y="150" class="d-ts">L = 5 m</text>
+<rect x="270" y="30" width="120" height="16" class="fill-b area-p"/><rect x="322" y="46" width="16" height="144" class="fill-b area-p"/>
+<path d="M260 89 H400" class="dash"/><text x="348" y="84" class="d-tp">NA</text>
+<text x="290" y="24" class="d-ts">150 × 20</text><text x="344" y="140" class="d-ts">20 × 180</text>
+</svg>
+<figcaption>T-section, 200 mm deep overall. E = 200 GPa.</figcaption>
+</figure>
+<div class="ex" id="p1-q4a"><div class="exq">(a) Locate the neutral axis and find I. <b>[7]</b></div>
+<details><summary>Step-by-step solution</summary><ol class="sol">
+<li>Areas: flange $150(20)=3000$ mm² with centroid at 190 mm from the bottom; web $20(180)=3600$ mm² with centroid at 90 mm. <span class="ms">2</span></li>
+<li>$\bar y=\frac{3000(190)+3600(90)}{6600}=135.5$ mm from the bottom (64.5 mm from the top). <span class="ms">2</span></li>
+<li>Parallel axis: flange $\frac{150(20)^3}{12}+3000(54.55)^2=9.03\times10^6$; web $\frac{20(180)^3}{12}+3600(45.45)^2=17.16\times10^6$. <span class="ms">2</span></li>
+<li>$I=2.618\times10^7$ mm⁴. <span class="ms">1</span></li></ol></details></div>
+
+<div class="ex" id="p1-q4b"><div class="exq">(b) Find the maximum tensile and compressive bending stresses. <b>[6]</b></div>
+<details><summary>Step-by-step solution</summary><ol class="sol">
+<li>$M_{\max}=\frac{wL^2}{8}=\frac{8(25)}{8}=25$ kN·m (sagging, at midspan). <span class="ms">2</span></li>
+<li>Bottom fibre (tension), y = 135.5 mm: $\sigma=\frac{25\times10^6(135.5)}{2.618\times10^7}=129.3$ MPa (T). <span class="ms">2</span></li>
+<li>Top fibre (compression), y = 64.5 mm: $\sigma=61.6$ MPa (C). <span class="ms">2</span></li></ol></details>
+<p class="warn">The NA is not at mid-depth for a T. Use the larger y for the extreme stress. Using h/2 = 100 mm gives 95.5 MPa, which is wrong.</p></div>
+
+<div class="ex" id="p1-q4c"><div class="exq">(c) Find the maximum shear stress, and the shear stress in the web just below the flange. <b>[5]</b></div>
+<details><summary>Step-by-step solution</summary><ol class="sol">
+<li>$V_{\max}=wL/2=20$ kN at the supports. <span class="ms">1</span></li>
+<li>At the NA, take the area below it (web only): $Q=20(135.5)\frac{135.5}{2}=1.835\times10^5$ mm³; $\tau=\frac{VQ}{It}=\frac{20\,000(1.835\times10^5)}{2.618\times10^7(20)}=7.0$ MPa. <span class="ms">2</span></li>
+<li>At the flange–web junction: $Q=3000(54.55)=1.636\times10^5$ mm³. In the web (t = 20), $\tau=6.25$ MPa; in the flange (t = 150) it drops to 0.83 MPa. <span class="ms">2</span></li></ol></details></div>
+
+<div class="ex" id="p1-q4d"><div class="exq">(d) Using $EIw''''=-q$, derive w(x) and find the midspan deflection. <b>[7]</b></div>
+<details><summary>Step-by-step solution</summary><ol class="sol">
+<li>$EIw'''=-qx+C_1$; $EIw''=-\frac{qx^2}{2}+C_1x+C_2$. BCs: M(0) = M(L) = 0 ⇒ $C_2=0$, $C_1=\frac{qL}{2}$. <span class="ms">2</span></li>
+<li>$EIw'=-\frac{qx^3}{6}+\frac{qLx^2}{4}+C_3$; $EIw=-\frac{qx^4}{24}+\frac{qLx^3}{12}+C_3x+C_4$. w(0) = 0 ⇒ C₄ = 0; w(L) = 0 ⇒ $C_3=-\frac{qL^3}{24}$. <span class="ms">2</span></li>
+<li>$w(x)=-\frac{q}{24EI}\left(x^4-2Lx^3+L^3x\right)$. At x = L/2: $w=-\frac{5qL^4}{384EI}$ (Data Book case ✓). <span class="ms">1</span></li>
+<li>$EI=200\,000(2.618\times10^7)=5.24\times10^{12}$ N·mm²; $w=-\frac{5(8)(5000)^4}{384(5.24\times10^{12})}=-12.4$ mm. <span class="ms">2</span></li></ol></details>
+<p class="tip">q = 8 kN/m = 8 N/mm. Keep N and mm throughout.</p></div>
+</section>

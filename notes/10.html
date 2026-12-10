@@ -1,0 +1,199 @@
+<section id="c10-obj">
+<h2>Learning objectives</h2>
+<ul class="obj">
+<li>Write $V(x)$ and $M(x)$ for beams with full and partial uniformly distributed loads (UDL).</li>
+<li>Use the differential relations $dV/dx=-q$ and $dM/dx=V$ to sketch diagrams quickly and to locate $M_{\max}$.</li>
+<li>Apply the principle of superposition to combined loads.</li>
+<li>Handle an applied couple (jump in the BMD).</li>
+<li>Use the Data Book beam tables to check results.</li>
+</ul>
+</section>
+
+<section id="c10-idea">
+<h2>The big idea</h2>
+<div class="plain">
+<p><b>In plain words.</b> A distributed load $q$ (kN/m) is spread along the beam, so the shear force does not jump: it changes steadily, losing $q$ for every metre you walk. Because the moment is the running area under the shear force, a straight-line SFD gives a curved (parabolic) BMD. The peak of that parabola is where the SFD crosses zero.</p>
+<p>For calculating reactions (not internal forces!) replace a UDL by its resultant $qL$ acting at the centre of the loaded length.</p>
+</div>
+<p class="bm"><b>BM:</b> Beban teragih seragam (UDL): V berubah secara linear, M berbentuk parabola. Tiada "lompatan". M maksimum di tempat V = 0. Prinsip superposisi: boleh kira setiap beban secara berasingan, kemudian jumlahkan.</p>
+</section>
+
+<section id="c10-rel">
+<h2>Relations between load, shear force and bending moment</h2>
+<div class="key" data-copy="dV/dx = -q ; dM/dx = V ; d2M/dx2 = -q">$$\frac{dV}{dx}=-q(x)\qquad\frac{dM}{dx}=V(x)\qquad\frac{d^2M}{dx^2}=-q(x)$$</div>
+<p>($q$ positive downward.) Integrated forms: $V_2-V_1=-\int q\,dx$ (minus the load between the points) and $M_2-M_1=\int V\,dx$ (area of the SFD between the points).</p>
+<div class="tbl"><table>
+<tr><th>Load on segment</th><th>SFD shape</th><th>BMD shape</th></tr>
+<tr><td>None</td><td>Constant</td><td>Linear (ramp)</td></tr>
+<tr><td>UDL $q$</td><td>Linear, slope $-q$</td><td>Parabola (2nd degree)</td></tr>
+<tr><td>Triangular load</td><td>Parabola</td><td>Cubic</td></tr>
+<tr><td>Point load $P$</td><td>Jump of $P$</td><td>Kink (change of slope)</td></tr>
+<tr><td>Applied couple $M_0$</td><td>No change</td><td>Jump of $M_0$</td></tr>
+<tr><td>V = 0 (sign change)</td><td>—</td><td>Max or min of M</td></tr>
+</table></div>
+<p>Lecture summary (slide 9): constant SF ↔ ramp in BM; ramp in SF ↔ parabola in BM; zero in SF ↔ max/min in BM, for both point and distributed loads.</p>
+</section>
+
+<section id="c10-steps">
+<h2>Step-by-step: beams with distributed loads</h2>
+<ol class="steps">
+<li><b>Reactions:</b> replace each UDL by $qa$ at the centre of its length $a$ (for reactions only).</li>
+<li><b>Points of interest:</b> supports, point loads, couples, and where each distributed load <b>starts and ends</b>.</li>
+<li><b>Cut</b> inside each segment at $x$. On the kept part, the UDL portion of length $x$ (or $x-a$) has resultant $q\times$length acting at its own centre.</li>
+<li>$\sum F_y\Rightarrow V(x)$; $\sum M_{\text{cut}}\Rightarrow M(x)$ (e.g. UDL from 0 to $x$ gives $-qx\cdot\tfrac x2$).</li>
+<li><b>Find $M_{\max}$:</b> set $V(x)=0$, solve for $x$, substitute into $M(x)$ for that segment.</li>
+<li><b>Plot</b> linear V, parabolic M; mark values at points of interest and at $M_{\max}$; check M = 0 at end pins/rollers/free ends.</li>
+</ol>
+</section>
+
+<section id="c10-sup">
+<h2>Principle of superposition</h2>
+<ul>
+<li>Real structures carry many loads at once (dead + live + external actions such as wind or earthquake).</li>
+<li>For <b>linear elastic systems</b> (small deformations, material obeys Hooke's law), the total effect of several loads = sum of the effects of each load alone. Applies to reactions, internal forces, stresses and deflections.</li>
+<li>So you can solve each load separately (often using Data Book cases) and add.</li>
+<li><b>Elasticity:</b> the tendency of bodies to return to their original shape after the forces are removed. Perfect elasticity is an approximation; few materials stay purely elastic.</li>
+<li>Design codes combine loads with multiplicative factors (e.g. vertical loads + seismic) before superposing.</li>
+</ul>
+<div class="db"><b>Data Book:</b> §7.2 Linear elastic beams, pp.121–123: SFD/BMD, reactions, maximum moments and deflections for standard cases (point load, UDL, cantilever, simply supported, fixed). The lecturer says: "look at the solutions for BM and SF diagrams of beams in the Engineering Data Book and Krenk Tables 3.1–3.2: use these to practice!" Key: simply supported UDL $M_{\max}=qL^2/8$; central point load $M_{\max}=PL/4$; cantilever end load $M_{\max}=PL$; cantilever UDL $M_{\max}=qL^2/2$.</div>
+</section>
+
+<section id="c10-ex">
+<h2>Worked examples</h2>
+<figure class="dg">
+<svg viewBox="0 0 600 360" role="img" aria-label="UDL on simply supported beam with SFD and BMD">
+<rect width="600" height="360" class="bgp"/>
+<path d="M80 80 H480" class="mem2"/><use href="#pin" x="80" y="80"/><use href="#roller" x="480" y="80"/>
+<path d="M80 40 H480" class="d-q"/>
+<path d="M100 40 V74 M160 40 V74 M220 40 V74 M280 40 V74 M340 40 V74 M400 40 V74 M460 40 V74" class="d-q" marker-end="url(#ao)"/>
+<text x="250" y="30" class="d-to">10 kN/m</text>
+<text x="66" y="68" class="d-t">A</text><text x="488" y="68" class="d-t">B</text><text x="270" y="134" class="d-tb">4 m</text>
+<text x="40" y="132" class="d-tg">20 kN</text><text x="470" y="132" class="d-tg">20 kN</text>
+<path d="M80 200 H480" class="d-ax"/><text x="20" y="204" class="d-t">V</text>
+<path d="M80 200 V160 L480 240 V200 Z" class="area-p"/>
+<text x="86" y="154" class="d-tg">+20</text><text x="430" y="258" class="d-tr">−20 kN</text><text x="284" y="194" class="d-ts">V = 0 at x = 2</text>
+<path d="M80 280 H480" class="d-ax"/><text x="20" y="284" class="d-t">M</text>
+<path d="M80 280 Q280 400 480 280 Z" class="area-p"/>
+<text x="240" y="352" class="d-tp">+20 kN·m = qL²/8</text>
+</svg>
+<figcaption>Fig 10.1 Lecture Example 2 (W3-12 slides 4–11): UDL over the whole span.</figcaption>
+</figure>
+<div class="ex" id="c10-e1"><h4>Example 10.1 (lecture, simple): UDL over the whole span</h4>
+<div class="exq">Simply supported beam AB, span 4 m, UDL 10 kN/m. Find $V(x)$, $M(x)$ and $M_{\max}$.</div>
+<details><summary>Step-by-step solution</summary><ol class="sol">
+<li>Resultant $10\times4=40$ kN at 2 m → $y_A=y_B=20$ kN.</li>
+<li>Cut at $x$, keep the left part: load on it $10x$ kN at $x/2$ from the cut.</li>
+<li>$\sum F_y$: $20-10x-V=0\Rightarrow V=20-10x$ (linear): $V(0)=20$, $V(4)=-20$ kN.</li>
+<li>$\sum M_{\text{cut}}$: $M-20x+10x\cdot\tfrac x2=0\Rightarrow M=20x-5x^2$ (parabola): $M(0)=M(4)=0$, $M(2)=40-20=20$ kN·m.</li>
+<li>$M_{\max}$ at $V=0$: $x=2$ m, $M_{\max}=20$ kN·m $=qL^2/8=10(16)/8$ ✓ (Data Book §7.2).</li>
+<li>At the max, the slope of the BMD tangent is zero, exactly like $V$ there (lecture slide 8).</li></ol></details></div>
+
+<figure class="dg">
+<svg viewBox="0 0 600 360" role="img" aria-label="Partial UDL beam with SFD and BMD">
+<rect width="600" height="360" class="bgp"/>
+<path d="M80 80 H480" class="mem2"/><use href="#pin" x="80" y="80"/><use href="#roller" x="480" y="80"/>
+<path d="M80 40 H380" class="d-q"/>
+<path d="M100 40 V74 M160 40 V74 M220 40 V74 M280 40 V74 M340 40 V74" class="d-q" marker-end="url(#ao)"/>
+<text x="200" y="30" class="d-to">10 kN/m</text>
+<text x="66" y="68" class="d-t">A</text><text x="376" y="68" class="d-t">B</text><text x="488" y="68" class="d-t">C</text>
+<text x="220" y="134" class="d-tb">3 m</text><text x="424" y="134" class="d-tb">1 m</text>
+<text x="30" y="132" class="d-tg">18.75 kN</text><text x="470" y="132" class="d-tg">11.25 kN</text>
+<path d="M80 200 H480" class="d-ax"/><text x="20" y="204" class="d-t">V</text>
+<path d="M80 200 V162 L380 222 H480 V200 Z" class="area-p"/>
+<text x="86" y="156" class="d-tg">+18.75</text><text x="400" y="240" class="d-tr">−11.25 kN</text><text x="266" y="194" class="d-ts">x = 1.875 m</text>
+<path d="M80 280 H480" class="d-ax"/><text x="20" y="284" class="d-t">M</text>
+<path d="M80 280 Q240 370 380 314 L480 280 Z" class="area-p"/>
+<text x="180" y="346" class="d-tp">17.58 kN·m</text><text x="380" y="334" class="d-tp">11.25</text>
+</svg>
+<figcaption>Fig 10.2 Lecture partial-load example (W3-12 slides 13–19).</figcaption>
+</figure>
+<div class="ex" id="c10-e2"><h4>Example 10.2 (lecture, exam level): partial UDL, where is $M_{\max}$?</h4>
+<div class="exq">Beam AC, span 4 m, pin A, roller C. UDL 10 kN/m from A to B ($x=0$ to 3 m); BC unloaded (1 m). Draw SFD and BMD and find $M_{\max}$.</div>
+<details><summary>Step-by-step solution</summary><ol class="sol">
+<li><b>Reactions:</b> resultant 30 kN at 1.5 m. $\sum M_A$: $4y_C=30(1.5)=45\Rightarrow y_C=11.25$ kN; $y_A=30-11.25=18.75$ kN.</li>
+<li><b>AB</b> ($0&lt;x&lt;3$): $V=18.75-10x$ → $V(0)=18.75$, $V(3)=-11.25$ kN. $M=18.75x-5x^2$ → $M(3)=56.25-45=11.25$ kN·m.</li>
+<li><b>BC</b> ($3&lt;x&lt;4$): whole 30 kN at 1.5 m is now on the left part: $V=18.75-30=-11.25$ kN (constant). $M=18.75x-30(x-1.5)$ → $M(3)=11.25$, $M(4)=75-75=0$ ✓.</li>
+<li><b>$M_{\max}$:</b> $V=0$ in AB: $18.75-10x=0\Rightarrow x=1.875$ m. $M=18.75(1.875)-5(1.875)^2=35.16-17.58=17.58$ kN·m.</li>
+<li>Shapes: SFD linear then constant; BMD parabolic then linear. No jumps because there are no point loads inside the span.</li></ol></details></div>
+
+<div class="ex" id="c10-e3"><h4>Example 10.3 (lecture, exam level): superposition of a UDL and a point load</h4>
+<div class="exq">Beam AB, span 4 m. UDL 10 kN/m from A to D ($x=0$ to 3 m); 3 kN point load at C ($x=1$ m). Find SFD, BMD and $M_{\max}$, then check by superposing Examples 9.1 and 10.2.</div>
+<details><summary>Step-by-step solution</summary><ol class="sol">
+<li><b>Reactions:</b> $y_A+y_B=3+30=33$ kN. $\sum M_A$: $4y_B=3(1)+30(1.5)=48\Rightarrow y_B=12$ kN, $y_A=21$ kN.</li>
+<li><b>Superposition check:</b> 3 kN at 1 m alone (Example 9.1): $y_A=2.25$, $y_B=0.75$. UDL alone (Example 10.2): $y_A=18.75$, $y_B=11.25$. Sum: 21 and 12 ✓.</li>
+<li><b>AC</b> ($0&lt;x&lt;1$): $V=21-10x$: 21 → 11 kN. $M=21x-5x^2$: $M(1)=16$ kN·m.</li>
+<li><b>CD</b> ($1&lt;x&lt;3$): $V=21-3-10x=18-10x$: 8 → −12 kN. Changes sign at $x=1.8$ m. $M=21x-5x^2-3(x-1)$: $M(3)=63-45-6=12$ kN·m.</li>
+<li><b>$M_{\max}$</b> at $x=1.8$: $M=37.8-16.2-2.4=19.2$ kN·m (lecture: ≈19 kN·m).</li>
+<li><b>DB</b> ($3&lt;x&lt;4$): $V=21-33=-12$ kN; $M=21x-30(x-1.5)-3(x-1)$: $M(4)=84-75-9=0$ ✓.</li>
+<li>Superposition of the diagrams: at $x=1$, $M=2.25$ (point load) $+\,[18.75-5]=13.75$ (UDL) $=16$ ✓.</li></ol></details></div>
+
+<figure class="dg">
+<svg viewBox="0 0 600 340" role="img" aria-label="Beam with point load and applied couple, SFD and BMD with jump">
+<rect width="600" height="340" class="bgp"/>
+<path d="M80 80 H480" class="mem2"/><use href="#pin" x="80" y="80"/><use href="#roller" x="480" y="80"/>
+<path d="M180 30 V72" class="d-f" marker-end="url(#ar)"/><text x="188" y="42" class="d-tr">3 kN</text>
+<path d="M360 104 A24 24 0 1 1 384 80" class="d-m" marker-end="url(#ap)"/><text x="392" y="46" class="d-tp">50 kN·m (clockwise)</text>
+<text x="66" y="68" class="d-t">A</text><text x="172" y="68" class="d-t">C</text><text x="352" y="122" class="d-t">D</text><text x="488" y="68" class="d-t">B</text>
+<text x="124" y="140" class="d-tb">1 m</text><text x="260" y="140" class="d-tb">2 m</text><text x="420" y="140" class="d-tb">1 m</text>
+<path d="M80 190 H480" class="d-ax"/><text x="20" y="194" class="d-t">V</text>
+<rect x="80" y="190" width="100" height="20" class="area-n"/><rect x="180" y="190" width="300" height="26" class="area-n"/>
+<text x="90" y="228" class="d-tr">−10.25</text><text x="300" y="232" class="d-tr">−13.25 kN</text>
+<path d="M80 270 H480" class="d-ax"/><text x="20" y="274" class="d-t">M</text>
+<path d="M80 270 L180 256 L360 220 V270 Z" class="area-n"/><path d="M360 270 V288 L480 270 Z" class="area-p"/>
+<text x="140" y="250" class="d-tr">−10.25</text><text x="300" y="214" class="d-tr">−36.75</text><text x="370" y="306" class="d-tp">+13.25 kN·m</text>
+<path d="M366 222 V286" class="dash"/><text x="386" y="250" class="d-ts">jump = 50</text>
+</svg>
+<figcaption>Fig 10.3 Lecture applied-moment example (W3-12 slides 30–31). Hogging (−) plotted on the compression (top) side here, sagging (+) on the reference-line side.</figcaption>
+</figure>
+<div class="ex" id="c10-e4"><h4>Example 10.4 (lecture, university level): applied couple</h4>
+<div class="exq">Beam AB, span 4 m, pin A, roller B. 3 kN down at C ($x=1$ m); clockwise couple 50 kN·m at D ($x=3$ m). Draw SFD and BMD.</div>
+<details><summary>Step-by-step solution</summary><ol class="sol">
+<li><b>Reactions:</b> $\sum M_A$ (anticlockwise +): $4y_B-3(1)-50=0\Rightarrow y_B=13.25$ kN. $\sum F_y$: $y_A=3-13.25=-10.25$ kN (acts downward).</li>
+<li><b>AC</b>: $V=-10.25$ kN; $M=-10.25x$ → $M(1)=-10.25$ kN·m.</li>
+<li><b>CD</b>: $V=-10.25-3=-13.25$ kN; $M=-10.25x-3(x-1)$ → $M(3)=-30.75-6=-36.75$ kN·m.</li>
+<li><b>DB</b>: V unchanged (a couple has no net force): $-13.25$ kN. $M=-10.25x-3(x-1)+50$ → $M(3^+)=13.25$, $M(4)=-41-9+50=0$ ✓.</li>
+<li>The couple produces a <b>jump in the BMD</b> of 50 kN·m (−36.75 → +13.25); a clockwise couple makes M jump up when moving left to right.</li></ol></details></div>
+</section>
+
+<section id="c10-qual">
+<h2>Obtaining diagrams qualitatively (sketch first, then calculate)</h2>
+<ol>
+<li>From the loads, decide the SFD shape on each segment (table above) and draw jumps at point loads and reactions.</li>
+<li>Integrate mentally: positive V → M increasing; negative V → M decreasing; V = 0 → peak.</li>
+<li>Use end conditions: M = 0 at free ends and end pins/rollers; at a fixed end M equals the support moment.</li>
+<li>Then compute only the key values (reactions, V at segment ends, M at segment ends and at V = 0).</li>
+</ol>
+</section>
+
+<section id="c10-mist">
+<h2>Common mistakes</h2>
+<ul class="mist">
+<li><b>Using the full UDL resultant inside a cut</b> that only contains part of the load: use $q\times$(loaded length on the kept part).</li>
+<li><b>Taking $M_{\max}$ at mid-span</b> for an unsymmetric load: always solve $V=0$.</li>
+<li><b>Expecting a jump in V at a couple</b> (there isn't one) or forgetting the jump in M.</li>
+<li><b>Superposing non-linear cases:</b> superposition needs a linear elastic system.</li>
+</ul>
+</section>
+
+<section id="c10-sum">
+<h2>Summary</h2>
+<div class="sum"><ul>
+<li>$dV/dx=-q$, $dM/dx=V$. UDL → linear V, parabolic M.</li>
+<li>$M_{\max}$ at $V=0$: solve $V(x)=0$ in the right segment.</li>
+<li>Couple → jump in M equal to the couple; no change in V.</li>
+<li>Superposition: add reactions/diagrams of individual loads (linear elastic systems only). Data Book §7.2 pp.121–123.</li>
+</ul></div>
+</section>
+
+<section id="c10-pq">
+<h2>Practice questions</h2>
+<div class="pq" id="c10-p1"><span class="lv l1">L1</span> Cantilever, length 2 m, UDL 6 kN/m. Give the fixed-end shear and moment.
+<details><summary>Show worked answer</summary>$V=qL=12$ kN; $M=-qL^2/2=-12$ kN·m (hogging).</details></div>
+<div class="pq" id="c10-p2"><span class="lv l2">L2</span> Simply supported 6 m beam with UDL 5 kN/m plus 12 kN at mid-span. Find $M_{\max}$ by superposition.
+<details><summary>Show worked answer</summary>$qL^2/8=5(36)/8=22.5$; $PL/4=12(6)/4=18$; both peak at mid-span → $M_{\max}=40.5$ kN·m.</details></div>
+<div class="pq" id="c10-p3"><span class="lv l3">L3</span> Beam span 5 m, UDL 8 kN/m on the right 2 m only. Find $M_{\max}$ and its position.
+<details><summary>Show worked answer</summary>Resultant 16 kN at $x=4$: $y_B=16(4)/5=12.8$, $y_A=3.2$ kN. In the loaded part, $V=3.2-8(x-3)=0\Rightarrow x=3.4$ m. $M=3.2(3.4)-4(0.4)^2=10.88-0.64=10.24$ kN·m.</details></div>
+<div class="pq" id="c10-p4"><span class="lv l4">L4</span> A triangular load rises from 0 at A to $q_0$ at B on a simply supported beam of span L. Find $M_{\max}$.
+<details><summary>Show worked answer</summary>Resultant $q_0L/2$ at $2L/3$: $y_A=q_0L/6$, $y_B=q_0L/3$. $V(x)=q_0L/6-q_0x^2/(2L)=0\Rightarrow x=L/\sqrt3$. $M(x)=q_0Lx/6-q_0x^3/(6L)$ → $M_{\max}=\dfrac{q_0L^2}{9\sqrt3}\approx0.0642\,q_0L^2$.</details></div>
+</section>
+<p class="src">Sources: Lecture W3 (12) Internal forces with distributed loads and the Principle of superposition, slides 3–31. Krenk &amp; Høgsberg Ch.3 to §3.4, Tables 3.1–3.2. Engineering Data Book §7.2 pp.121–123.</p>

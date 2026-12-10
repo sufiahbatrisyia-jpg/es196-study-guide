@@ -1,0 +1,136 @@
+<section id="c27-obj">
+<h2>What this chapter is</h2>
+<ul class="obj">
+<li>The four exam-style problems from the Week 10 revision lectures (W10-35, parts 1–4), fully solved and checked.</li>
+<li>Each one links several chapters, as exam questions do: reactions → internal forces → stresses → principal stresses / failure / buckling / deformation.</li>
+<li>Use the roadmaps below as your checklist in the exam.</li>
+</ul>
+<p class="bm"><b>BM:</b> Soalan peperiksaan biasanya gabungkan beberapa topik. Ikut "roadmap": tindak balas sokongan → daya dalaman (N, V, M) → tegasan → semakan (kegagalan / lengkokan / ubah bentuk).</p>
+</section>
+
+<section id="c27-road">
+<h2>Lecturer's solution roadmaps</h2>
+<div class="tbl"><table>
+<tr><th>Roadmap 1: external forces and reactions</th><th>Roadmap 2: internal forces</th></tr>
+<tr><td><ol><li>Identify the supports (roller 1, pin 2, fixed 3 reactions).</li><li>Assume directions for unknowns (signs will correct themselves).</li><li>Resolve forces into perpendicular components.</li><li>ΣFx = 0, ΣFy = 0.</li><li>Take moments about carefully chosen points.</li></ol></td>
+<td><ol><li>Reactions first (Roadmap 1).</li><li>Keep a consistent sign convention (Krenk Fig 3.2: reference line, tension +).</li><li>Compute V and M at key points; plot.</li><li>Sketch the shapes between points (q–V–M relations).</li><li>Only restrained (fixed) ends carry moment reactions.</li></ol></td></tr>
+</table></div>
+<div class="db"><b>Data Book:</b> the right-handed axes in the lecture match the Data Book. Look up section properties (§4.6 pp.61–62), bending (§7.1 p.119), torsion (§7.4 p.125), stress transformation and principal stresses (§5.11 pp.85–87), yield criteria (§5.14 p.91), Euler (§7.6 p.127). "Look at the Engineering Databook!" (revision slide 19).</div>
+</section>
+
+<section id="c27-ex">
+<h2>Revision problems</h2>
+<figure class="dg">
+<svg viewBox="0 0 600 260" role="img" aria-label="L-frame: column A-C-D 4 m with UDL 6 kN/m over CD, beam D-E-B 6 m with 15 kN at 45 degrees at E, roller at B">
+<rect width="600" height="260" class="bgp"/>
+<path d="M100 220 V60 H460" class="mem"/>
+<use href="#pin" x="100" y="220"/><use href="#roller" x="460" y="60"/>
+<path d="M50 60 V180" class="d-q"/>
+<path d="M50 80 H96 M50 120 H96 M50 160 H96" class="d-q" marker-end="url(#ao)"/>
+<text x="10" y="54" class="d-to">6 kN/m</text>
+<path d="M330 10 L284 56" class="d-f" marker-end="url(#ar)"/><text x="336" y="20" class="d-tr">15 kN at 45°</text>
+<text x="104" y="234" class="d-t">A</text><text x="106" y="186" class="d-t">C</text><text x="106" y="78" class="d-t">D</text><text x="282" y="78" class="d-t">E</text><text x="470" y="56" class="d-t">B</text>
+<text x="180" y="100" class="d-ts">3 m</text><text x="360" y="100" class="d-ts">3 m</text>
+<path d="M120 60 V180" class="d-d" marker-start="url(#ab)" marker-end="url(#ab)"/><text x="126" y="140" class="d-tb">3 m</text>
+<path d="M520 60 V220" class="d-d" marker-start="url(#ab)" marker-end="url(#ab)"/><text x="526" y="144" class="d-tb">4 m</text>
+<path d="M100 220 H460" class="dash"/>
+</svg>
+<figcaption>Fig 27.1 Revision Example 1 (W10-35 part 1): UDL on CD (C is 1 m above A), inclined load at midspan E.</figcaption>
+</figure>
+<div class="ex" id="c27-e1"><h4>Example 27.1 (revision 1): internal forces in an L-frame</h4>
+<div class="exq">Pin at A, roller at B (vertical reaction). Column A–C–D (4 m; UDL 6 kN/m acting to the right on CD, 3 m long). Beam D–E–B (6 m) with 15 kN at 45° (down and to the left) at E. (a) Reactions; (b) N, V, M equations; (c) diagrams.</div>
+<details><summary>Step-by-step solution</summary><ol class="sol">
+<li>Loads: UDL resultant 18 kN → at 2.5 m above A. Inclined load: $15\cos45°=15\sin45°=10.61$ kN, components ← and ↓.</li>
+<li>$\sum F_x=0$: $x_A+18-10.61=0$ ⇒ $x_A=-7.39$ kN (acts to the <b>left</b>).</li>
+<li>$\sum M_A=0$ (anticlockwise +): $6y_B-18(2.5)+[3(-10.61)-4(-10.61)]=0$ ⇒ $6y_B-45+10.61=0$ ⇒ $y_B=5.73$ kN ↑.</li>
+<li>$\sum F_y=0$: $y_A=10.61-5.73=4.88$ kN ↑.</li>
+<li><b>Column, A to C</b> (0 ≤ s ≤ 1 m from A): $N=-4.88$ kN (C); shear $V=7.39$ kN; $M=7.39s$ ⇒ $M_C=7.39$ kN·m.</li>
+<li><b>Column, C to D</b> (u = s − 1, 0 ≤ u ≤ 3): $V=7.39-6u$ (zero at u = 1.23 m); $M=7.39(1+u)-3u^2$. $M_{max}=11.94$ kN·m at u = 1.23 m; $M_D=29.56-27=2.56$ kN·m; $V_D=-10.61$ kN.</li>
+<li><b>Beam D to E</b> (0 ≤ x ≤ 3): $N=-10.61$ kN (C); $V=+4.88$ kN; $M=2.56+4.88x$ ⇒ $M_E=17.19$ kN·m.</li>
+<li><b>Beam E to B</b>: $N=0$; $V=4.88-10.61=-5.73$ kN; $M=17.19-5.73(x-3)$ ⇒ $M_B=0$ ✓.</li>
+<li>Diagrams (as slide 15): N −4.88 (column), −10.61 (DE), 0 (EB); V +7.39 → −10.61 (column, linear on CD), +4.88 / −5.73 (beam); M 7.39 → 11.94 (max) → 2.56 (column), 2.56 → 17.19 → 0 (beam).</li></ol></details></div>
+
+<figure class="dg">
+<svg viewBox="0 0 600 250" role="img" aria-label="Truss with joints A B C D E F G, loads 40 kN at C, 20 kN at E, 10 kN horizontal at G">
+<rect width="600" height="250" class="bgp"/>
+<path d="M100 180 V60 H313 M100 180 H420 M100 180 L207 60 V180 M313 60 V180 M313 60 L420 180" class="mem"/>
+<path d="M207 60 L313 180" class="mem"/>
+<use href="#pin" x="100" y="180"/><path d="M80 40 V80" class="d-ax"/><path d="M80 46 l-8 8 M80 60 l-8 8 M80 74 l-8 8" class="hatch"/><circle cx="90" cy="60" r="4" class="j"/>
+<path d="M207 184 V226" class="d-f" marker-end="url(#ar)"/><text x="190" y="242" class="d-tr">40 kN</text>
+<path d="M313 184 V226" class="d-f" marker-end="url(#ar)"/><text x="300" y="242" class="d-tr">20 kN</text>
+<path d="M424 180 H480" class="d-f" marker-end="url(#ar)"/><text x="440" y="170" class="d-tr">10 kN</text>
+<text x="92" y="50" class="d-t">B</text><text x="200" y="50" class="d-t">D</text><text x="306" y="50" class="d-t">F</text><text x="76" y="196" class="d-t">A</text><text x="214" y="200" class="d-t">C</text><text x="320" y="200" class="d-t">E</text><text x="424" y="200" class="d-t">G</text>
+<text x="440" y="100" class="d-ts">panels 3 m, height 4 m</text>
+</svg>
+<figcaption>Fig 27.2 Revision Example 2 (W10-35 part 2). B is a roller against the wall (horizontal reaction only); A is a pin. Diagonals AD, DE and FG; verticals AB, CD, EF.</figcaption>
+</figure>
+<div class="ex" id="c27-e2"><h4>Example 27.2 (revision 2): truss forces, stresses and strains</h4>
+<div class="exq">A(0,0), C(3,0), E(6,0), G(9,0); B(0,4), D(3,4), F(6,4). Loads: 40 kN ↓ at C, 20 kN ↓ at E, 10 kN → at G. A = 600 mm² for all members; E = 90 GPa except EF, EG, FG (70 GPa). Find N in DF, DE, EC, EG, then their stresses and strains.</div>
+<details><summary>Step-by-step solution</summary><ol class="sol">
+<li>Reactions (for completeness): $\sum M_A=0$: $-4x_B-3(40)-6(20)=0$ ⇒ $x_B=-60$ kN; $y_A=60$ kN; $x_A=50$ kN.</li>
+<li>Joint G: only FG has a vertical component ⇒ $N_{FG}=0$. Horizontal: $-N_{EG}+10=0$ ⇒ $N_{EG}=+10$ kN (T).</li>
+<li>Joint F: FG = 0, no load ⇒ $N_{DF}=0$, $N_{EF}=0$ (zero-force members).</li>
+<li>Joint E: $\sum F_y$: $0.8N_{DE}-20=0$ ⇒ $N_{DE}=+25$ kN (T). $\sum F_x$: $-0.6(25)-N_{CE}+10=0$ ⇒ $N_{CE}=-5$ kN (C).</li>
+<li>Stresses ($A=600$): DF 0; DE $25\,000/600=41.7$ MPa; EC $-8.3$ MPa; EG $16.7$ MPa.</li>
+<li>Strains $\varepsilon=\sigma/E$: DF 0; DE $41.7/90\,000=4.63\times10^{-4}$; EC $-9.26\times10^{-5}$; EG $16.7/70\,000=2.38\times10^{-4}$.</li>
+<li>All member forces (slide 11): AB 0, AC −5, AD −75, BD 60, CD 40, CE −5, DE 25, DF 0, EF 0, EG 10, FG 0 kN.</li></ol></details></div>
+
+<figure class="dg">
+<svg viewBox="0 0 600 230" role="img" aria-label="Steel hanger AB supporting timber beam BC with load at D">
+<rect width="600" height="230" class="bgp"/>
+<rect x="70" y="20" width="60" height="8" class="fill-k"/><path d="M100 28 V170" class="mem2"/><circle cx="100" cy="28" r="5" class="j"/>
+<path d="M100 170 H460" class="mem"/><circle cx="100" cy="170" r="5" class="j"/><circle cx="460" cy="170" r="5" class="j"/><rect x="464" y="140" width="10" height="60" class="fill-k"/>
+<path d="M220 110 V166" class="d-f" marker-end="url(#ar)"/><text x="226" y="120" class="d-tr">F = 100 kN</text>
+<text x="80" y="20" class="d-t">A</text><text x="80" y="190" class="d-t">B</text><text x="214" y="190" class="d-t">D</text><text x="480" y="174" class="d-t">C</text>
+<text x="110" y="100" class="d-tb">steel Ø20, 2L</text><text x="140" y="214" class="d-ts">L</text><text x="330" y="214" class="d-ts">2L</text>
+<text x="300" y="150" class="d-to">timber 200 × 400</text>
+</svg>
+<figcaption>Fig 27.3 Revision Example 3 (W10-35 part 3), L = 2 m.</figcaption>
+</figure>
+<div class="ex" id="c27-e3"><h4>Example 27.3 (revision 3): stresses, principal stresses and Tresca</h4>
+<div class="exq">Steel bar AB (Ø20 mm, E = 210 GPa, f<sub>y</sub> = 355 MPa, length 2L) hangs from A and supports end B of a timber beam BC (b = 200, h = 400 mm, E = 10 GPa, f<sub>y</sub> = 60 MPa), pinned at C. F = 100 kN at D, L from B; BC = 3L, L = 2 m. (a) Max normal and shear stress in BC; (b) principal stresses; (c) Tresca check at D.</div>
+<details><summary>Step-by-step solution</summary><ol class="sol">
+<li>Moments about C: $N_{AB}(3L)=F(2L)$ ⇒ $N_{AB}=\tfrac23F=66.7$ kN (T). Beam: $V=+\tfrac23F=66.7$ kN on BD, $-\tfrac13F=-33.3$ kN on DC; $M_D=\tfrac23FL=133.3$ kN·m; no axial force in BC.</li>
+<li>(a) $\sigma_{max}=\dfrac{M_D}{W}=\dfrac{6(133.3\times10^6)}{200(400)^2}=25.0$ MPa (tension bottom, compression top). $\tau_{max}=\dfrac{3V}{2bh}=\dfrac{3(66\,667)}{2(200)(400)}=1.25$ MPa (NA, segment BD).</li>
+<li>(b) At D, bottom fibre: σ = +25, τ = 0 ⇒ σ₁ = 25, σ₂ = 0. Top: σ₁ = 0, σ₂ = −25. NA (just left of D): σ = 0, τ = 1.25 ⇒ σ₁,₂ = ±1.25 MPa at 45°. Any intermediate fibre: $\sigma_{1,2}=\sigma/2\pm\sqrt{(\sigma/2)^2+\tau^2}$, all smaller than the extremes here.</li>
+<li>(c) Tresca: extreme fibre (σ₂ = 0, same-sign case): $\max|\sigma_i|=25\le60$ ✓. NA: $\sigma_1-\sigma_2=2.5\le60$ ✓. Beam is safe (utilisation 42%).</li>
+<li>Bonus: bar AB: $\sigma=66\,667/314.2=212$ MPa ≤ 355 ✓; elongation $\delta=\dfrac{66\,667(4000)}{314.2(210\,000)}=4.04$ mm.</li></ol></details></div>
+
+<figure class="dg">
+<svg viewBox="0 0 520 250" role="img" aria-label="Square pin-jointed frame A B C D with diagonal CB and load P at C">
+<rect width="520" height="250" class="bgp"/>
+<path d="M160 200 V50 H310 V200 M160 50 L310 200" class="mem"/>
+<use href="#pin" x="160" y="200"/><use href="#pin" x="310" y="200"/>
+<circle cx="160" cy="50" r="5" class="j"/><circle cx="310" cy="50" r="5" class="j"/>
+<path d="M90 50 H154" class="d-f" marker-end="url(#ar)"/><text x="90" y="40" class="d-tr">P</text>
+<text x="146" y="40" class="d-t">C</text><text x="314" y="40" class="d-t">D</text><text x="140" y="218" class="d-t">A</text><text x="318" y="218" class="d-t">B</text>
+<path d="M350 50 V200" class="d-d" marker-start="url(#ab)" marker-end="url(#ab)"/><text x="356" y="130" class="d-tb">5 m</text>
+<path d="M160 236 H310" class="d-d" marker-start="url(#ab)" marker-end="url(#ab)"/><text x="226" y="232" class="d-tb">5 m</text>
+<text x="200" y="110" class="d-to">CB: tube 50/40</text>
+</svg>
+<figcaption>Fig 27.4 Revision Example 4 (W10-35 part 4).</figcaption>
+</figure>
+<div class="ex" id="c27-e4"><h4>Example 27.4 (revision 4): yield, buckling and elongation</h4>
+<div class="exq">Pin-jointed frame, load P → at C. $N_{AC}=P$ (T), $N_{BC}=-P\sqrt2$ (C). CB: hollow circle $r_o=50$, $r_i=40$ mm. Other members A = 350 mm². Yield 325 MPa, E = 210 GPa. (a) I of CB; (b) max P before AC yields; (c) critical load of CB; (d) elongation of AC for P = 50 kN.</div>
+<details><summary>Step-by-step solution</summary><ol class="sol">
+<li>(a) $I=\dfrac{\pi(r_o^4-r_i^4)}{4}=\dfrac{\pi(50^4-40^4)}{4}=2.90\times10^6$ mm⁴.</li>
+<li>(b) $\sigma_{AC}=P/350\le325$ ⇒ $P_{max}=113.75$ kN.</li>
+<li>(c) $L_{CB}=5\sqrt2=7.071$ m, pin–pin (K = 1): $P_{cr}=\dfrac{\pi^2(210\,000)(2.898\times10^6)}{7071^2}=120.1$ kN. Since $N_{BC}=P\sqrt2$, buckling limits $P\le120.1/\sqrt2=84.9$ kN, which governs over (b).</li>
+<li>(d) $\delta_{AC}=\dfrac{NL}{EA}=\dfrac{50\,000(5000)}{210\,000(350)}=3.40$ mm.</li>
+<li>Check CB yield: $A_{CB}=\pi(50^2-40^2)=2827$ mm²; at P = 84.9 kN, $\sigma=120\,100/2827=42.5$ MPa ≪ 325: CB buckles long before it yields.</li></ol></details></div>
+</section>
+
+<section id="c27-sum">
+<h2>Revision checklist (W10 summary slides)</h2>
+<ul>
+<li>Forces, components, moments, equilibrium (ΣF = 0, ΣM = 0); supports (roller/pin/fixed).</li>
+<li>Free body diagrams; internal N, V, M with sign convention; q–V–M relations ($dV/dx=-q$, $dM/dx=V$).</li>
+<li>Trusses: joints and sections; zero-force members.</li>
+<li>Stress σ = P/A, τ; strain; Hooke (E, G, ν); 3D Hooke; $G=E/2(1+\nu)$.</li>
+<li>Axial deformation $\delta=\sum P_iL_i/A_iE_i$.</li>
+<li>Flexure $\sigma=-My/I$, $W=I/c$; Euler–Bernoulli $EIv''''=q$ with boundary conditions.</li>
+<li>Shear formula $\tau=VQ/It$; torsion $\tau=T\rho/J$, $\phi=\sum TL/JG$.</li>
+<li>Stress transformation, principal stresses, Mohr's circle.</li>
+<li>Tresca, von Mises, Rankine, Mohr; Euler buckling $\pi^2EI/(KL)^2$; design $\sigma_D\le\sigma_{allow}$.</li>
+</ul>
+</section>

@@ -1,0 +1,170 @@
+<section id="c24-obj">
+<h2>Learning objectives</h2>
+<ul class="obj">
+<li>Distinguish ductile failure (yielding, necking) from brittle failure (sudden fracture).</li>
+<li>Explain why failure criteria are needed for multi-axial stress states and why they are written in terms of principal stresses.</li>
+<li>Apply the <b>Tresca</b> (maximum shear stress) and <b>von Mises</b> (maximum distortion energy) criteria to ductile materials, including the three sign cases of Tresca.</li>
+<li>Apply the <b>Rankine</b> (maximum normal stress) and <b>Mohr</b> failure criteria to brittle materials.</li>
+<li>Draw and interpret the failure surfaces in the (σ₁, σ₂) plane.</li>
+</ul>
+</section>
+
+<section id="c24-idea">
+<h2>The big idea</h2>
+<div class="plain">
+<p><b>In plain words.</b> A tension test tells you one number: the stress at which a bar yields (Y) or breaks (σ<sub>ult</sub>). But a real point in a shaft or beam carries σ and τ together. Which combination is "as bad as" the tension test? A <b>failure criterion</b> answers that: turn the stress state into principal stresses, plug them into the criterion, and compare with the tension-test value. Ductile metals fail by <b>shear slip</b>, so their criteria look at shear (Tresca) or shape-changing energy (von Mises). Brittle materials fail by <b>tension cracking</b>, so their criteria look at the largest normal stress (Rankine) or at test-based envelopes (Mohr).</p>
+</div>
+<p class="bm"><b>BM:</b> Langkah: (1) daya dalaman → (2) tegasan σ, τ di titik kritikal → (3) tegasan prinsipal σ₁, σ₂ → (4) masukkan dalam kriteria. Mulur (ductile): Tresca atau von Mises. Rapuh (brittle): Rankine atau Mohr.</p>
+<div class="tbl"><table>
+<tr><th>Material</th><th>Failure is</th><th>Theories</th></tr>
+<tr><td>Ductile (mild steel, aluminium)</td><td>initiation of <b>yielding</b> (Y); then necking and fracture at σ<sub>f</sub></td><td>Tresca (maximum shear stress); von Mises (maximum distortion energy)</td></tr>
+<tr><td>Brittle (cast iron, concrete, chalk)</td><td><b>fracture</b>, little or no elastic/plastic warning; usually much stronger in compression</td><td>Rankine (maximum normal stress); Mohr's failure criterion</td></tr>
+</table></div>
+</section>
+
+<section id="c24-tresca">
+<h2>Ductile: Tresca (maximum shear stress) criterion</h2>
+<p>Yielding of ductile metals happens by slip along crystal planes; in a tension test the slip lines (Lüders bands) are at <b>45°</b>, the planes of maximum shear. In the tension test at yield, σ₁ = Y, σ₂ = σ₃ = 0, so the Mohr circle has radius Y/2: $\tau_{max}=Y/2$.</p>
+<p><b>Tresca (1868):</b> yielding begins when the <b>absolute maximum shear stress</b> reaches the value it has at yield in simple tension:</p>
+<div class="key" data-copy="Tresca: τmax,abs = τcr = Y/2. Plane stress (σ3 = 0): same signs → max(|σ1|,|σ2|) = Y ; opposite signs → |σ1 − σ2| = Y">$$\tau_{max,abs}=\tau_{cr}=\frac{Y}{2}$$</div>
+<p>For plane stress the third principal stress is 0, so the absolute maximum shear depends on the signs (use Mohr's circles of σ₁, σ₂ and 0):</p>
+<div class="tbl"><table>
+<tr><th>Case</th><th>τ<sub>max,abs</sub></th><th>Yield condition</th></tr>
+<tr><td>Both tensile (σ₁ &gt; σ₂ &gt; 0)</td><td>$\sigma_1/2$</td><td>$\sigma_1=Y$</td></tr>
+<tr><td>Both compressive (0 &gt; σ₁ &gt; σ₂)</td><td>$|\sigma_2|/2$</td><td>$|\sigma_2|=Y$</td></tr>
+<tr><td>Opposite signs (σ₁ &gt; 0 &gt; σ₂)</td><td>$(\sigma_1-\sigma_2)/2$</td><td>$\sigma_1-\sigma_2=Y$</td></tr>
+</table></div>
+<p>In the (σ₁, σ₂) plane this is a <b>hexagon</b>. A point inside → elastic; on the boundary → yields.</p>
+</section>
+
+<section id="c24-vm">
+<h2>Ductile: von Mises (maximum distortion energy) criterion</h2>
+<p>A deformed material stores strain energy; per unit volume (uniaxial) $u=\tfrac12\sigma\varepsilon$. For three principal stresses with Hooke's law:</p>
+<p>$u=\dfrac{1}{2E}\left[\sigma_1^2+\sigma_2^2+\sigma_3^2-2\nu(\sigma_1\sigma_2+\sigma_1\sigma_3+\sigma_3\sigma_2)\right]$</p>
+<p>Split each principal stress into a <b>hydrostatic</b> part $\sigma_h=(\sigma_1+\sigma_2+\sigma_3)/3$ (changes volume only) and a <b>deviatoric</b> part $\sigma_i-\sigma_h$ (changes shape). Experiments show materials do <b>not</b> yield under hydrostatic stress, only under deviatoric (distortion). Subtracting the hydrostatic energy:</p>
+<p>$u_d=\dfrac{1+\nu}{6E}\left[(\sigma_1-\sigma_2)^2+(\sigma_2-\sigma_3)^2+(\sigma_3-\sigma_1)^2\right]$; plane stress (σ₃ = 0): $u_d=\dfrac{1+\nu}{3E}(\sigma_1^2-\sigma_1\sigma_2+\sigma_2^2)$.</p>
+<p>Huber–Hencky–von Mises: yield when $u_d$ equals its value at yield in tension, $(u_d)_Y=\dfrac{1+\nu}{3E}Y^2$:</p>
+<div class="key" data-copy="von Mises (plane stress): σ1² − σ1σ2 + σ2² = Y² ; equivalent stress σv = sqrt(σ1² − σ1σ2 + σ2²) ≤ Y">$$\sigma_1^2-\sigma_1\sigma_2+\sigma_2^2=Y^2\qquad\Big(\sigma_v=\sqrt{\sigma_1^2-\sigma_1\sigma_2+\sigma_2^2}\le Y\Big)$$</div>
+<p>The surface is an <b>ellipse</b> that passes through the corners of the Tresca hexagon. Tresca lies inside it, so Tresca is the more <b>conservative</b> (safer) criterion; von Mises is closer to experiments.</p>
+<figure class="dg">
+<svg viewBox="0 0 600 300" role="img" aria-label="Tresca hexagon inside von Mises ellipse in sigma1 sigma2 plane">
+<rect width="600" height="300" class="bgp"/>
+<path d="M40 150 H360" class="d-ax" marker-end="url(#ak)"/><path d="M200 290 V10" class="d-ax" marker-end="url(#ak)"/>
+<text x="364" y="154" class="d-ts">σ₁</text><text x="206" y="16" class="d-ts">σ₂</text>
+<ellipse cx="200" cy="150" rx="141" ry="81.6" transform="rotate(-45 200 150)" class="area-p"/>
+<path d="M300 150 L300 50 L200 50 L100 150 L100 250 L200 250 Z" class="d-f" fill="none"/>
+<text x="304" y="166" class="d-ts">+Y</text><text x="70" y="166" class="d-ts">−Y</text><text x="206" y="46" class="d-ts">+Y</text><text x="206" y="266" class="d-ts">−Y</text>
+<circle cx="227" cy="230" r="5" class="j"/><text x="232" y="282" class="d-tb">example: (95.6, −286.6)</text>
+<text x="390" y="60" class="d-tr">— Tresca hexagon</text><text x="390" y="84" class="d-tp">▒ von Mises ellipse</text>
+<text x="390" y="120" class="d-ts">1st/3rd quadrant (same signs):</text><text x="390" y="138" class="d-ts">Tresca: |σ| = Y lines</text>
+<text x="390" y="164" class="d-ts">2nd/4th quadrant (opposite signs):</text><text x="390" y="182" class="d-ts">Tresca: σ₁ − σ₂ = Y lines</text>
+<text x="390" y="220" class="d-ts">Point between the two curves:</text><text x="390" y="238" class="d-ts">fails by Tresca, safe by von Mises</text>
+</svg>
+<figcaption>Fig 24.1 Yield surfaces in the principal stress plane (scale: Y = 360 MPa ↔ 100 px). The lecture example lies between them.</figcaption>
+</figure>
+<div class="db"><b>Data Book:</b> §5.14 Yield criteria, p.91: Tresca $\dfrac{\sigma_1-\sigma_3}{2}=k=\dfrac{S_y}{2}$ (σ₁ ≥ σ₂ ≥ σ₃, include σ₃ = 0 for plane stress!); von Mises $\sigma_v=\sqrt{\tfrac12[(\sigma_1-\sigma_2)^2+(\sigma_2-\sigma_3)^2+(\sigma_3-\sigma_1)^2]}=S_y$; shear yield: Tresca $\tau_y=0.5S_y$, von Mises $\tau_y=S_y/\sqrt3\approx0.577S_y$. Principal stresses §5.11 pp.85–87.</div>
+</section>
+
+<section id="c24-brittle">
+<h2>Brittle: Rankine and Mohr criteria</h2>
+<h3>Rankine (maximum normal stress)</h3>
+<p>Brittle materials fracture suddenly with no yielding. In a tension test fracture occurs at σ<sub>ult</sub>; in a torsion test (pure shear) fracture occurs when the tensile principal stress reaches σ<sub>ult</sub>, apparently unaffected by the compressive principal stress. So:</p>
+<div class="key" data-copy="Rankine: failure when |σ1| = σult or |σ2| = σult (square failure surface)">$$|\sigma_1|=\sigma_{ult}\quad\text{or}\quad|\sigma_2|=\sigma_{ult}$$</div>
+<p>Failure surface: a <b>square</b> in the (σ₁, σ₂) plane. It agrees well with brittle materials whose stress–strain curves are similar in tension and compression.</p>
+<h3>Mohr's failure criterion</h3>
+<p>When tension and compression strengths differ (typical: concrete, cast iron), do three tests and draw their Mohr circles:</p>
+<ul>
+<li>A: uniaxial <b>compression</b>: σ₁ = σ₂ = 0, σ₃ = (σ<sub>ult</sub>)<sub>c</sub>.</li>
+<li>B: uniaxial <b>tension</b>: σ₁ = (σ<sub>ult</sub>)<sub>t</sub>, σ₂ = σ₃ = 0.</li>
+<li>C: <b>torsion</b>: circle centred at the origin with radius τ<sub>ult</sub>.</li>
+</ul>
+<p>The two lines tangent to these circles, plus the outer arcs, form the <b>failure envelope</b>. Draw the Mohr circle of the stress state: if it touches the envelope, the material fails; if it lies inside, it does not. In the (σ₁, σ₂) plane this gives a shape with corners at (σ<sub>ult</sub>)<sub>t</sub> and (σ<sub>ult</sub>)<sub>c</sub>, cut off in the 2nd/4th quadrants.</p>
+<figure class="dg">
+<svg viewBox="0 0 600 220" role="img" aria-label="Mohr failure envelope with compression, tension and torsion circles">
+<rect width="600" height="220" class="bgp"/>
+<path d="M30 120 H580" class="d-ax" marker-end="url(#ak)"/><path d="M380 20 V215" class="d-ax"/><text x="584" y="124" class="d-ts">σ</text>
+<circle cx="240" cy="120" r="140" class="area-p" opacity=".5"/>
+<circle cx="415" cy="120" r="35" class="d-d" fill="none"/>
+<circle cx="380" cy="120" r="56" class="d-q" fill="none"/>
+<path d="M245 -19 L430 88 M245 259 L430 152" class="d-f"/>
+<text x="40" y="140" class="d-tb">(σult)c</text><text x="440" y="140" class="d-tb">(σult)t</text><text x="384" y="186" class="d-to">τult</text>
+<text x="140" y="70" class="d-tp">A</text><text x="420" y="90" class="d-tb">B</text><text x="340" y="70" class="d-to">C</text>
+<text x="470" y="40" class="d-tr">failure envelope</text>
+</svg>
+<figcaption>Fig 24.2 Mohr's failure criterion: envelope tangent to the compression (A), tension (B) and torsion (C) circles (schematic).</figcaption>
+</figure>
+</section>
+
+<section id="c24-steps">
+<h2>Step-by-step: checking a point against failure</h2>
+<ol class="steps">
+<li><b>External forces → internal forces</b> (N, V, M, T) at the critical section.</li>
+<li><b>Stresses</b> at the critical point(s): $\sigma=N/A\pm My/I$, $\tau=VQ/It$ or $Tc/J$ (watch signs).</li>
+<li><b>Principal stresses</b> σ₁, σ₂ (Ch.22 or Mohr, Ch.23); remember σ₃ = 0.</li>
+<li><b>Choose the criterion:</b> ductile → Tresca and/or von Mises; brittle → Rankine and/or Mohr.</li>
+<li><b>Compare</b>: Tresca with the sign-case table; von Mises $\sigma_1^2-\sigma_1\sigma_2+\sigma_2^2$ vs $Y^2$; Rankine $|\sigma_i|$ vs σ<sub>ult</sub>.</li>
+<li><b>Conclude</b> in words ("fails/does not fail according to …"); optionally give a factor of safety, e.g. $Y/\sigma_v$.</li>
+</ol>
+</section>
+
+<section id="c24-ex">
+<h2>Worked examples</h2>
+<div class="ex" id="c24-e1"><h4>Example 24.1 (lecture W9-32): shaft under compression and torsion</h4>
+<div class="exq">A solid shaft of radius 0.5 cm, ductile steel with Y = 360 MPa, carries an axial compression P = 15 kN and a torque T = 3.25 kN·cm. Does it fail by Tresca? By von Mises?</div>
+<details><summary>Step-by-step solution</summary><ol class="sol">
+<li>Internal forces are constant along the shaft. The critical point A is on the surface (max torsion shear).</li>
+<li>$\sigma_x=\dfrac{P}{A}=\dfrac{-15}{\pi(0.5)^2}=-19.1$ kN/cm² $=-191$ MPa. ($1$ kN/cm² = 10 MPa.)</li>
+<li>$\tau_{xy}=\dfrac{Tc}{J}=\dfrac{3.25(0.5)}{\pi(0.5)^4/2}=16.55$ kN/cm² $=165.5$ MPa. ($\sigma_y=0$.)</li>
+<li>$\sigma_{1,2}=\dfrac{-191}{2}\pm\sqrt{\left(\dfrac{-191}{2}\right)^2+165.5^2}=-95.5\pm191.1$: $\sigma_1=95.6$ MPa, $\sigma_2=-286.6$ MPa.</li>
+<li>Tresca, opposite signs: $\sigma_1-\sigma_2=95.6+286.6=382.2$ MPa &gt; Y = 360 MPa ⇒ <b>fails</b>.</li>
+<li>von Mises: $95.6^2-(95.6)(-286.6)+286.6^2=118\,678$ MPa² &lt; $Y^2=129\,600$ MPa² ⇒ <b>does not fail</b> ($\sigma_v=344.5$ MPa).</li>
+<li>The point lies between the hexagon and the ellipse (Fig 24.1): Tresca is more conservative.</li></ol></details></div>
+
+<div class="ex" id="c24-e2"><h4>Example 24.2 (lecture W9-32, annotated example): brittle material, Rankine and Mohr</h4>
+<div class="exq">A brittle material has $(\sigma_{ult})_t=200$ MPa, $(\sigma_{ult})_c=800$ MPa, $\tau_{ult}=160$ MPa. A point has $\sigma_x=60$, $\sigma_y=20$, $\tau_{xy}=30$ MPa. Check with Rankine and with Mohr's criterion.</div>
+<details><summary>Step-by-step solution</summary><ol class="sol">
+<li>$\sigma_{1,2}=40\pm\sqrt{20^2+30^2}=40\pm36.1$: $\sigma_1=76.1$, $\sigma_2=3.9$ MPa.</li>
+<li>Rankine (uses the tensile strength since both are tensile): $76.1&lt;200$ ⇒ point (76.1, 3.9) is inside the square ⇒ safe.</li>
+<li>Mohr: test circles: compression centre −400, R = 400; tension centre 100, R = 100; torsion centre 0, R = 160. Stress-state circle (largest, using σ₃ = 0): from 0 to 76.1, centre 38.1, R = 38.1 ⇒ entirely inside the tension circle (0 to 200) ⇒ safe.</li></ol></details></div>
+
+<div class="ex" id="c24-e3"><h4>Example 24.3 (same-sign Tresca case)</h4>
+<div class="exq">A thin plate (Y = 250 MPa) has σ₁ = 180 MPa, σ₂ = 120 MPa. Check Tresca and von Mises.</div>
+<details><summary>Step-by-step solution</summary><ol class="sol">
+<li>Same signs: Tresca uses $\max(|\sigma_1|,|\sigma_2|)=180&lt;250$ ⇒ safe (FS = 1.39). Note: using $\sigma_1-\sigma_2=60$ would be wrong (that ignores σ₃ = 0).</li>
+<li>von Mises: $180^2-180(120)+120^2=25\,200$; $\sigma_v=158.7$ MPa &lt; 250 ⇒ safe (FS = 1.58).</li></ol></details></div>
+</section>
+
+<section id="c24-mist">
+<h2>Common mistakes</h2>
+<ul class="mist">
+<li>Using σ₁ − σ₂ for Tresca when σ₁ and σ₂ have the same sign.</li>
+<li>Comparing σ<sub>x</sub> instead of the principal stresses with Y.</li>
+<li>Forgetting to square Y in the von Mises check (or comparing $\sigma_v^2$ with Y).</li>
+<li>Applying Tresca/von Mises to brittle materials, or Rankine to ductile ones.</li>
+<li>Unit slip in kN/cm² (1 kN/cm² = 10 MPa).</li>
+</ul>
+</section>
+
+<section id="c24-sum">
+<h2>Summary</h2>
+<div class="tbl"><table>
+<tr><th>Criterion</th><th>For</th><th>Failure when</th><th>Shape</th></tr>
+<tr><td>Tresca</td><td>ductile</td><td>same sign: $\max|\sigma_i|=Y$; opposite: $|\sigma_1-\sigma_2|=Y$</td><td>hexagon</td></tr>
+<tr><td>von Mises</td><td>ductile</td><td>$\sigma_1^2-\sigma_1\sigma_2+\sigma_2^2=Y^2$</td><td>ellipse</td></tr>
+<tr><td>Rankine</td><td>brittle</td><td>$|\sigma_1|$ or $|\sigma_2|=\sigma_{ult}$</td><td>square</td></tr>
+<tr><td>Mohr</td><td>brittle (t ≠ c)</td><td>stress circle touches the envelope of test circles</td><td>cut-corner shape</td></tr>
+</table></div>
+<p>Readings: Krenk & Høgsberg §8.4.4 and §9.2–9.4 (mandatory); Hibbeler §14.5.</p>
+</section>
+
+<section id="c24-pq">
+<h2>Practice questions</h2>
+<div class="pq" id="c24-p1"><span class="lv l1">L1</span> σ₁ = 200, σ₂ = −100 MPa, Y = 280 MPa. Tresca?
+<details><summary>Answer</summary>Opposite signs: 200 + 100 = 300 &gt; 280 ⇒ yields.</details></div>
+<div class="pq" id="c24-p2"><span class="lv l2">L2</span> Same state, von Mises?
+<details><summary>Answer</summary>$40\,000+20\,000+10\,000=70\,000$; √ = 264.6 &lt; 280 ⇒ does not yield.</details></div>
+<div class="pq" id="c24-p3"><span class="lv l3">L3</span> A 40 mm shaft (Y = 300 MPa) carries T = 1.5 kN·m only. Factor of safety by Tresca and von Mises.
+<details><summary>Answer</summary>$\tau=16T/\pi d^3=119.4$ MPa; σ₁ = 119.4, σ₂ = −119.4. Tresca: 238.7 ⇒ FS = 1.26. von Mises: $\sigma_v=\sqrt3\tau=206.7$ ⇒ FS = 1.45.</details></div>
+<div class="pq" id="c24-p4"><span class="lv l4">L4</span> A beam point has σ = 120 MPa (bending) and τ = 50 MPa. Y = 250 MPa. Show $\sigma_v=\sqrt{\sigma^2+3\tau^2}$ and check.
+<details><summary>Answer</summary>σ₁,₂ = 60 ± 78.1 = 138.1, −18.1. $\sigma_1^2-\sigma_1\sigma_2+\sigma_2^2=19\,072+2\,500+328=21\,900=120^2+3(50)^2$ ✓. σ<sub>v</sub> = 148.0 &lt; 250 ⇒ safe. Tresca: $\sqrt{\sigma^2+4\tau^2}=156.2&lt;250$ ⇒ safe.</details></div>
+</section>

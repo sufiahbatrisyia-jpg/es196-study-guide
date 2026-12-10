@@ -1,0 +1,161 @@
+<section id="c17-obj">
+<h2>Learning objectives</h2>
+<ul class="obj">
+<li>Derive the load–shear–moment relations from a small beam segment.</li>
+<li>State the Euler–Bernoulli equations $EIv''=M$, $EIv'''=V$, $EIv''''=q$ and choose the best starting equation.</li>
+<li>Integrate to get slope θ(x) and deflection v(x), using boundary conditions for supports, hinges and free ends.</li>
+<li>Reproduce the standard results $5qL^4/384EI$, $PL^3/3EI$, $PL^3/48EI$, $qL^4/8EI$ and use the Data Book tables.</li>
+</ul>
+</section>
+
+<section id="c17-idea">
+<h2>The big idea</h2>
+<div class="plain">
+<p><b>In plain words.</b> Chapter 16 showed that a moment bends a beam into a curve with curvature $1/\rho=M/EI$. For small deflections the curvature is just the second derivative of the deflection, $v''$. So if you know $M(x)$, you integrate twice to get the shape of the beam (the <b>elastic line</b>). Each integration adds a constant, and you find the constants from what the supports allow: a pin cannot move ($v=0$), a fixed end can neither move nor rotate ($v=0$, $v'=0$), a free end carries no moment or shear.</p>
+<p><b>Why it matters:</b> deflections must be limited for serviceability (limit state) and to avoid cracking brittle materials such as concrete.</p>
+</div>
+<p class="bm"><b>BM:</b> Garis elastik = lengkung paksi membujur rasuk selepas dibebankan. Kamirkan EI v'' = M dua kali untuk dapat cerun dan pesongan. Pemalar kamiran dicari daripada syarat sempadan (boundary conditions) di penyokong.</p>
+</section>
+
+<section id="c17-rel">
+<h2>Load, shear and moment relations</h2>
+<p>For a small segment Δx carrying a distributed load $w(x)$ (upward positive in this derivation), vertical equilibrium and moments about the right end give:</p>
+<div class="key" data-copy="dV/dx = w(x) ; dM/dx = V">$$\sum F_y:\ V+w\Delta x-(V+\Delta V)=0\Rightarrow\frac{dV}{dx}=w(x)\qquad\sum M:\ \frac{\Delta M}{\Delta x}=V+\tfrac12w\Delta x\Rightarrow\frac{dM}{dx}=V$$</div>
+<p>The distributed load is the derivative of the shear; the shear is the derivative of the moment. (With $q$ positive <i>downward</i>, as in Ch.10, the first relation reads $dV/dx=-q$.)</p>
+</section>
+
+<section id="c17-eb">
+<h2>The Euler–Bernoulli equations</h2>
+<p>Lecture convention: $v$ positive upward, sagging M positive, load $q(x)$ positive upward (a downward UDL is $q=-q_0$).</p>
+<div class="key" data-copy="EI v'' = M ; EI v''' = V ; EI v'''' = q ; θ = v'">$$EI_z\frac{d^2v}{dx^2}=M(x)\qquad EI_z\frac{d^3v}{dx^3}=V(x)\qquad EI_z\frac{d^4v}{dx^4}=q(x)\qquad\theta=\frac{dv}{dx}$$</div>
+<ul>
+<li>Bernoulli–Euler beam theory is a simplification of linear elasticity: small deflections, linear elastic range, plane sections remain plane.</li>
+<li><b>Choosing the starting equation:</b> if M(x) is easy to get from an FBD (statically determinate beams), start from $EIv''=M$ and integrate twice (2 constants). Otherwise start from $EIv''''=q$ and integrate four times (4 constants; works for indeterminate beams too).</li>
+<li><b>Slope θ</b> can be seen as the slope of the tangent to the elastic curve, or as the rotation of the cross-section (sections stay perpendicular to the axis).</li>
+<li>An <b>inflection point</b> of the elastic curve is where M changes sign ($M=0$).</li>
+</ul>
+<div class="warn"><b>Data Book convention is different:</b> §7.1 p.120 takes $v$ positive <b>downward</b>, so $\dfrac{d^2v}{dx^2}=-\dfrac{M}{EI}$. Magnitudes are the same; just state your convention and interpret the sign ("deflection 12 mm downward").</div>
+<div class="db"><b>Data Book:</b> §7.1 Bending of beams, pp.119–120 (equations and sign convention); §7.2 Linear elastic beams, pp.121–123: deflection and slope formulas for cantilevers and simply supported beams under point loads, UDLs and end moments. The lecturer: "Look at the Engineering Data Book (Ch. 7), familiarise yourself with it".</div>
+</section>
+
+<section id="c17-bc">
+<h2>Boundary and continuity conditions</h2>
+<figure class="dg">
+<svg viewBox="0 0 640 190" role="img" aria-label="Boundary conditions for pin, roller, fixed end, free end and hinge">
+<rect width="640" height="190" class="bgp"/>
+<g transform="translate(60,60)"><use href="#pin" x="0" y="0"/><text x="-30" y="-20" class="d-t">Pin</text><text x="-30" y="60" class="d-ts">v = 0</text><text x="-30" y="78" class="d-ts">M = 0</text></g>
+<g transform="translate(180,60)"><use href="#roller" x="0" y="0"/><text x="-30" y="-20" class="d-t">Roller</text><text x="-30" y="60" class="d-ts">v = 0</text><text x="-30" y="78" class="d-ts">M = 0</text></g>
+<g transform="translate(300,60)"><use href="#fixL" x="0" y="0"/><path d="M0 0 H50" class="mem2"/><text x="-20" y="-40" class="d-t">Fixed end</text><text x="-20" y="60" class="d-ts">v = 0</text><text x="-20" y="78" class="d-ts">θ = v' = 0</text></g>
+<g transform="translate(430,60)"><path d="M0 0 H60" class="mem2"/><text x="0" y="-20" class="d-t">Free end</text><text x="0" y="60" class="d-ts">V = 0</text><text x="0" y="78" class="d-ts">M = 0</text></g>
+<g transform="translate(560,60)"><path d="M-30 0 H30" class="mem2"/><circle cx="0" cy="0" r="6" class="j"/><text x="-40" y="-20" class="d-t">Internal hinge</text><text x="-30" y="60" class="d-ts">M = 0</text><text x="-30" y="78" class="d-ts">v continuous</text></g>
+<text x="30" y="180" class="d-ts">Each condition gives one equation for the integration constants. Need as many conditions as constants.</text>
+</svg>
+<figcaption>Fig 17.1 Boundary conditions (lecture W6-22 slide 11). At a point load or change of section, v and θ are continuous between segments.</figcaption>
+</figure>
+</section>
+
+<section id="c17-steps">
+<h2>Step-by-step: deflection by integration (Euler–Bernoulli)</h2>
+<ol class="steps">
+<li><b>Set axes and convention:</b> x from one end, v up (lecture) or down (Data Book); write it down.</li>
+<li><b>Starting equation:</b> determinate beam → $M(x)$ from an FBD, start from $EIv''=M$. Otherwise $EIv''''=q(x)$.</li>
+<li><b>Integrate</b> once per order, adding $C_1, C_2,\dots$: $EIv'''$ (V), $EIv''$ (M), $EIv'$ (θ), $EIv$ (v).</li>
+<li><b>Boundary conditions:</b> list them at both ends (pin/roller: $v=0$, $M=0$; fixed: $v=0$, $v'=0$; free: $V=0$, $M=0$).</li>
+<li><b>Substitute</b> into the relevant equations (lowest power first: at $x=0$ many terms vanish) and solve for the constants.</li>
+<li><b>Final equations</b> θ(x), v(x); find the maximum where $v'=0$ (or at a free end); evaluate with units N, mm (EI in N·mm²).</li>
+<li><b>Check</b> against the Data Book table and the sign (a downward load should give downward deflection).</li>
+</ol>
+</section>
+
+<section id="c17-ex">
+<h2>Worked examples</h2>
+<figure class="dg">
+<svg viewBox="0 0 560 200" role="img" aria-label="Simply supported beam with UDL and deflected shape">
+<rect width="560" height="200" class="bgp"/>
+<path d="M80 80 H480" class="mem2"/><use href="#pin" x="80" y="80"/><use href="#roller" x="480" y="80"/>
+<path d="M80 40 H480" class="d-q"/><path d="M110 40 V74 M170 40 V74 M230 40 V74 M290 40 V74 M350 40 V74 M410 40 V74 M470 40 V74" class="d-q" marker-end="url(#ao)"/><text x="260" y="30" class="d-to">q₀</text>
+<path d="M80 80 Q280 170 480 80" class="d-d dash"/><text x="230" y="150" class="d-tb">v_max = −5q₀L⁴/384EI at x = L/2</text>
+<text x="60" y="190" class="d-ts">x →</text>
+</svg>
+<figcaption>Fig 17.2 Lecture Example (slides 9–20): simply supported beam, UDL.</figcaption>
+</figure>
+<div class="ex" id="c17-e1"><h4>Example 17.1 (lecture): simply supported beam, UDL, from $EIv''''=q$</h4>
+<div class="exq">Simply supported beam, span L, constant EI, UDL $q=-q_0$ (downward). Find v(x) and $v_{\max}$.</div>
+<details><summary>Step-by-step solution</summary><ol class="sol">
+<li>$EIv''''=-q_0$ → $EIv'''=-q_0x+C_1$ → $EIv''=-\tfrac{q_0x^2}2+C_1x+C_2$ → $EIv'=-\tfrac{q_0x^3}6+C_1\tfrac{x^2}2+C_2x+C_3$ → $EIv=-\tfrac{q_0x^4}{24}+C_1\tfrac{x^3}6+C_2\tfrac{x^2}2+C_3x+C_4$.</li>
+<li>BCs: $v(0)=0$, $M(0)=0$, $v(L)=0$, $M(L)=0$.</li>
+<li>At $x=0$: $M(0)=C_2=0$; $v(0)=C_4=0$.</li>
+<li>At $x=L$: $M(L)=-\tfrac{q_0L^2}2+C_1L=0\Rightarrow C_1=\tfrac{q_0L}2$. $v(L)=0$: $-\tfrac{q_0L^4}{24}+\tfrac{q_0L^4}{12}+C_3L=0\Rightarrow C_3=-\tfrac{q_0L^3}{24}$.</li>
+<li>$v(x)=-\dfrac{q_0x}{24EI}\left(x^3-2Lx^2+L^3\right)$.</li>
+<li>$v_{\max}=v(L/2)=-\dfrac{q_0(L/2)}{24EI}\left(\tfrac{L^3}8-\tfrac{L^3}2+L^3\right)=-\dfrac{5q_0L^4}{384EI}$ (downward) ✓ Data Book.</li>
+<li>By differentiation: $\theta=v'$, $M=EIv''=\tfrac{q_0}2(Lx-x^2)$ (max $q_0L^2/8$ ✓), $V=EIv'''=q_0(\tfrac L2-x)$.</li></ol></details></div>
+
+<figure class="dg">
+<svg viewBox="0 0 560 180" role="img" aria-label="Cantilever with end load, deflected shape">
+<rect width="560" height="180" class="bgp"/>
+<use href="#fixR" x="480" y="80"/><path d="M80 80 H480" class="mem2"/>
+<path d="M80 26 V72" class="d-f" marker-end="url(#ar)"/><text x="88" y="40" class="d-tr">P</text>
+<path d="M80 150 Q300 92 480 80" class="d-d dash"/><text x="60" y="68" class="d-t">A (x = 0)</text><text x="440" y="120" class="d-t">B (x = L)</text>
+<text x="90" y="170" class="d-tb">v_A = −PL³/3EI, θ_A = PL²/2EI</text>
+</svg>
+<figcaption>Fig 17.3 Lecture Example 2 (slides 23–28): cantilever, free end A at x = 0, fixed at x = L.</figcaption>
+</figure>
+<div class="ex" id="c17-e2"><h4>Example 17.2 (lecture Example 2, exam level): cantilever with end load, from $EIv''=M$</h4>
+<div class="exq">Cantilever AB, free end A at $x=0$, fixed at B ($x=L$), load P down at A. Find v(x), θ(x) and the values at A.</div>
+<details><summary>Step-by-step solution</summary><ol class="sol">
+<li>M from an FBD of the part from A to x: $M(x)+Px=0\Rightarrow M=-Px$. Start from $EIv''=-Px$ (two integrations only).</li>
+<li>$EIv'=-\tfrac{Px^2}2+C_1$; $EIv=-\tfrac{Px^3}6+C_1x+C_2$.</li>
+<li>Fixed at $x=L$: $v'(L)=0\Rightarrow C_1=\tfrac{PL^2}2$; $v(L)=0\Rightarrow-\tfrac{PL^3}6+\tfrac{PL^3}2+C_2=0\Rightarrow C_2=-\tfrac{PL^3}3$.</li>
+<li>$v(x)=\dfrac{P}{6EI}\left(-x^3+3L^2x-2L^3\right)$; $\theta(x)=\dfrac{P}{2EI}\left(L^2-x^2\right)$.</li>
+<li>At A ($x=0$): $v_A=-\dfrac{PL^3}{3EI}$ (down), $\theta_A=\dfrac{PL^2}{2EI}$ (maximum values).</li></ol></details></div>
+
+<div class="ex" id="c17-e3"><h4>Example 17.3 (exam level): cantilever with UDL, numbers</h4>
+<div class="exq">A cantilever, fixed at $x=0$, length 3 m, carries a downward UDL of 5 kN/m. Section: the I-beam of Example 15.3 ($I=45.9\times10^6$ mm⁴), $E=200$ GPa. Find the tip deflection and rotation.</div>
+<details><summary>Step-by-step solution</summary><ol class="sol">
+<li>$M(x)=-\dfrac{q(L-x)^2}{2}$ (hogging, from the part beyond the cut).</li>
+<li>$EIv'=\dfrac{q(L-x)^3}{6}+C_1$; $v'(0)=0\Rightarrow C_1=-\dfrac{qL^3}6$.</li>
+<li>$EIv=-\dfrac{q(L-x)^4}{24}-\dfrac{qL^3x}{6}+C_2$; $v(0)=0\Rightarrow C_2=\dfrac{qL^4}{24}$.</li>
+<li>Tip: $EIv(L)=-\dfrac{qL^4}6+\dfrac{qL^4}{24}=-\dfrac{qL^4}{8}$; $EI\theta(L)=-\dfrac{qL^3}6$ ✓ Data Book.</li>
+<li>Numbers (N, mm): $q=5$ N/mm, $L=3000$ mm, $EI=200\,000(45.9\times10^6)=9.18\times10^{12}$ N·mm². $v_{\text{tip}}=-\dfrac{5(3000)^4}{8(9.18\times10^{12})}=-5.51$ mm; $\theta_{\text{tip}}=-\dfrac{5(3000)^3}{6(9.18\times10^{12})}=-2.45\times10^{-3}$ rad.</li></ol></details></div>
+
+<div class="ex" id="c17-e4"><h4>Example 17.4 (university level): central point load, and a propped cantilever</h4>
+<div class="exq">(a) Simply supported beam, span L, point load P at mid-span: find $v_{\max}$ and the end slope. (b) Beam fixed at $x=0$, roller at $x=L$ (statically indeterminate), downward UDL q: find the roller reaction and the fixed-end moment.</div>
+<details><summary>Step-by-step solution</summary><ol class="sol">
+<li>(a) For $0\le x\le L/2$: $M=Px/2$. $EIv'=\tfrac{Px^2}4+C_1$; symmetry: $v'(L/2)=0\Rightarrow C_1=-\tfrac{PL^2}{16}$. $EIv=\tfrac{Px^3}{12}-\tfrac{PL^2x}{16}+C_2$, $v(0)=0\Rightarrow C_2=0$.</li>
+<li>$v(L/2)=\dfrac{1}{EI}\left(\tfrac{PL^3}{96}-\tfrac{PL^3}{32}\right)=-\dfrac{PL^3}{48EI}$; end slope $\theta_A=-\dfrac{PL^2}{16EI}$ ✓ Data Book.</li>
+<li>(b) M is not known in advance → start from $EIv''''=-q$. Constants: $v'(0)=0\Rightarrow C_3=0$; $v(0)=0\Rightarrow C_4=0$; $M(L)=0$: $-\tfrac{qL^2}2+C_1L+C_2=0$; $v(L)=0$: $-\tfrac{qL^4}{24}+\tfrac{C_1L^3}6+\tfrac{C_2L^2}2=0$.</li>
+<li>Solving: $C_1=\tfrac{5qL}{8}$, $C_2=-\tfrac{qL^2}{8}$. So $V(0)=5qL/8$ (fixed-end reaction), roller reaction $=qL-5qL/8=\tfrac{3qL}{8}$, fixed-end moment $M(0)=-\tfrac{qL^2}8$ (hogging). The 4th-order equation handles indeterminate beams without extra equilibrium tricks.</li></ol></details></div>
+</section>
+
+<section id="c17-mist">
+<h2>Common mistakes</h2>
+<ul class="mist">
+<li><b>Sign convention mix-up</b> between the lecture (v up, $EIv''=M$) and the Data Book (v down, $v''=-M/EI$).</li>
+<li><b>Too few boundary conditions</b>: count constants vs conditions.</li>
+<li><b>Using $v'=0$ at a pin</b>: pins rotate; only $v=0$ (and $M=0$).</li>
+<li><b>Units</b>: EI in N·mm² with q in N/mm (1 kN/m = 1 N/mm) and L in mm.</li>
+<li><b>Max deflection location</b>: where $v'=0$, not necessarily mid-span (only for symmetric cases).</li>
+</ul>
+</section>
+
+<section id="c17-sum">
+<h2>Summary</h2>
+<div class="sum"><ul>
+<li>$dV/dx=w$, $dM/dx=V$; $EIv''=M$, $EIv'''=V$, $EIv''''=q$.</li>
+<li>BCs: pin/roller $v=0,M=0$; fixed $v=0,v'=0$; free $V=0,M=0$; hinge $M=0$.</li>
+<li>Standard: SS-UDL $5qL^4/384EI$; SS-centre P $PL^3/48EI$; cantilever end P $PL^3/3EI$ (slope $PL^2/2EI$); cantilever UDL $qL^4/8EI$ (slope $qL^3/6EI$).</li>
+</ul></div>
+</section>
+
+<section id="c17-pq">
+<h2>Practice questions</h2>
+<div class="pq" id="c17-p1"><span class="lv l1">L1</span> How many boundary conditions are needed when starting from $EIv''=M$? From $EIv''''=q$?
+<details><summary>Show worked answer</summary>2 and 4 (one per integration constant).</details></div>
+<div class="pq" id="c17-p2"><span class="lv l2">L2</span> A simply supported steel beam ($E=200$ GPa, $I=80\times10^6$ mm⁴), span 6 m, UDL 12 kN/m. Max deflection?
+<details><summary>Show worked answer</summary>$5(12)(6000)^4/[384(200\,000)(80\times10^6)]=5(12)(1.296\times10^{15})/(6.144\times10^{15})=12.66$ mm downward.</details></div>
+<div class="pq" id="c17-p3"><span class="lv l3">L3</span> A cantilever (fixed at $x=0$) carries an end couple $M_0$ (sagging). Find v(L) and θ(L).
+<details><summary>Show worked answer</summary>$M=M_0$ constant; $EIv'=M_0x$, $EIv=M_0x^2/2$ (constants zero from the fixed end). $v(L)=M_0L^2/(2EI)$, $\theta(L)=M_0L/(EI)$ (upward for sagging $M_0$).</details></div>
+<div class="pq" id="c17-p4"><span class="lv l4">L4</span> For the simply supported UDL beam, show that the end slope is $\theta_A=-q_0L^3/(24EI)$ and find where $M$ has an inflection point.
+<details><summary>Show worked answer</summary>$EIv'(0)=C_3=-q_0L^3/24$ ✓. $M=\tfrac{q_0}2(Lx-x^2)\ge0$ for $0\le x\le L$: zero only at the supports, so the elastic curve has no inflection point inside the span (it sags everywhere).</details></div>
+</section>
+<p class="src">Sources: Lecture W6 (22) The elastic line of beams: the Euler–Bernoulli equation, slides 3–28 (UDL example slides 9–20, Example 2 slides 23–28). Krenk &amp; Høgsberg §4.1–4.2 (mandatory). Hibbeler §16.1–16.2. Data Book §7.1–7.2 pp.119–123.</p>

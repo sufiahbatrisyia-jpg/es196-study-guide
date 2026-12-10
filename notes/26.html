@@ -1,0 +1,138 @@
+<section id="c26-obj">
+<h2>Learning objectives</h2>
+<ul class="obj">
+<li>State the basic design inequality $\sigma_D\le\sigma_{allow}=\sigma_{fail}/\text{F.S.}$.</li>
+<li>Explain why safety factors are needed (uncertain loads, deterioration, material variability, rare exceptional events).</li>
+<li>Apply factors to loads ($q_{design}$) and to material resistance ($\sigma_{allow}$).</li>
+<li>Pick the right stress formula for each internal force: axial, bending, shear, torsion and buckling.</li>
+<li>Know the vocabulary of Eurocodes: permanent, variable (leading/accompanying) and accidental actions.</li>
+</ul>
+</section>
+
+<section id="c26-idea">
+<h2>The big idea</h2>
+<div class="plain">
+<p><b>In plain words.</b> Everything in this module so far calculates the stress that a load produces. Design turns it around: make sure that stress stays safely below what the material can take. Because we never know the loads or the material perfectly, we make the loads a bit bigger and the strength a bit smaller on paper. If the structure still works with those pessimistic numbers, it is safe.</p>
+</div>
+<p class="bm"><b>BM:</b> Syarat reka bentuk: σ<sub>D</sub> (tegasan akibat beban rekabentuk) ≤ σ<sub>allow</sub> = σ<sub>fail</sub>/F.S. Faktor keselamatan dikenakan pada beban <i>dan</i> pada kekuatan bahan.</p>
+</section>
+
+<section id="c26-def">
+<h2>Design inequality and safety factors</h2>
+<div class="key" data-copy="σD ≤ σallow ; σallow = σfail / F.S. ; q_design = q0 / F.S.(load) (lecture: F.S. < 1 on loads increases them)">$$\sigma_D\le\sigma_{allow},\qquad \sigma_{allow}=\frac{\sigma_{fail}}{\text{F.S.}}$$</div>
+<ul>
+<li>$\sigma_D$: stress due to the (design) loading.</li>
+<li>$\sigma_{allow}$: stress allowed in the material, less than the stress that causes failure.</li>
+<li>$\sigma_{fail}$: the material's maximum resistance (yield for ductile, ultimate for brittle).</li>
+<li>F.S. on material &gt; 1 reduces the strength.</li>
+</ul>
+<p>The lecture also applies a factor to the loads: $q_{design}=\dfrac{q_0}{\text{F.S.}}$ with F.S. &lt; 1 (e.g. 0.8), which <b>increases</b> the design load (÷0.8 = ×1.25).</p>
+<h3>Why safety factors?</h3>
+<ul>
+<li>The actual load can differ from the design load.</li>
+<li>Corrosion, decay and weathering deteriorate materials in service.</li>
+<li>Some materials (wood, concrete, fibre-reinforced composites) have high variability.</li>
+<li>Rare exceptional events: earthquakes above a threshold, heavy snow, floods, very high winds, explosions.</li>
+</ul>
+<h3>Which stress to check</h3>
+<div class="tbl"><table>
+<tr><th>Internal force</th><th>Design stress</th><th>Failure mode</th><th>Chapter</th></tr>
+<tr><td>Axial force</td><td>$\sigma_D=P/A$</td><td>yielding / fracture</td><td>12, 18</td></tr>
+<tr><td>Axial compression</td><td>$P\le P_{cr}=\pi^2EI/(KL)^2$ (or $\sigma_D\le\sigma_{cr}$)</td><td>buckling</td><td>25</td></tr>
+<tr><td>Bending moment</td><td>$\sigma_D=Mc/I_z$</td><td>yielding / fracture</td><td>16</td></tr>
+<tr><td>Shear force</td><td>$\tau_D=VQ/(It)$</td><td>shear</td><td>19</td></tr>
+<tr><td>Torsion</td><td>$\tau_D=T\rho/J$</td><td>shear</td><td>20</td></tr>
+<tr><td>Combined</td><td>principal stresses → Tresca / von Mises / Rankine</td><td>multi-axial</td><td>22–24</td></tr>
+</table></div>
+<p class="tip">These are the most generic versions of what appears in engineering standards (Eurocodes EN 1990–1999 in the UK/EU). Real codes add partial factors on actions and on materials, but the logic is the same.</p>
+<h3>Actions on structures (Eurocode vocabulary)</h3>
+<ul>
+<li><b>Permanent actions (G):</b> self-weight of beams, columns, slabs, finishes.</li>
+<li><b>Variable actions (Q):</b> users, cars, furniture (imposed loads), snow, wind, temperature. In a combination one is the <b>leading</b> variable action (full value) and the others are <b>accompanying</b> (reduced by combination factors).</li>
+<li><b>Accidental actions (A):</b> explosions, impact, fire; and seismic actions.</li>
+</ul>
+<p><b>Materials:</b> design values depend on durability (corrosion of steel), environment (timber properties change between wet and dry service) and variability.</p>
+<div class="db"><b>Data Book:</b> material properties (yield/ultimate strength, E) §3.3–3.7 pp.42–46; section properties §4.6 pp.61–62; beam formulas §7.1–7.2 pp.119–123; torsion §7.4–7.5 pp.125–126; Euler §7.6 p.127; yield criteria §5.14 p.91.</div>
+</section>
+
+<section id="c26-steps">
+<h2>Step-by-step: a design check</h2>
+<ol class="steps">
+<li><b>Design loads:</b> apply the load factor ($q_{design}=q_0/\text{F.S.}$ or $\gamma q_0$).</li>
+<li><b>Analysis:</b> reactions, then N, V, M, T diagrams; find the critical section(s) (max |M|, max |V|, max compression).</li>
+<li><b>Section properties</b> (A, I, c, Q, J, r).</li>
+<li><b>Design stresses</b> $\sigma_D$, $\tau_D$ (and $P_{cr}$ for compression members).</li>
+<li><b>Allowable values</b>: $\sigma_{allow}=\sigma_{fail}/\text{F.S.}$.</li>
+<li><b>Verify</b> $\sigma_D\le\sigma_{allow}$ (state "OK / not OK"); for sizing, rearrange for the unknown (A, I, d) and round up to a practical size.</li>
+</ol>
+</section>
+
+<section id="c26-ex">
+<h2>Worked examples</h2>
+<figure class="dg">
+<svg viewBox="0 0 600 220" role="img" aria-label="Simply supported beam 6 m with UDL and parabolic BMD">
+<rect width="600" height="220" class="bgp"/>
+<path d="M60 80 H420" class="mem"/><use href="#pin" x="60" y="80"/><use href="#roller" x="420" y="80"/>
+<path d="M60 40 H420" class="d-q"/>
+<path d="M90 40 V76 M150 40 V76 M210 40 V76 M270 40 V76 M330 40 V76 M390 40 V76" class="d-q" marker-end="url(#ao)"/>
+<text x="180" y="32" class="d-to">q = 30 kN/m (× 1/0.8)</text>
+<text x="230" y="120" class="d-ts">6 m</text>
+<path d="M60 150 H420" class="d-ax"/><path d="M60 150 Q240 250 420 150" class="area-p"/>
+<text x="200" y="214" class="d-tp">M_max = qL²/8</text>
+<rect x="490" y="40" width="50" height="8" class="fill-gr"/><rect x="511" y="48" width="8" height="70" class="fill-gr"/><rect x="490" y="118" width="50" height="8" class="fill-gr"/>
+<path d="M560 40 V126" class="d-d" marker-start="url(#ab)" marker-end="url(#ab)"/><text x="566" y="88" class="d-tb">340</text>
+<text x="470" y="150" class="d-ts">I_z = 30 130 cm⁴</text>
+</svg>
+<figcaption>Fig 26.1 Lecture W9-34 example: steel I-beam, c = 170 mm.</figcaption>
+</figure>
+<div class="ex" id="c26-e1"><h4>Example 26.1 (lecture W9-34)</h4>
+<div class="exq">A 6 m simply supported steel beam carries q = 30 kN/m, to which a F.S. of 0.8 applies. Steel strength 426 MPa with F.S. 1.2; $I_z=30\,130$ cm⁴; c = 170 mm. Check the section in bending.</div>
+<details><summary>Step-by-step solution</summary><ol class="sol">
+<li>Design load: $q_{design}=30/0.8=37.5$ kN/m.</li>
+<li>Reactions: $A_y=B_y=37.5(6)/2=112.5$ kN. $M(x)=112.5x-18.75x^2$; max at midspan $M_{max}=qL^2/8=37.5(36)/8=168.75$ kN·m.</li>
+<li>$\sigma_D=\dfrac{M c}{I_z}=\dfrac{168.75\times10^6(170)}{30\,130\times10^4}=95.2$ MPa.</li>
+<li>$\sigma_{allow}=426/1.2=355$ MPa.</li>
+<li>$95.2\le355$ ⇒ <b>section OK</b> (utilisation 27%).</li></ol></details>
+<p class="src">Source note: the slide writes $q_{design}=30/0.8=40$ kN/m; in fact $30/0.8=37.5$ kN/m. With 40 kN/m the slide gets $A_y=B_y=120$ kN, $M=180$ kN·m and $\sigma=101.55$ MPa; the conclusion (OK) is the same.</p></div>
+
+<div class="ex" id="c26-e2"><h4>Example 26.2 (sizing a tie)</h4>
+<div class="exq">A steel tie carries 120 kN. Yield 275 MPa, F.S. 1.5. Find the minimum diameter.</div>
+<details><summary>Step-by-step solution</summary><ol class="sol">
+<li>$\sigma_{allow}=275/1.5=183.3$ MPa.</li>
+<li>$A\ge120\,000/183.3=654.5$ mm² ⇒ $d\ge\sqrt{4A/\pi}=28.9$ mm ⇒ use 30 mm.</li></ol></details></div>
+
+<div class="ex" id="c26-e3"><h4>Example 26.3 (sizing a strut against buckling)</h4>
+<div class="exq">A pin-ended solid circular steel strut, 3 m long, carries 200 kN. E = 200 GPa, F.S. against buckling 2, yield 275 MPa. Minimum diameter?</div>
+<details><summary>Step-by-step solution</summary><ol class="sol">
+<li>Need $P_{cr}\ge2(200)=400$ kN ⇒ $I\ge\dfrac{400\,000(3000)^2}{\pi^2(200\,000)}=1.824\times10^6$ mm⁴.</li>
+<li>$I=\pi d^4/64$ ⇒ $d\ge(64I/\pi)^{1/4}=78.1$ mm ⇒ use 80 mm.</li>
+<li>Stress check: $\sigma=200\,000/(\pi\,80^2/4)=39.8$ MPa ≤ 275/1.5 = 183 MPa ✓ (buckling governs).</li></ol></details></div>
+</section>
+
+<section id="c26-mist">
+<h2>Common mistakes</h2>
+<ul class="mist">
+<li>Applying the factor the wrong way (dividing a load by 1.25 instead of multiplying).</li>
+<li>Checking only bending: also check shear, and buckling for compressed members.</li>
+<li>Rounding a required size down.</li>
+<li>Forgetting cm⁴ → mm⁴ (× 10⁴).</li>
+</ul>
+</section>
+
+<section id="c26-sum">
+<h2>Summary</h2>
+<p>Design = analysis + check: $\sigma_D\le\sigma_{fail}/\text{F.S.}$ for every failure mode (yield, fracture, shear, buckling). Factor up the loads, factor down the strength.</p>
+<p>Readings: Hibbeler Ch.15 (recommended).</p>
+</section>
+
+<section id="c26-pq">
+<h2>Practice questions</h2>
+<div class="pq" id="c26-p1"><span class="lv l1">L1</span> σ<sub>fail</sub> = 240 MPa, F.S. = 1.6. σ<sub>allow</sub>?
+<details><summary>Answer</summary>150 MPa.</details></div>
+<div class="pq" id="c26-p2"><span class="lv l2">L2</span> A timber beam 100 × 250 mm, simply supported over 4 m, σ<sub>allow</sub> = 10 MPa. Maximum design UDL?
+<details><summary>Answer</summary>$W=bh^2/6=1.042\times10^6$ mm³; $M\le10.42$ kN·m; $q=8M/L^2=5.21$ kN/m.</details></div>
+<div class="pq" id="c26-p3"><span class="lv l3">L3</span> Same beam: check shear for that load, τ<sub>allow</sub> = 1.0 MPa.
+<details><summary>Answer</summary>$V=qL/2=10.42$ kN; $\tau=3V/2A=0.63$ MPa ≤ 1.0 ✓.</details></div>
+<div class="pq" id="c26-p4"><span class="lv l4">L4</span> A shaft transmits T = 3 kN·m. Steel yield 300 MPa, F.S. 2 on Tresca ($\tau_{allow}=Y/2/\text{F.S.}$). Minimum solid diameter.
+<details><summary>Answer</summary>$\tau_{allow}=75$ MPa; $d=(16T/\pi\tau)^{1/3}=(16\cdot3\times10^6/(\pi\cdot75))^{1/3}=58.8$ mm ⇒ 60 mm.</details></div>
+</section>

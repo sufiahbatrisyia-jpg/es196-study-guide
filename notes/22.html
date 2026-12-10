@@ -1,0 +1,137 @@
+<section id="c22-obj">
+<h2>Learning objectives</h2>
+<ul class="obj">
+<li>Find the orientation $\theta_p$ where the normal stress is maximum/minimum by differentiating $\sigma_{x'}(\theta)$.</li>
+<li>Compute the principal stresses $\sigma_{1,2}$ and decide which angle goes with which (substitution check).</li>
+<li>Show that the shear stress is zero on principal planes.</li>
+<li>Find the maximum in-plane shear stress, its planes ($\theta_s=\theta_p\pm45°$) and the normal stress on them.</li>
+<li>Recognise pure shear (principal stresses ±τ at 45°) and the absolute maximum shear for plane stress.</li>
+</ul>
+</section>
+
+<section id="c22-idea">
+<h2>The big idea</h2>
+<div class="plain">
+<p><b>In plain words.</b> As you rotate the element, σx′ goes up and down like a wave. Its highest and lowest values are the <b>principal stresses</b> σ₁ and σ₂, found on two perpendicular planes where the shear is exactly zero. Brittle materials (concrete, cast iron, chalk) crack perpendicular to σ₁; ductile metals yield by shear, so we also want the largest shear, which happens 45° away from the principal planes.</p>
+</div>
+<p class="bm"><b>BM:</b> Tegasan prinsipal = nilai maksimum dan minimum σ bila elemen dipusingkan. Pada satah prinsipal, τ = 0. Tegasan ricih maksimum = R, berlaku pada 45° dari satah prinsipal.</p>
+<p>Applications (lecture slide 5): inclined failure planes in slope stability; the 45° shear cracks in reinforced concrete beams that decide where and how shear reinforcement (links) is placed.</p>
+</section>
+
+<section id="c22-def">
+<h2>Principal stresses</h2>
+<p>Differentiate the transformation equation and set it to zero:</p>
+<div class="key" data-copy="dσx'/dθ = (σx−σy)/2 (−2 sin2θ) + τxy (2 cos2θ) = 0 ⇒ tan 2θp = τxy / ((σx−σy)/2) = 2τxy/(σx−σy)">$$\frac{d\sigma_{x'}}{d\theta}=\frac{\sigma_x-\sigma_y}{2}(-2\sin2\theta)+\tau_{xy}(2\cos2\theta)=0\ \Rightarrow\ \tan2\theta_p=\frac{\tau_{xy}}{(\sigma_x-\sigma_y)/2}=\frac{2\tau_{xy}}{\sigma_x-\sigma_y}$$</div>
+<p>This has two roots $\theta_{p1}$ and $\theta_{p2}$, <b>90° apart</b>. Note that $d\sigma_{x'}/d\theta=2\tau_{x'y'}$, so the shear stress is <b>zero</b> on the principal planes. Substituting (via the triangle with sides $(\sigma_x-\sigma_y)/2$, $\tau_{xy}$ and hypotenuse R):</p>
+<div class="key" data-copy="σ1,2 = (σx+σy)/2 ± sqrt( ((σx−σy)/2)² + τxy² ) ; σ1 > σ2 ; τ = 0 on these planes">$$\sigma_{1,2}=\frac{\sigma_x+\sigma_y}{2}\pm\sqrt{\left(\frac{\sigma_x-\sigma_y}{2}\right)^2+\tau_{xy}^2},\qquad \sigma_1&gt;\sigma_2$$</div>
+<figure class="dg">
+<svg viewBox="0 0 360 200" role="img" aria-label="Triangle giving sin and cos of 2 theta p">
+<rect width="360" height="200" class="bgp"/>
+<path d="M60 160 L260 160 L260 50 Z" class="fill-p"/>
+<path d="M60 160 L260 160 L260 50 Z" class="mem"/>
+<text x="120" y="182" class="d-tb">(σx − σy)/2</text><text x="268" y="110" class="d-to">τxy</text><text x="120" y="96" class="d-tp">R</text>
+<path d="M110 160 A50 50 0 0 0 104 136" class="d-m"/><text x="114" y="150" class="d-tp">2θp</text>
+<text x="20" y="22" class="d-ts">R = √[((σx−σy)/2)² + τxy²]</text>
+</svg>
+<figcaption>Fig 22.1 The triangle behind the principal stress formula: $\cos2\theta_p=\dfrac{(\sigma_x-\sigma_y)/2}{R}$, $\sin2\theta_p=\dfrac{\tau_{xy}}R$.</figcaption>
+</figure>
+<p class="warn"><b>Which angle belongs to σ₁?</b> The formula for $\tan2\theta_p$ gives one angle; the calculator does not tell you whether it is σ₁ or σ₂. <b>Substitute $\theta_p$ into $\sigma_{x'}$</b>: whichever principal value comes out tells you. The other principal stress is at $\theta_p\pm90°$. (Quick rule: σ₁ lies within 45° of the algebraically larger of σx and σy.)</p>
+<div class="db"><b>Data Book:</b> §5.11 p.85 (in-plane principal stresses where τ = 0; σ₃ = 0 for plane stress, order σ₁ ≥ σ₂ ≥ σ₃); p.86: $\tan2\theta=2\tau_{xy}/(\sigma_x-\sigma_y)$ "with the correct quadrant chosen", second plane at θ + π/2; p.87: $\tau_{max,in-plane}=R=(\sigma_1-\sigma_2)/2$ and $\tau_{max,abs}=(\sigma_1-\sigma_3)/2$.</div>
+</section>
+
+<section id="c22-shear">
+<h2>Maximum in-plane shear stress</h2>
+<p>Differentiate $\tau_{x'y'}$ and set to zero:</p>
+<div class="key" data-copy="tan 2θs = −((σx−σy)/2)/τxy ; θs = θp ± 45° ; τmax,in-plane = R = (σ1−σ2)/2 ; σ on those planes = σavg = (σx+σy)/2">$$\tan2\theta_s=-\frac{(\sigma_x-\sigma_y)/2}{\tau_{xy}},\qquad \theta_s=\theta_p\pm45°,\qquad \tau_{max,in\text{-}plane}=R=\frac{\sigma_1-\sigma_2}{2},\qquad \sigma'=\sigma_{avg}=\frac{\sigma_x+\sigma_y}{2}$$</div>
+<p>The minimum shear has the same magnitude but the opposite direction. Unlike principal planes, the max-shear planes generally carry a normal stress $\sigma_{avg}$.</p>
+<p><b>Absolute maximum shear (plane stress):</b> the third principal stress is $\sigma_3=0$ (out of plane). If σ₁ and σ₂ have <b>opposite signs</b>, $\tau_{abs}=R$. If they have the <b>same sign</b>, the out-of-plane circle is bigger: $\tau_{abs}=\max(|\sigma_1|,|\sigma_2|)/2$.</p>
+<figure class="dg">
+<svg viewBox="0 0 640 240" role="img" aria-label="Plot of normal and shear stress against angle theta">
+<rect width="640" height="240" class="bgp"/>
+<path d="M70 130 H590" class="d-ax"/><path d="M70 15 V225" class="d-ax"/>
+<text x="596" y="134" class="d-ts">θ</text><text x="40" y="18" class="d-ts">MPa</text>
+<text x="56" y="146" class="d-ts">−90°</text><text x="314" y="146" class="d-ts">0°</text><text x="560" y="146" class="d-ts">+90°</text>
+<path d="M70.0 49.0 L84.0 59.1 L98.0 70.5 L112.0 82.6 L126.0 95.3 L140.0 108.0 L154.0 120.5 L168.0 132.3 L182.0 143.1 L196.0 152.5 L210.0 160.3 L224.0 166.2 L238.0 170.0 L252.0 171.7 L266.0 171.1 L280.0 168.4 L294.0 163.5 L308.0 156.6 L322.0 148.0 L336.0 137.9 L350.0 126.5 L364.0 114.4 L378.0 101.7 L392.0 89.0 L406.0 76.5 L420.0 64.7 L434.0 53.9 L448.0 44.5 L462.0 36.7 L476.0 30.8 L490.0 27.0 L504.0 25.3 L518.0 25.9 L532.0 28.6 L546.0 33.5 L560.0 40.4 L574.0 49.0" class="d-f" fill="none"/>
+<path d="M70.0 184.0 L84.0 191.8 L98.0 197.7 L112.0 201.5 L126.0 203.2 L140.0 202.6 L154.0 199.9 L168.0 195.0 L182.0 188.1 L196.0 179.5 L210.0 169.4 L224.0 158.0 L238.0 145.9 L252.0 133.2 L266.0 120.5 L280.0 108.0 L294.0 96.2 L308.0 85.4 L322.0 76.0 L336.0 68.2 L350.0 62.3 L364.0 58.5 L378.0 56.8 L392.0 57.4 L406.0 60.1 L420.0 65.0 L434.0 71.9 L448.0 80.5 L462.0 90.6 L476.0 102.0 L490.0 114.1 L504.0 126.8 L518.0 139.5 L532.0 152.0 L546.0 163.8 L560.0 174.6 L574.0 184.0" class="d-q" fill="none"/>
+<path d="M256 130 V172 M508 130 V25 M382 130 V57" class="dash"/>
+<text x="196" y="190" class="d-tr">σ₂ = −46.4 at −23.7°</text><text x="480" y="20" class="d-tr">σ₁ = 116.4 at 66.3°</text>
+<text x="350" y="50" class="d-to">τmax = 81.4 at 21.3°</text>
+<text x="80" y="236" class="d-tr">— σx′(θ)</text><text x="200" y="236" class="d-to">— τx′y′(θ)</text><text x="330" y="236" class="d-ts">τ = 0 where σ is max/min; 45° between them</text>
+</svg>
+<figcaption>Fig 22.2 σx′ and τx′y′ against θ for Example 22.1 (lecture slide 15 idea): the principal stresses occur where τ = 0; τ is maximum halfway between.</figcaption>
+</figure>
+<h3>Pure shear</h3>
+<p>If $\sigma_x=\sigma_y=0$ and only τxy acts: $\sigma_{1,2}=\pm|\tau_{xy}|$ at $\theta_p=\pm45°$. This is why a chalk stick twisted until it breaks fails on a 45° helix (brittle: fails in tension σ₁), and why diagonal cracks form in shear walls.</p>
+</section>
+
+<section id="c22-steps">
+<h2>Step-by-step: principal stresses and max shear</h2>
+<ol class="steps">
+<li>Read σx, σy, τxy with signs.</li>
+<li>$\sigma_{avg}=\dfrac{\sigma_x+\sigma_y}2$, $R=\sqrt{\left(\dfrac{\sigma_x-\sigma_y}2\right)^2+\tau_{xy}^2}$.</li>
+<li>$\sigma_1=\sigma_{avg}+R$, $\sigma_2=\sigma_{avg}-R$.</li>
+<li>$2\theta_p=\tan^{-1}\left(\dfrac{\tau_{xy}}{(\sigma_x-\sigma_y)/2}\right)$, so $\theta_p$.</li>
+<li><b>Substitute</b> $\theta_p$ into $\sigma_{x'}$ to identify σ₁ or σ₂; the other is at $\theta_p\pm90°$.</li>
+<li>Max shear: $\tau_{max}=R$ at $\theta_s=\theta_p\pm45°$ with normal stress $\sigma_{avg}$ on both faces. Check sign of τ by substituting $\theta_s$.</li>
+<li>Sketch both rotated elements (principal element: σ only; max-shear element: τ and σavg).</li>
+</ol>
+</section>
+
+<section id="c22-ex">
+<h2>Worked examples</h2>
+<div class="ex" id="c22-e1"><h4>Example 22.1 (lecture W8-29)</h4>
+<div class="exq">$\sigma_x=-20$ MPa, $\sigma_y=90$ MPa, $\tau_{xy}=60$ MPa. Find the principal stresses and their orientation, and the maximum in-plane shear stress.</div>
+<details><summary>Step-by-step solution</summary><ol class="sol">
+<li>$\sigma_{avg}=35$, $\dfrac{\sigma_x-\sigma_y}2=-55$, $R=\sqrt{55^2+60^2}=81.4$ MPa.</li>
+<li>$\sigma_1=35+81.4=116.4$ MPa, $\sigma_2=35-81.4=-46.4$ MPa.</li>
+<li>$2\theta_p=\tan^{-1}\left(\dfrac{60}{-55}\right)=-47.49°$ ⇒ $\theta_p=-23.7°$.</li>
+<li>Substitute: $\sigma_{x'}=35+(-55)\cos(-47.49°)+60\sin(-47.49°)=35-37.2-44.2=-46.4$ MPa = σ₂. So $\theta_{p2}=-23.7°$ (clockwise), $\theta_{p1}=-23.7+90=66.3°$ (anticlockwise).</li>
+<li>Max shear: $\tau_{max}=R=81.4$ MPa at $\theta_s=-23.7+45=21.3°$ (check: $\tau_{x'y'}(21.3°)=55\sin42.6°+60\cos42.6°=+81.4$ ✓), normal stress 35 MPa on those faces.</li>
+<li>σ₁ and σ₂ have opposite signs, so $\tau_{abs}=R=81.4$ MPa.</li></ol></details></div>
+
+<div class="ex" id="c22-e2"><h4>Example 22.2 (Examples Class 31 / Stress-Strain sheet Q3, continued)</h4>
+<div class="exq">$\sigma_x=-80$, $\sigma_y=50$, $\tau_{xy}=-25$ MPa. Principal stresses and angles; maximum in-plane shear.</div>
+<details><summary>Step-by-step solution</summary><ol class="sol">
+<li>$\sigma_{avg}=-15$, $\dfrac{\sigma_x-\sigma_y}2=-65$, $R=\sqrt{65^2+25^2}=69.6$ MPa.</li>
+<li>$\sigma_1=-15+69.6=54.6$ MPa, $\sigma_2=-15-69.6=-84.6$ MPa.</li>
+<li>$2\theta_p=\tan^{-1}\left(\dfrac{-25}{-65}\right)=21.04°$ ⇒ $\theta_p=10.5°$.</li>
+<li>Substitute: $\sigma_{x'}(10.5°)=-15-65\cos21.04°-25\sin21.04°=-15-60.7-9.0=-84.6$ = σ₂. So $\theta_{p2}=10.5°$ (anticlockwise) and $\theta_{p1}=100.5°$, equivalently $-79.5°$ (clockwise).</li>
+<li>$\tau_{max}=69.6$ MPa at $\theta_s=10.5+45=55.5°$, with $\sigma_{avg}=-15$ MPa.</li></ol></details>
+<p class="src">Source note: the Stress-Strain procedure sheet Q3(B) prints σ₂ = −86.4 MPa in the question text; the correct value (and the sheet's own solution) is −84.6 MPa.</p></div>
+
+<div class="ex" id="c22-e3"><h4>Example 22.3 (same-sign principal stresses)</h4>
+<div class="exq">A thin-walled pressure vessel wall has $\sigma_x=80$ MPa (hoop), $\sigma_y=40$ MPa (axial), $\tau_{xy}=0$. Find the maximum in-plane and absolute maximum shear stress.</div>
+<details><summary>Step-by-step solution</summary><ol class="sol">
+<li>Already principal: $\sigma_1=80$, $\sigma_2=40$, $\sigma_3=0$.</li>
+<li>$\tau_{max,in-plane}=(80-40)/2=20$ MPa.</li>
+<li>$\tau_{abs}=(\sigma_1-\sigma_3)/2=40$ MPa: twice as large, acting on planes at 45° out of the plane of the wall.</li></ol></details></div>
+</section>
+
+<section id="c22-mist">
+<h2>Common mistakes</h2>
+<ul class="mist">
+<li>Assuming the calculator angle is always θp1. Always substitute.</li>
+<li>Forgetting to halve 2θp.</li>
+<li>Writing τ ≠ 0 on the principal element.</li>
+<li>Forgetting σavg on the max-shear element.</li>
+<li>Using R as the absolute max shear when σ₁ and σ₂ have the same sign.</li>
+</ul>
+</section>
+
+<section id="c22-sum">
+<h2>Summary</h2>
+<div class="key" data-copy="σ1,2 = σavg ± R ; tan2θp = 2τxy/(σx−σy) ; τmax = R at θp ± 45°">$$\sigma_{1,2}=\sigma_{avg}\pm R,\quad \tan2\theta_p=\frac{2\tau_{xy}}{\sigma_x-\sigma_y},\quad \tau_{max}=R\ \text{at}\ \theta_p\pm45°$$</div>
+<p>Readings: Krenk & Høgsberg §8.4.3 (excluding Mohr's circle, mandatory); Hibbeler §14.3.</p>
+</section>
+
+<section id="c22-pq">
+<h2>Practice questions</h2>
+<div class="pq" id="c22-p1"><span class="lv l1">L1</span> $\sigma_x=50$, $\sigma_y=10$, $\tau_{xy}=15$ MPa. σ₁, σ₂.
+<details><summary>Answer</summary>$\sigma_{avg}=30$, $R=\sqrt{400+225}=25$: σ₁ = 55, σ₂ = 5 MPa.</details></div>
+<div class="pq" id="c22-p2"><span class="lv l2">L2</span> Same state: θp for σ₁ and the max in-plane shear.
+<details><summary>Answer</summary>$\tan2\theta_p=15/20$ ⇒ $\theta_p=18.4°$; $\sigma_{x'}=30+20(0.8)+15(0.6)=55$ ⇒ σ₁ at 18.4°. τmax = 25 MPa at 63.4° (or −26.6°), σavg = 30. τabs = 55/2 = 27.5 MPa (same signs).</details></div>
+<div class="pq" id="c22-p3"><span class="lv l3">L3</span> A shaft (Ch.20) has τ = 60 MPa from torsion and σ = 80 MPa from bending at the surface. Principal stresses and τmax.
+<details><summary>Answer</summary>$\sigma_x=80$, $\sigma_y=0$, $\tau=60$: $R=\sqrt{40^2+60^2}=72.1$; σ₁ = 112.1, σ₂ = −32.1 MPa; τmax = 72.1 MPa; θp = ½tan⁻¹(1.5) = 28.2° (σ₁).</details></div>
+<div class="pq" id="c22-p4"><span class="lv l4">L4</span> Find τxy so that σ₁ = 100 MPa when σx = 60 and σy = −20 MPa.
+<details><summary>Answer</summary>$\sigma_{avg}=20$ ⇒ R = 80; $80^2=40^2+\tau^2$ ⇒ $|\tau_{xy}|=69.3$ MPa.</details></div>
+</section>

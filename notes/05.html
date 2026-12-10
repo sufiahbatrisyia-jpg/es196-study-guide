@@ -1,0 +1,155 @@
+<section id="c05-obj">
+<h2>Learning objectives</h2>
+<ul class="obj">
+<li>Draw a correct free body diagram (FBD) of a whole structure and of any part cut from it.</li>
+<li>Explain why every part of a body in equilibrium is itself in equilibrium, and why forces on the two faces of a cut are equal and opposite.</li>
+<li>Name the internal forces: axial (normal) force $N$, shear force $V$, bending moment $M$, and torsion $T$.</li>
+<li>Find $N$, $V$, $M$ at a cut using equilibrium.</li>
+<li>Solve a three-hinge frame using global then local equilibrium.</li>
+</ul>
+</section>
+
+<section id="c05-idea">
+<h2>The big idea</h2>
+<div class="plain">
+<p><b>In plain words.</b> External loads do not just push on a structure from outside; they make every slice inside it push and pull on its neighbours. To see those hidden forces we imagine cutting the structure. The cut faces must carry exactly the forces that keep each piece in equilibrium. Those are the <b>internal forces</b>, and they are what the member must be designed to resist.</p>
+<p><b>Analogy.</b> Two people holding a stretched rope: cut it, and each person would fall over. The tension that was in the rope is the internal force. To keep each half still after the "cut", you would have to pull on each cut end with exactly that tension, in opposite directions.</p>
+</div>
+<p class="bm"><b>BM:</b> Daya dalaman (internal force) = daya yang memegang objek bersama. Bila kita "potong", dua muka potongan menerima daya sama magnitud tapi arah bertentangan.</p>
+</section>
+
+<section id="c05-fbd">
+<h2>Free body diagrams and internal equilibrium</h2>
+<ul>
+<li>A body in equilibrium has zero resultant force and zero resultant moment.</li>
+<li>It is often necessary to analyse only <b>a portion</b> of the body. If a body in equilibrium is split into parts, <b>each part must also be in equilibrium</b>.</li>
+<li>The system of forces on one side of the cut is equal in magnitude and opposite in direction to the system on the other side (Newton's third law: action and reaction).</li>
+<li>An FBD shows the isolated part with <b>all</b> forces on it: applied loads, reactions where supports were removed, and internal forces where it was cut.</li>
+</ul>
+<figure class="dg">
+<svg viewBox="0 0 620 230" role="img" aria-label="A beam cut at C showing equal and opposite internal forces on both faces">
+<rect width="620" height="230" class="bgp"/>
+<path d="M40 70 H580" class="mem"/><use href="#pin" x="40" y="70"/><use href="#roller" x="580" y="70"/>
+<path d="M310 40 V100" class="d-ax dash"/><text x="316" y="38" class="d-t">imaginary cut</text>
+<path d="M40 175 H270" class="mem"/><path d="M350 175 H580" class="mem"/>
+<path d="M270 175 H310" class="d-f" marker-end="url(#ar)"/><text x="280" y="166" class="d-tr">N</text>
+<path d="M350 175 H310" class="d-f" marker-end="url(#ar)"/><text x="318" y="166" class="d-tr">N</text>
+<path d="M270 175 V215" class="d-f" marker-end="url(#ar)"/><text x="252" y="214" class="d-tr">V</text>
+<path d="M350 175 V135" class="d-f" marker-end="url(#ar)"/><text x="358" y="140" class="d-tr">V</text>
+<path d="M255 150 a26 26 0 0 1 10 46" class="d-m" marker-end="url(#ap)"/><text x="226" y="148" class="d-tp">M</text>
+<path d="M366 200 a26 26 0 0 1 -10 -46" class="d-m" marker-end="url(#ap)"/><text x="372" y="208" class="d-tp">M</text>
+<text x="110" y="205" class="d-t">left part</text><text x="440" y="205" class="d-t">right part</text>
+</svg>
+<figcaption>Fig 5.1 Internal forces at a cut: equal and opposite on the two faces (positive directions of the usual beam convention).</figcaption>
+</figure>
+</section>
+
+<section id="c05-types">
+<h2>Types of internal forces</h2>
+<p>Internal forces hold an object together when external forces are applied; they are also called <b>resisting forces</b>. Remember: (a) external forces <i>cause</i> internal forces; (b) internal forces cause the structure to change shape and size: <b>deformation</b>.</p>
+<div class="tblw"><table class="tbl">
+<thead><tr><th>Internal force</th><th>Acts</th><th>Effect</th></tr></thead>
+<tbody>
+<tr><td><b>Axial (normal) force $N$</b></td><td>parallel to the member's axis</td><td>Tension (stretches, $N&gt;0$) or compression (shortens, $N&lt;0$)</td></tr>
+<tr><td><b>Shear force $V$</b></td><td>perpendicular (tangential) to the axis, in the plane of the cut</td><td>Slides one face past the other</td></tr>
+<tr><td><b>Bending moment $M$</b></td><td>moment about an axis in the cut, perpendicular to the member</td><td>Bends the member: one side in tension, the other in compression</td></tr>
+<tr><td><b>Torsion $T$</b></td><td>moment about the member's own axis</td><td>Twists the member (Chapter 20)</td></tr>
+</tbody></table></div>
+<figure class="dg">
+<svg viewBox="0 0 692 170" role="img" aria-label="Tension, compression, shear and bending">
+<rect width="692" height="170" class="bgp"/>
+<rect x="30" y="60" width="110" height="30" class="fill-b"/><path d="M140 75 H180" class="d-f" marker-end="url(#ar)"/><path d="M30 75 H-0" class="d-f" marker-end="url(#ar)" transform="translate(10,0)"/><text x="40" y="125" class="d-t">tension</text>
+<rect x="200" y="60" width="110" height="30" class="fill-r"/><path d="M350 75 H312" class="d-f" marker-end="url(#ar)"/><path d="M190 105 V92 H200" class="d-f" marker-end="url(#ar)" opacity="0"/><path d="M180 75 H198" class="d-f" marker-end="url(#ar)"/><text x="210" y="125" class="d-t">compression</text>
+<path d="M375 60 h50 v30 h-50z" class="fill-b"/><path d="M430 55 h50 v30 h-50z" class="fill-b"/><path d="M400 110 V95" class="d-f" marker-end="url(#ar)"/><path d="M455 30 V52" class="d-f" marker-end="url(#ar)"/><text x="395" y="140" class="d-t">shear</text>
+<path d="M510 60 Q570 95 630 60" class="mem" fill="none"/><path d="M510 62 a14 14 0 1 0 0 26" class="d-m" marker-end="url(#ap)"/><path d="M630 62 a14 14 0 1 1 0 26" class="d-m" marker-end="url(#ap)"/><text x="535" y="125" class="d-t">bending</text><text x="520" y="148" class="d-ts">top: compr., bottom: tension</text>
+</svg>
+<figcaption>Fig 5.2 The four kinds of internal action.</figcaption>
+</figure>
+<div class="key"><b>Beam sign convention used in the lectures (for the right-hand face of a cut / the part to the left of the cut):</b><br>
+$N$ positive = tension (pointing away from the face).<br>
+$V$ positive = downward on the left part's right face (upward on the right part's left face), as drawn in Fig 5.1.<br>
+$M$ positive = <b>sagging</b> (bottom fibre in tension, beam smiles).<br>
+The Data Book (p.120) states the same idea: "$M$ positive anticlockwise on the right side (sagging positive)".</div>
+<div class="tip"><b>Watch the shear sign.</b> The Data Book convention takes $V$ "positive upwards on the right side". Different texts differ. What the examiner checks is that your diagram is consistent: state your convention in a small sketch at the start of the answer, as the mock solution does.</div>
+</section>
+
+<section id="c05-cut">
+<h2>Finding N, V and M at a cut (lecture slide 14)</h2>
+<p>Simple beam with support reaction $R$ at the left end and a load $W$ at distance $a$. Cut at C, a distance $x$ from the left end ($x&gt;a$). Keep the left part; apply $N$, $V$, $M$ on its cut face to keep it in equilibrium.</p>
+<div class="key">$$\sum F_x=0:\ N=0\qquad \sum F_y=0:\ -V+R-W=0\Rightarrow V=R-W$$
+$$\sum M_C=0:\ M-Rx+W(x-a)=0\Rightarrow M=Rx-W(x-a)$$</div>
+<p>Taking moments about the cut point C removes $V$ and $N$ from the moment equation (they pass through C). This is the trick for every internal force calculation.</p>
+</section>
+
+<section id="c05-3h">
+<h2>Intermediate supports: the three-hinge frame</h2>
+<p>A complex structure may have intermediate (internal) connections that change how forces flow. To find all forces, use equilibrium <b>globally</b> (whole structure) and <b>locally</b> (each element isolated after the global step).</p>
+<figure class="dg">
+<svg viewBox="0 0 560 270" role="img" aria-label="Three-hinge frame with pins at A and B and hinge at C">
+<rect width="560" height="270" class="bgp"/>
+<path d="M100 210 L280 50 L460 210" class="mem"/>
+<use href="#pin" x="100" y="210"/><use href="#pin" x="460" y="210"/><circle cx="280" cy="50" r="7" class="j"/>
+<path d="M370 70 V122" class="d-f" marker-end="url(#ar)"/><text x="378" y="85" class="d-tr">F</text>
+<text x="84" y="200" class="d-t">A</text><text x="470" y="200" class="d-t">B</text><text x="272" y="36" class="d-t">C</text>
+<path d="M100 250 H280" class="d-d" marker-start="url(#ab)" marker-end="url(#ab)"/><text x="185" y="266" class="d-tb">L</text>
+<path d="M280 250 H460" class="d-d" marker-start="url(#ab)" marker-end="url(#ab)"/><text x="365" y="266" class="d-tb">L</text>
+<path d="M280 130 H370" class="d-d" marker-start="url(#ab)" marker-end="url(#ab)"/><text x="315" y="148" class="d-tb">L/2</text>
+<path d="M520 50 V210" class="d-d" marker-start="url(#ab)" marker-end="url(#ab)"/><text x="528" y="135" class="d-tb">L</text>
+</svg>
+<figcaption>Fig 5.3 Three-hinge frame: pins at A and B, hinge at C, load $F$ at $L/2$ to the right of C.</figcaption>
+</figure>
+<div class="ex" id="c05-e1"><h4>Example 5.1 (lecture slides 16–20): three-hinge frame</h4>
+<div class="exq">Find the reactions at A and B and the hinge force at C for the frame in Fig 5.3.</div>
+<details><summary>Step-by-step solution</summary><ol class="sol">
+<li><b>Step 1, global equilibrium.</b> Unknowns $x_A,y_A,x_B,y_B$: four unknowns, three equations, so we will need the hinge.<br>$\sum F_x$: $x_A+x_B=0\Rightarrow x_A=-x_B$.<br>$\sum M_A$: $y_B(2L)-F\left(\tfrac{3L}2\right)=0\Rightarrow y_B=\tfrac34F$.<br>$\sum F_y$: $y_A+y_B-F=0\Rightarrow y_A=\tfrac F4$.</li>
+<li><b>Step 2, local equilibrium of AC</b> (no load on it; hinge force $x_C,y_C$ at C). Take moments about C (removes $x_C,y_C$): A is at $(-L,-L)$ from C. $\sum M_C$: $x_A L-y_A L=0$, i.e. $x_AL-\tfrac F4L=0\Rightarrow x_A=\tfrac F4$.<br>$\sum F_x$: $x_A+x_C=0\Rightarrow x_C=-\tfrac F4$. $\sum F_y$: $\tfrac F4+y_C=0\Rightarrow y_C=-\tfrac F4$.</li>
+<li>Then $x_B=-x_A=-\tfrac F4$.</li>
+<li><b>Step 3, check on CB</b> (it receives $+\tfrac F4$, $+\tfrac F4$ at C by Newton III). $\sum F_x$: $x_B+\tfrac F4=0$ ✓. $\sum F_y$: $\tfrac F4+\tfrac34F-F=0$ ✓ "VERIFIED". $\sum M_C$: $\tfrac34F(L)+x_BL-F\tfrac L2=\tfrac34FL-\tfrac14FL-\tfrac12FL=0$ ✓.</li>
+<li><b>Interpretation:</b> AC is a two-force member (pins at both ends, no load), so the force in it acts along AC at 45°: components $F/4$ and $F/4$ → AC carries $\tfrac{\sqrt2}{4}F$ in compression. Both supports push inward ($x_A=+F/4$ to the right, $x_B=-F/4$ to the left): arches and portal frames always need this horizontal thrust.</li></ol></details></div>
+</section>
+
+<section id="c05-steps">
+<h2>Step-by-step: internal forces at a point</h2>
+<ol class="steps">
+<li>Find all support reactions from global equilibrium (and local equilibrium of parts if there are hinges).</li>
+<li>Cut the member at the point of interest, perpendicular to its axis.</li>
+<li>Keep the simpler side. Draw $N$, $V$, $M$ on the cut face in their <b>positive</b> directions.</li>
+<li>$\sum F$ along the axis → $N$; $\sum F$ perpendicular to the axis → $V$.</li>
+<li>$\sum M$ about the cut point → $M$ (removes $N$ and $V$).</li>
+<li>Negative answer = acts opposite to the positive convention (e.g. compression, hogging).</li>
+<li>Check by repeating with the other side of the cut.</li>
+</ol>
+</section>
+
+<section id="c05-mist">
+<h2>Common mistakes</h2>
+<ul class="mist">
+<li><b>Drawing the internal forces in the same direction on both faces.</b> They must be opposite.</li>
+<li><b>Forgetting a load that is on the kept part</b>, or including one that is on the discarded part.</li>
+<li><b>Taking moments about the support instead of the cut</b>, then forgetting $V$'s contribution.</li>
+<li><b>Mixing the convention</b> between parts of the same question. Choose one, draw it, keep it.</li>
+</ul>
+</section>
+
+<section id="c05-sum">
+<h2>Summary</h2>
+<div class="sum"><ul>
+<li>Every part of a body in equilibrium is in equilibrium; forces at a cut are equal and opposite.</li>
+<li>Internal forces: $N$ (axial), $V$ (shear), $M$ (bending), $T$ (torsion).</li>
+<li>At a cut: $\sum F_\parallel\to N$, $\sum F_\perp\to V$, $\sum M_{cut}\to M$.</li>
+<li>Structures with hinges: global first, then local; check on the last part.</li>
+</ul></div>
+</section>
+
+<section id="c05-pq">
+<h2>Practice questions</h2>
+<div class="pq" id="c05-p1"><span class="lv l1">L1</span> Which internal force acts parallel to a member's axis? Which one twists it?
+<details><summary>Show worked answer</summary>Axial (normal) force $N$ acts parallel to the axis. Torsion $T$ twists it about its axis.</details></div>
+<div class="pq" id="c05-p2"><span class="lv l2">L2</span> Simply supported beam, span 6 m, 30 kN at 2 m from A. Find $V$ and $M$ at $x=4$ m.
+<details><summary>Show worked answer</summary>$y_A=30(4)/6=20$ kN, $y_B=10$ kN. Left part 0–4 m: $V=20-30=-10$ kN; $M=20(4)-30(2)=20$ kN·m (sagging). Check with right part (2 m long, $y_B=10$ up): $M=10(2)=20$ ✓.</details></div>
+<div class="pq" id="c05-p3"><span class="lv l3">L3</span> Cantilever fixed at A, length 3 m, UDL 6 kN/m. Find $V$ and $M$ at 1 m from A.
+<details><summary>Show worked answer</summary>Use the free-end part (2 m long, no reactions): load $6(2)=12$ kN at 1 m from the cut. $V=+12$ kN (with the convention "upward on the right part's left face"); $M=-12(1)=-12$ kN·m (hogging).</details></div>
+<div class="pq" id="c05-p4"><span class="lv l4">L4</span> Repeat Example 5.1 with the load $F$ moved to the hinge C. Find the reactions and the force in AC.
+<details><summary>Show worked answer</summary>Symmetric: $y_A=y_B=F/2$. AC is a two-force member at 45°, so $|x_A|=y_A=F/2$; $x_A=+F/2$, $x_B=-F/2$. Force in AC $=\tfrac{\sqrt2}{2}F=0.707F$ compression (same for BC).</details></div>
+</section>
+<p class="src">Sources: Lecture W2 (05) Free body diagram and internal forces, slides 4–20 (internal forces slide 14; three-hinge frame slides 15–20). Krenk &amp; Høgsberg §1.5 (excluding 1.5.4). Data Book p.120 sign conventions.</p>

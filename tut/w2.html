@@ -1,0 +1,150 @@
+<section id="t2-info">
+<h2>About this tutorial</h2>
+<p>Week 2: resultants, support reactions of beams and trusses, and member forces by the method of joints and sections (Chapters <a href="#c03">3</a>, <a href="#c04">4</a>, <a href="#c06">6</a>, <a href="#c07">7</a>). Sign conventions: anticlockwise moments +; member forces: tension +, compression −. Green badges = marks.</p>
+<div class="db"><b>Data Book:</b> §1.6 Trigonometry pp.7–8; §1.17 Vectors p.18 (components and resultant).</div>
+</section>
+
+<section id="t2-e1">
+<h2>Exercise 1: resultant of concurrent forces [5 marks]</h2>
+<div class="ex" id="t2-q1"><div class="exq">At point O: 10 kN along +x; 8 kN at 60° above +x; 12 kN at 30° above −x (i.e. 150°); 20 kN at 125° clockwise from +x (i.e. 235°, down-left). Find the magnitude and inclination of the resultant. (Ans. 8.6 kN, ≈24° pointing down and to the left)</div>
+<details><summary>Step-by-step solution</summary><ol class="sol">
+<li>$\sum F_x=10+8\cos60°-12\cos30°-20\cos55°=10+4-10.39-11.47=-7.86$ kN. <span class="ms">2</span></li>
+<li>$\sum F_y=8\sin60°+12\sin30°-20\sin55°=6.93+6-16.38=-3.45$ kN. <span class="ms">1</span></li>
+<li>$R=\sqrt{7.86^2+3.45^2}=8.59\approx8.6$ kN. <span class="ms">1</span></li>
+<li>$\alpha=\tan^{-1}(3.45/7.86)=23.7°$ below the −x axis (both components negative ⇒ down and left). <span class="ms">1</span></li></ol></details>
+<p class="src">The answer sheet gives 23.9°; exact working gives 23.7° (difference from rounding). Either is accepted with working.</p></div>
+</section>
+
+<section id="t2-e2">
+<h2>Exercise 2: simply supported beam ABCD [5 marks]</h2>
+<div class="ex" id="t2-q2"><div class="exq">Beam ABCD: pin at A, roller at D. AB = 0.3 m (3 kN ↓ at B), BC = 0.5 m, CD = 0.4 m; at C a 5 kN force inclined at 60° to the beam, pointing down and to the left. Find the reactions. (Ans. x<sub>A</sub> = 2.5 kN →, y<sub>A</sub> = 3.7 kN ↑, y<sub>D</sub> = 3.6 kN ↑)</div>
+<details><summary>Step-by-step solution</summary><ol class="sol">
+<li>Components of 5 kN: horizontal $5\cos60°=2.5$ kN (←), vertical $5\sin60°=4.33$ kN (↓). <span class="ms">1</span></li>
+<li>$\sum F_x=0$: $x_A-2.5=0$ ⇒ $x_A=2.5$ kN →. <span class="ms">1</span></li>
+<li>$\sum M_A=0$: $-3(0.3)-4.33(0.8)+y_D(1.2)=0$ ⇒ $y_D=3.64$ kN ↑. <span class="ms">2</span></li>
+<li>$\sum F_y=0$: $y_A=3+4.33-3.64=3.69$ kN ↑. <span class="ms">1</span></li></ol></details></div>
+</section>
+
+<section id="t2-e3">
+<h2>Exercise 3: cantilever reactions [5 marks]</h2>
+<div class="ex" id="t2-q3"><div class="exq">Cantilever fixed at A: 5 kN ↓ at B (0.4 m); at the free end C (1.0 m) a 2 kN force at 45°, pointing down and to the left. Find the reactions. (Ans. x<sub>A</sub> = 1.4 kN →, y<sub>A</sub> = 6.4 kN ↑, m<sub>A</sub> = 3.4 kN·m anticlockwise)</div>
+<details><summary>Step-by-step solution</summary><ol class="sol">
+<li>Fixed support: $x_A$, $y_A$, $m_A$. 2 kN components: 1.414 ← and 1.414 ↓. <span class="ms">1</span></li>
+<li>$x_A-1.414=0$ ⇒ $x_A=1.41$ kN →. <span class="ms">1</span></li>
+<li>$y_A-5-1.414=0$ ⇒ $y_A=6.41$ kN ↑. <span class="ms">1</span></li>
+<li>$\sum M_A=0$: $m_A-5(0.4)-1.414(1.0)=0$ ⇒ $m_A=3.41$ kN·m (anticlockwise). <span class="ms">2</span></li></ol></details></div>
+</section>
+
+<section id="t2-e4">
+<h2>Exercise 4: UDL and a couple [5 marks]</h2>
+<div class="ex" id="t2-q4"><div class="exq">A 12 m beam, pin at A and roller at B, carries 8 kN/m over its full length and a clockwise couple of 75 kN·m at 3 m from A. Find the reactions. (Ans. y<sub>A</sub> = 41.8 kN, y<sub>B</sub> = 54.2 kN)</div>
+<details><summary>Step-by-step solution</summary><ol class="sol">
+<li>No horizontal loads ⇒ $x_A=0$. UDL resultant $8(12)=96$ kN at 6 m. <span class="ms">1</span></li>
+<li>$\sum M_A=0$: $12y_B-75-96(6)=0$ ⇒ $y_B=651/12=54.25$ kN. (The couple enters the moment equation with its sign, wherever it is.) <span class="ms">2</span></li>
+<li>$y_A=96-54.25=41.75$ kN. <span class="ms">1</span></li>
+<li>Check $\sum M_B$: $-12(41.75)-75+96(6)=-501-75+576=0$ ✓. <span class="ms">1</span></li></ol></details></div>
+</section>
+
+<section id="t2-e5">
+<h2>Exercise 5: beam with a bracket [6 marks]</h2>
+<div class="ex" id="t2-q5"><div class="exq">Pin at A (x = 0), roller at B (x = 8 m). 10 kN ↓ at 2 m, 15 kN ↓ at 6 m, 5 kN/m from B to the free end (x = 8 to 10 m). At the end, a 5 m vertical post carries a horizontal 20 kN force (←) at its top. Find the reactions. (Ans. x<sub>A</sub> = 20 kN →, y<sub>A</sub> = 22.5 kN ↑, y<sub>B</sub> = 12.5 kN ↑)</div>
+<details><summary>Step-by-step solution</summary><ol class="sol">
+<li>$\sum F_x$: $x_A-20=0$ ⇒ $x_A=20$ kN →. <span class="ms">1</span></li>
+<li>UDL: $5(2)=10$ kN at x = 9 m (1 m right of B). <span class="ms">1</span></li>
+<li>$\sum M_B=0$: $-8y_A+10(6)+15(2)-10(1)+20(5)=0$ (the 20 kN ← acting 5 m above the beam turns anticlockwise about B) ⇒ $y_A=180/8=22.5$ kN. <span class="ms">3</span></li>
+<li>$\sum F_y$: $y_B=10+15+10-22.5=12.5$ kN. <span class="ms">1</span></li></ol></details></div>
+</section>
+
+<section id="t2-e6">
+<h2>Exercise 6: truss reactions with overhangs [5 marks]</h2>
+<div class="ex" id="t2-q6"><div class="exq">A 22 m truss (panels of 2 m) is supported by a pin A at x = 6 m and a roller B at x = 16 m. Loads ↓: 5, 10, 15, 15, 5 kN at x = 0, 2, 4, 6, 8 m and 5 kN at x = 20 m. Find the reactions. (Ans. y<sub>A</sub> = 57 kN ↑, y<sub>B</sub> = 2 kN ↓)</div>
+<details><summary>Step-by-step solution</summary><ol class="sol">
+<li>$x_A=0$; total load 55 kN. <span class="ms">1</span></li>
+<li>$\sum M_A=0$: loads left of A give + moments: $5(6)+10(4)+15(2)=100$; loads right of A give −: $-5(2)-5(14)=-80$; plus $10y_B$. ⇒ $10y_B+20=0$ ⇒ $y_B=-2$ kN (acts <b>downwards</b>: the roller must hold B down). <span class="ms">3</span></li>
+<li>$y_A=55-(-2)=57$ kN ↑. <span class="ms">1</span></li></ol></details></div>
+</section>
+
+<section id="t2-e7">
+<h2>Exercise 7: roof truss, reactions and all members (high difficulty) [15 marks]</h2>
+<figure class="dg">
+<svg viewBox="0 0 642 250" role="img" aria-label="Roof truss A C D B bottom, E F G top, loads 5 kN normal to AF at E, 10 kN outward normal to FB at G, 3 kN at C, 2 kN at D">
+<rect width="642" height="250" class="bgp"/>
+<path d="M80 190 H440 M80 190 L260 46 L440 190 M170 118 L200 190 L260 46 L320 190 L350 118" class="mem"/>
+<use href="#pin" x="80" y="190"/><use href="#roller" x="440" y="190"/>
+<path d="M140 84 L166 114" class="d-f" marker-end="url(#ar)"/><text x="100" y="80" class="d-tr">5 kN ⊥ AF</text>
+<path d="M354 114 L394 64" class="d-f" marker-end="url(#ar)"/><text x="396" y="60" class="d-tr">10 kN ⊥ FB (outward)</text>
+<path d="M200 194 V230" class="d-f" marker-end="url(#ar)"/><text x="206" y="232" class="d-tr">3 kN</text>
+<path d="M320 194 V230" class="d-f" marker-end="url(#ar)"/><text x="326" y="232" class="d-tr">2 kN</text>
+<text x="66" y="208" class="d-t">A</text><text x="190" y="208" class="d-t">C</text><text x="306" y="208" class="d-t">D</text><text x="450" y="208" class="d-t">B</text>
+<text x="150" y="122" class="d-t">E</text><text x="254" y="38" class="d-t">F</text><text x="356" y="122" class="d-t">G</text>
+<text x="470" y="130" class="d-ts">A(0,0) C(2,0) D(4,0) B(6,0)</text><text x="470" y="148" class="d-ts">E(1.5,1.2) F(3,2.4) G(4.5,1.2)</text>
+</svg>
+<figcaption>Week 2 Tutorial Fig 7 (from Megson). Rafter slope $\tan^{-1}(2.4/3)=38.66°$, so the normal loads are at 51.34° to the horizontal.</figcaption>
+</figure>
+<div class="ex" id="t2-q7"><div class="exq">Find the reactions (Ans. x<sub>A</sub> = 9.4 kN ←, y<sub>A</sub> = 1.8 kN ↑, y<sub>B</sub> = 0.7 kN ↓) and all member forces by the method of joints.</div>
+<details><summary>Step-by-step solution</summary><ol class="sol">
+<li>Load components: 5 kN at E: $(+5\cos51.34°,-5\sin51.34°)=(3.12,-3.90)$; 10 kN at G: $(+6.25,+7.81)$. <span class="ms">1</span></li>
+<li>$\sum F_x$: $x_A+3.12+6.25=0$ ⇒ $x_A=-9.37$ kN (←). <span class="ms">1</span></li>
+<li>$\sum M_A$ (using $M=xF_y-yF_x$): E: $1.5(-3.90)-1.2(3.12)=-9.61$; G: $4.5(7.81)-1.2(6.25)=27.64$; C: $-6$; D: $-8$; B: $6y_B$ ⇒ $6y_B+4.04=0$ ⇒ $y_B=-0.67$ kN (↓). <span class="ms">2</span></li>
+<li>$\sum F_y$: $y_A=3.90-7.81+3+2+0.67=1.77\approx1.8$ kN ↑. <span class="ms">1</span></li>
+<li>Unit vectors: AE, EF, FG, GB: (±0.781, ±0.625); EC, CF, FD, DG: (±0.385, ±0.923). <span class="ms">1</span></li>
+<li>Joint A: $\sum F_y$: $1.77+0.625N_{AE}=0$ ⇒ $N_{AE}=-2.83$ (C); $\sum F_x$: $-9.37+0.781(-2.83)+N_{AC}=0$ ⇒ $N_{AC}=+11.58$ (T). <span class="ms">2</span></li>
+<li>Joint E (two unknowns EF, EC): $0.781N_{EF}+0.385N_{EC}=-5.33$; $0.625N_{EF}-0.923N_{EC}=2.14$ ⇒ $N_{EC}=-5.20$ (C), $N_{EF}=-4.27$ (C). <span class="ms">2</span></li>
+<li>Joint C: $\sum F_y$: $0.923(-5.20)+0.923N_{CF}-3=0$ ⇒ $N_{CF}=+8.45$ (T); $\sum F_x$: $-11.58+2.00+3.25+N_{CD}=0$ ⇒ $N_{CD}=+6.33$ (T). <span class="ms">2</span></li>
+<li>Joint B: $\sum F_y$: $-0.67+0.625N_{GB}=0$ ⇒ $N_{GB}=+1.08$ (T); $\sum F_x$: $N_{DB}=-0.84$ (C). <span class="ms">1</span></li>
+<li>Joint D: $N_{DG}-N_{DF}=18.64$, $N_{DG}+N_{DF}=2.17$ ⇒ $N_{DG}=+10.40$ (T), $N_{DF}=-8.24$ (C). <span class="ms">1</span></li>
+<li>Joint G: $\sum F_x$ ⇒ $N_{FG}=+3.95$ (T); $\sum F_y$ check ≈ 0 ✓. <span class="ms">1</span></li></ol></details>
+<div class="tbl"><table><tr><th>AC</th><th>CD</th><th>DB</th><th>AE</th><th>EF</th><th>EC</th><th>CF</th><th>FD</th><th>DG</th><th>FG</th><th>GB</th></tr>
+<tr><td>+11.58</td><td>+6.33</td><td>−0.84</td><td>−2.83</td><td>−4.27</td><td>−5.20</td><td>+8.45</td><td>−8.24</td><td>+10.40</td><td>+3.95</td><td>+1.08</td></tr></table></div>
+<p class="src">The answer sheet lists magnitudes only (11.58, 6.33, 0.83, 2.83, 4.27, 5.2, 8.45, 8.23, 10.4, 3.95, 1.07); the signs above (+T, −C) come from the full joint analysis.</p></div>
+</section>
+
+<section id="t2-e8">
+<h2>Exercise 8: Warren truss, all members [12 marks]</h2>
+<figure class="dg">
+<svg viewBox="0 0 560 230" role="img" aria-label="Warren truss A C E G top, B D F bottom">
+<rect width="560" height="230" class="bgp"/>
+<path d="M80 50 H440 M140 170 H380 M80 50 L140 170 L200 50 L260 170 L320 50 L380 170 L440 50" class="mem"/>
+<use href="#pin" x="140" y="170"/><use href="#roller" x="380" y="170"/>
+<path d="M30 50 H74" class="d-f" marker-end="url(#ar)"/><text x="20" y="40" class="d-tr">20 kN</text>
+<path d="M80 10 V44" class="d-f" marker-end="url(#ar)"/><text x="86" y="22" class="d-tr">5 kN</text>
+<path d="M320 10 V44" class="d-f" marker-end="url(#ar)"/><text x="326" y="22" class="d-tr">15 kN</text>
+<text x="70" y="70" class="d-t">A</text><text x="194" y="40" class="d-t">C</text><text x="306" y="40" class="d-t">E</text><text x="446" y="46" class="d-t">G</text>
+<text x="120" y="190" class="d-t">B</text><text x="254" y="190" class="d-t">D</text><text x="390" y="190" class="d-t">F</text>
+<text x="460" y="120" class="d-ts">top panels 6 m</text><text x="460" y="138" class="d-ts">height 6 m</text>
+</svg>
+<figcaption>A(0,6) C(6,6) E(12,6) G(18,6); B(3,0) pin, D(9,0), F(15,0) roller. Diagonals have length 6.708 m, components (0.447, 0.894).</figcaption>
+</figure>
+<div class="ex" id="t2-q8"><div class="exq">Find all member forces. (Ans. magnitudes: AB 5.59, BC 5.59, AC 17.5, BD 15, CD 5.59, CE 12.5, DE 5.59, DF 10, EF 22.36, EG 0, FG 0 kN)</div>
+<details><summary>Step-by-step solution</summary><ol class="sol">
+<li>Reactions: $x_B=-20$ kN; $\sum M_B$: $(-3)(-5)-6(20)+9(-15)+12y_F=0$ ⇒ $y_F=20$ kN; $y_B=20-20=0$. <span class="ms">2</span></li>
+<li>Joint G: no load, two non-collinear members ⇒ $N_{EG}=N_{FG}=0$. <span class="ms">1</span></li>
+<li>Joint A: $\sum F_y$: $-0.894N_{AB}-5=0$ ⇒ $N_{AB}=-5.59$ (C); $\sum F_x$: $N_{AC}+0.447(-5.59)+20=0$ ⇒ $N_{AC}=-17.5$ (C). <span class="ms">2</span></li>
+<li>Joint F: $\sum F_y$: $20+0.894N_{EF}=0$ ⇒ $N_{EF}=-22.36$ (C); $\sum F_x$ ⇒ $N_{DF}=+10$ (T). <span class="ms">2</span></li>
+<li>Joint E: $\sum F_y$: $-0.894N_{DE}+20-15=0$ ⇒ $N_{DE}=+5.59$ (T); $\sum F_x$ ⇒ $N_{CE}=-12.5$ (C). <span class="ms">2</span></li>
+<li>Joint D: $\sum F_y$ ⇒ $N_{CD}=-5.59$ (C); $\sum F_x$: $N_{BD}=10+2.5+2.5=+15$ (T). <span class="ms">2</span></li>
+<li>Joint B: $N_{BC}=+5.59$ (T); $\sum F_x$ check: $-20+2.5+2.5+15=0$ ✓. <span class="ms">1</span></li></ol></details></div>
+</section>
+
+<section id="t2-e9">
+<h2>Exercise 9: tower truss, selected members [8 marks]</h2>
+<figure class="dg">
+<svg viewBox="0 0 460 280" role="img" aria-label="Tower truss with A pin, B roller, loads 30 kN at D and 20 kN at G">
+<rect width="460" height="280" class="bgp"/>
+<path d="M140 240 V120 M140 180 H200 M140 120 H200 M200 180 V60 H260 M140 240 L200 180 M140 120 L200 180 M140 120 L200 60 M200 120 L260 60" class="mem"/>
+<use href="#pin" x="140" y="240"/><use href="#roller" x="200" y="180"/>
+<path d="M140 80 V114" class="d-f" marker-end="url(#ar)"/><text x="90" y="86" class="d-tr">30 kN</text>
+<path d="M260 64 V100" class="d-f" marker-end="url(#ar)"/><text x="266" y="96" class="d-tr">20 kN</text>
+<text x="120" y="258" class="d-t">A</text><text x="120" y="184" class="d-t">C</text><text x="120" y="124" class="d-t">D</text><text x="206" y="140" class="d-t">E</text><text x="208" y="176" class="d-t">B</text><text x="196" y="52" class="d-t">F</text><text x="262" y="52" class="d-t">G</text>
+<text x="300" y="160" class="d-ts">grid 3 m × 3 m</text>
+</svg>
+<figcaption>A(0,0), C(0,3), D(0,6), B(3,3), E(3,6), F(3,9), G(6,9).</figcaption>
+</figure>
+<div class="ex" id="t2-q9"><div class="exq">Find the forces in AC, AB, DC, DB, EB, FG and GE. (Ans. magnitudes: AB 0, AC 10, BD 0, CD 10, BE 40, EG 28.28, FG 20 kN)</div>
+<details><summary>Step-by-step solution</summary><ol class="sol">
+<li>Reactions: $x_A=0$; $\sum M_A$: $3y_B-20(6)=0$ ⇒ $y_B=40$ kN; $y_A=50-40=10$ kN. <span class="ms">2</span></li>
+<li>Joint G: $\sum F_y$: $-0.707N_{GE}-20=0$ ⇒ $N_{GE}=-28.28$ (C); $\sum F_x$ ⇒ $N_{FG}=+20$ (T). <span class="ms">2</span></li>
+<li>Joint A: $\sum F_x$: $0.707N_{AB}=0$ ⇒ $N_{AB}=0$; $\sum F_y$: $10+N_{AC}=0$ ⇒ $N_{AC}=-10$ (C). <span class="ms">1</span></li>
+<li>Joint C: $\sum F_x$ ⇒ $N_{CB}=0$; $\sum F_y$ ⇒ $N_{DC}=-10$ (C). <span class="ms">1</span></li>
+<li>Joint B: $\sum F_x$: $-0.707N_{BD}=0$ ⇒ $N_{DB}=0$; $\sum F_y$: $40+N_{EB}=0$ ⇒ $N_{EB}=-40$ (C). <span class="ms">2</span></li></ol></details></div>
+</section>

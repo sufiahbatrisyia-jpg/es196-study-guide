@@ -1,0 +1,186 @@
+<section id="c08-obj">
+<h2>Learning objectives</h2>
+<ul class="obj">
+<li>Explain what internal forces are and why their distribution matters.</li>
+<li>Name the four types: axial force, shear force, bending moment, torsion.</li>
+<li>Apply the internal-force sign convention (Krenk Fig 3.2) on either side of a cut.</li>
+<li>Follow the lecturer's 4-step procedure to draw an axial (normal) force diagram $N(x)$.</li>
+</ul>
+</section>
+
+<section id="c08-idea">
+<h2>The big idea</h2>
+<div class="plain">
+<p><b>In plain words.</b> External loads and reactions act on the outside of a structure. Inside, every cross-section passes forces from one side to the other to hold the structure together: these are <b>internal (resisting) forces</b>. They change from point to point along a member. An internal force diagram is a graph of how big that force is at every position $x$. The biggest value tells you where the member is most likely to fail.</p>
+<p><b>Remember (lecture):</b> (a) external forces cause internal forces; (b) internal forces cause the structure to change shape and size: <b>deformation</b>. Reactions are external forces, not internal ones.</p>
+</div>
+<p class="bm"><b>BM:</b> Daya dalaman = daya yang "memegang" struktur bersama. Untuk lukis gambarajah daya paksi: cari tindak balas, potong pada titik penting, guna ΣF<sub>x</sub> = 0 untuk dapat N, kemudian plot. Kalau buang bahagian kanan, daya dalaman dilukis pada muka kanan bahagian kiri.</p>
+</section>
+
+<section id="c08-types">
+<h2>Types of internal forces</h2>
+<figure class="dg">
+<svg viewBox="0 0 652 220" role="img" aria-label="Axial, shear, bending and torsion">
+<rect width="652" height="220" class="bgp"/>
+<g transform="translate(20,30)"><text x="0" y="0" class="d-t">A. Axial (N)</text>
+<rect x="20" y="40" width="90" height="30" class="fill-b"/>
+<path d="M18 55 H-10" class="d-f" marker-end="url(#ar)"/><path d="M112 55 H140" class="d-f" marker-end="url(#ar)"/>
+<text x="10" y="100" class="d-ts">parallel to the axis</text><text x="10" y="118" class="d-ts">tension pulls / compression pushes</text></g>
+<g transform="translate(190,30)"><text x="0" y="0" class="d-t">B. Shear (V)</text>
+<path d="M20 40 H110 L120 70 H30 Z" class="fill-o"/>
+<path d="M20 90 V40" class="d-f" marker-end="url(#ar)"/><path d="M120 20 V70" class="d-f" marker-end="url(#ar)"/>
+<text x="0" y="118" class="d-ts">tangential to the axis</text></g>
+<g transform="translate(350,30)"><text x="0" y="0" class="d-t">C. Bending (M)</text>
+<path d="M20 40 Q70 60 120 40 L115 70 Q70 88 25 70 Z" class="fill-p"/>
+<path d="M10 75 A20 20 0 0 1 14 40" class="d-m" marker-end="url(#ap)"/><path d="M130 75 A20 20 0 0 0 126 40" class="d-m" marker-end="url(#ap)"/>
+<text x="0" y="104" class="d-ts">tension + compression</text><text x="0" y="122" class="d-ts">(top shortens, bottom lengthens)</text></g>
+<g transform="translate(510,30)"><text x="0" y="0" class="d-t">D. Torsion (T)</text>
+<rect x="10" y="40" width="90" height="30" class="fill-g"/>
+<path d="M2 70 A14 20 0 0 1 2 40" class="d-m" marker-end="url(#ap)"/><path d="M108 40 A14 20 0 0 1 108 70" class="d-m" marker-end="url(#ap)"/>
+<text x="0" y="104" class="d-ts">twisting about the axis</text></g>
+</svg>
+<figcaption>Fig 8.1 The four types of internal force (lecture W3-10 slides 5–8).</figcaption>
+</figure>
+<p>Deformation link (slide 9): near a support of a simply supported beam with a point load, $V\neq0$ and $M=0$ (the element distorts by shear); under the load at mid-span $M\neq0$, $V=0$ (the element bends: top compressed, bottom stretched).</p>
+</section>
+
+<section id="c08-sign">
+<h2>Sign convention for internal forces (Krenk Fig 3.2)</h2>
+<figure class="dg">
+<svg viewBox="0 0 640 220" role="img" aria-label="Positive internal forces on both faces of a cut">
+<rect width="640" height="220" class="bgp"/>
+<path d="M40 110 H560" class="d-ax"/><path d="M80 128 H520" class="dash"/>
+<text x="530" y="146" class="d-ts">reference line</text><text x="530" y="162" class="d-ts">(dashed = bottom)</text>
+<rect x="60" y="92" width="200" height="36" class="fill-b"/><rect x="340" y="92" width="200" height="36" class="fill-b"/>
+<text x="120" y="80" class="d-t">left part</text><text x="400" y="80" class="d-t">right part</text>
+<path d="M262 102 H298" class="d-f" marker-end="url(#ar)"/><text x="296" y="100" class="d-tr">N</text>
+<path d="M262 128 V172" class="d-f" marker-end="url(#ar)"/><text x="268" y="176" class="d-tr">V</text>
+<path d="M272 140 A30 30 0 0 0 272 80" class="d-m" marker-end="url(#ap)"/><text x="290" y="70" class="d-tp">M</text>
+<path d="M338 118 H302" class="d-f" marker-end="url(#ar)"/><text x="312" y="136" class="d-tr">N</text>
+<path d="M338 92 V50" class="d-f" marker-end="url(#ar)"/><text x="344" y="54" class="d-tr">V</text>
+<path d="M328 140 A30 30 0 0 1 328 80" class="d-m" marker-end="url(#ap)"/>
+<text x="60" y="196" class="d-ts">Positive N = tension (pulls away from the cut face).</text><text x="60" y="214" class="d-ts">Positive V and M as drawn: equal and opposite on the two faces.</text>
+</svg>
+<figcaption>Fig 8.2 Positive internal forces on the two faces of a cut. If you discard the right part ("kalau buang kanan"), draw N, V, M on the right face of the left part, and vice versa.</figcaption>
+</figure>
+<ul>
+<li><b>N positive = tension</b>, on both faces it points away from the material.</li>
+<li>On the right face of the left part: $V$ points down, $M$ anticlockwise (as in Fig 8.2); on the left face of the right part they reverse (Newton 3). Together they give <b>sagging positive</b> M.</li>
+<li>The <b>reference line</b> (dashed, on the bottom face) marks the side that is in tension for positive M.</li>
+<li>Whichever side you keep, the result is the same if you use the correct face of the convention (lecture NOTE, slide 15).</li>
+</ul>
+</section>
+
+<section id="c08-steps">
+<h2>Step-by-step: internal force diagrams (lecturer's procedure, slide 12)</h2>
+<ol class="steps">
+<li><b>Determine the support reactions</b> (global equilibrium of the whole structure).</li>
+<li><b>Choose points of interest</b>: supports, points where loads are applied, where a distributed load starts or ends, and where the geometry changes (corners of a frame).</li>
+<li><b>Cut</b> in each segment between points of interest, draw the FBD of one part and draw N (and V, M) positive according to the sign convention.</li>
+<li><b>Apply equilibrium</b> ($\sum F_x=0$ for N) to get the internal force in that segment ("move from A through the beam, stop before the next point of interest, then continue from there").</li>
+<li><b>Plot</b> the values and join with lines: constant between point loads; a jump equal to the axial load component at each point load.</li>
+<li>Label the diagram with values, signs (+ T / − C) and the points.</li>
+</ol>
+</section>
+
+<section id="c08-ex">
+<h2>Worked examples</h2>
+<figure class="dg">
+<svg viewBox="0 0 600 300" role="img" aria-label="Beam with inclined 5 kN load and axial force diagram">
+<rect width="600" height="300" class="bgp"/>
+<path d="M80 80 H500" class="mem2"/>
+<use href="#pin" x="80" y="80"/><use href="#roller" x="500" y="80"/>
+<path d="M360 80 L325 140" class="d-f" marker-end="url(#ar)" transform="translate(0,0)"/>
+<path d="M383 80 L363 80" class="dash"/>
+<text x="300" y="160" class="d-tr">5 kN at 60°</text>
+<text x="70" y="66" class="d-t">A</text><text x="352" y="66" class="d-t">C</text><text x="506" y="66" class="d-t">D</text>
+<path d="M30 80 H72" class="d-r" marker-end="url(#ag)"/><text x="20" y="72" class="d-tg">2.5</text>
+<path d="M80 135 V108" class="d-r" marker-end="url(#ag)"/><text x="88" y="130" class="d-tg">1.44</text>
+<path d="M500 140 V114" class="d-r" marker-end="url(#ag)"/><text x="508" y="136" class="d-tg">2.89 kN</text>
+<path d="M80 172 H360" class="d-d"/><path d="M360 172 H500" class="d-d"/><text x="210" y="168" class="d-tb">4 m</text><text x="420" y="168" class="d-tb">2 m</text>
+<path d="M80 230 H500" class="d-ax"/>
+<rect x="80" y="230" width="280" height="36" class="area-n"/>
+<text x="190" y="254" class="d-tr">−2.5 kN (C)</text><text x="410" y="222" class="d-ts">N = 0</text>
+<text x="20" y="234" class="d-t">N(x)</text>
+</svg>
+<figcaption>Fig 8.3 Lecture example (W3-10 slides 14–16): axial force diagram.</figcaption>
+</figure>
+<div class="ex" id="c08-e1"><h4>Example 8.1 (lecture): axial force diagram for a beam with an inclined load</h4>
+<div class="exq">Beam AD, pin at A, roller at D, $AC=4$ m, $CD=2$ m. A 5 kN load at C acts down and to the left at 60° to the beam axis. Find the reactions and draw the axial force diagram.</div>
+<details><summary>Step-by-step solution</summary><ol class="sol">
+<li><b>Resolve the load:</b> horizontal $5\cos60^\circ=2.5$ kN (to the left), vertical $5\sin60^\circ=4.33$ kN (down).</li>
+<li><b>Reactions:</b> $\sum F_x$: $x_A-2.5=0\Rightarrow x_A=2.5$ kN (to the right). $\sum M_A$: $6y_D-4.33(4)=0\Rightarrow y_D=2.89$ kN. $\sum F_y$: $y_A=4.33-2.89=1.44$ kN.</li>
+<li><b>Points of interest:</b> A, C (load), D.</li>
+<li><b>Segment A–C</b> (cut, keep left part, N drawn pulling to the right): $\sum F_x$: $2.5+N=0\Rightarrow N=-2.5$ kN, i.e. 2.5 kN compression. $y_A$ has no influence in the axial direction.</li>
+<li><b>Segment C–D</b> (keep left part including the load at C): $2.5-5\cos60^\circ+N=0\Rightarrow N=0$.</li>
+<li><b>Check from the right:</b> on C–D, the right part has only $y_D$ (vertical) so $N=0$ ✓.</li>
+<li><b>Diagram:</b> rectangle −2.5 kN from A to C, zero from C to D. The jump at C equals the horizontal load component 2.5 kN.</li></ol></details></div>
+
+<figure class="dg">
+<svg viewBox="0 0 600 300" role="img" aria-label="Column with two axial loads and its N diagram">
+<rect width="600" height="300" class="bgp"/>
+<path d="M150 40 V260" class="mem2"/>
+<path d="M110 260 H190" class="gnd"/><path d="M114 260 l-8 10 M130 260 l-8 10 M146 260 l-8 10 M162 260 l-8 10 M178 260 l-8 10" class="hatch"/>
+<path d="M150 0 V36" class="d-f" marker-end="url(#ar)"/><text x="158" y="22" class="d-tr">30 kN</text>
+
+
+<text x="158" y="132" class="d-tr">50 kN</text>
+<path d="M150 112 V146" class="d-f" marker-end="url(#ar)"/>
+<text x="130" y="44" class="d-t">A</text><text x="130" y="154" class="d-t">B</text><text x="130" y="264" class="d-t">C</text>
+<text x="70" y="100" class="d-tb">2 m</text><text x="70" y="210" class="d-tb">2 m</text>
+<path d="M420 40 V260" class="d-ax"/>
+<rect x="360" y="40" width="60" height="110" class="area-n"/><rect x="260" y="150" width="160" height="110" class="area-n"/>
+<text x="366" y="100" class="d-tr">−30</text><text x="300" y="210" class="d-tr">−80 kN</text>
+<text x="430" y="40" class="d-t">N(x)</text>
+</svg>
+<figcaption>Fig 8.4 Vertical column with two axial loads: N steps at each load.</figcaption>
+</figure>
+<div class="ex" id="c08-e2"><h4>Example 8.2 (exam level): stepped axial loads on a column</h4>
+<div class="exq">Column ABC fixed at the base C, height 4 m, B at mid-height. Loads along the axis: 30 kN down at the top A, 50 kN down at B. Draw $N$ and give the base reaction.</div>
+<details><summary>Step-by-step solution</summary><ol class="sol">
+<li>Reaction: $\sum F_y$: $R_C=30+50=80$ kN upward.</li>
+<li>Segment A–B: cut and keep the top part; N acts on the lower face of the top piece pointing <b>down</b> (away from that piece's material). $\sum F_y$: $-30-N=0\Rightarrow N=-30$ kN (C).</li>
+<li>Segment B–C: $-30-50-N=0\Rightarrow N=-80$ kN (C).</li>
+<li>Check at C: $N=-80$ kN balances $R_C=80$ kN upward ✓. Diagram: −30 from A to B, jump of 50 at B, −80 from B to C.</li></ol></details></div>
+
+<div class="ex" id="c08-e3"><h4>Example 8.3 (university level): hanging bar under its own weight</h4>
+<div class="exq">A uniform bar of length $L$, cross-section $A$, density $\rho$ hangs from a ceiling at its top. Find $N(x)$ where $x$ is measured downward from the top, and the maximum stress.</div>
+<details><summary>Step-by-step solution</summary><ol class="sol">
+<li>Cut at depth $x$ and keep the lower part, of length $L-x$, weight $W(x)=\rho gA(L-x)$.</li>
+<li>N acts upward on the top face of the lower part (pulling away, tension positive). $\sum F_y$: $N-\rho gA(L-x)=0\Rightarrow N(x)=\rho gA(L-x)$.</li>
+<li>The diagram is a straight line (triangle) from $\rho gAL$ at the top to 0 at the free end. A distributed axial load makes N vary linearly (slope = −load per length).</li>
+<li>Maximum stress at the support: $\sigma_{\max}=N(0)/A=\rho gL$, independent of A. For steel ($\rho=7850$ kg/m³) and $L=100$ m: $\sigma=7850(9.81)(100)=7.70$ MPa.</li></ol></details></div>
+</section>
+
+<section id="c08-mist">
+<h2>Common mistakes</h2>
+<ul class="mist">
+<li><b>Treating reactions as internal forces.</b> Reactions are external.</li>
+<li><b>Using the wrong face of the sign convention</b> when keeping the right part: N still pulls away from the part you keep.</li>
+<li><b>Forgetting to resolve inclined loads:</b> only the component along the axis affects N.</li>
+<li><b>Cutting exactly at a point load.</b> Cut just before or just after; the value jumps there.</li>
+</ul>
+</section>
+
+<section id="c08-sum">
+<h2>Summary</h2>
+<div class="sum"><ul>
+<li>Internal forces: N (axial), V (shear), M (bending), T (torsion).</li>
+<li>N positive = tension. Positive V and M: Krenk Fig 3.2, reference line on the tension side for positive M.</li>
+<li>Procedure: reactions → points of interest → cut each segment → equilibrium → plot.</li>
+<li>N is constant between axial point loads and jumps by the load value at each one; it varies linearly under a uniform axial distributed load.</li>
+</ul></div>
+</section>
+
+<section id="c08-pq">
+<h2>Practice questions</h2>
+<div class="pq" id="c08-p1"><span class="lv l1">L1</span> Which internal force is zero everywhere in a beam carrying only vertical loads and supported by a pin and a roller?
+<details><summary>Show worked answer</summary>The axial force N: $x_A=0$ because no load has a horizontal component, so $\sum F_x$ on any part gives $N=0$.</details></div>
+<div class="pq" id="c08-p2"><span class="lv l2">L2</span> Repeat Example 8.1 with the 5 kN load inclined at 30° to the beam (down and to the left).
+<details><summary>Show worked answer</summary>Horizontal $5\cos30^\circ=4.33$ kN → $x_A=4.33$ kN, $N_{AC}=-4.33$ kN (C), $N_{CD}=0$. Vertical $2.5$ kN: $y_D=2.5(4)/6=1.67$ kN, $y_A=0.83$ kN.</details></div>
+<div class="pq" id="c08-p3"><span class="lv l3">L3</span> A horizontal bar fixed at its left end A has loads along its axis: 20 kN pulling right at C (the free end, $x=3$ m) and 12 kN pushing left at B ($x=1$ m). Draw N.
+<details><summary>Show worked answer</summary>Reaction at A: $x_A+(-12)+20=0\Rightarrow x_A=-8$ kN (to the left). Keep the right part. Segment B–C: $N=20$ kN (T). Segment A–B: $N=20-12=8$ kN (T). Check from the left on A–B: $-8+N=0\Rightarrow N=8$ ✓.</details></div>
+<div class="pq" id="c08-p4"><span class="lv l4">L4</span> In Example 8.3 a point load $P$ also hangs from the bottom end. Find $N(x)$ and the length at which the support stress reaches $\sigma_y$.
+<details><summary>Show worked answer</summary>$N(x)=P+\rho gA(L-x)$; $\sigma_{\max}=P/A+\rho gL=\sigma_y\Rightarrow L=(\sigma_y-P/A)/(\rho g)$.</details></div>
+</section>
+<p class="src">Sources: Lecture W3 (10) Internal forces distributions (Axial force), slides 3–16 (example worked by hand on slide 16). Krenk &amp; Høgsberg Ch.3 to §3.2 (Fig 3.2 sign convention).</p>

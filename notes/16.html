@@ -1,0 +1,176 @@
+<section id="c16-obj">
+<h2>Learning objectives</h2>
+<ul class="obj">
+<li>Describe bending deformation: neutral surface, neutral axis, plane sections remain plane.</li>
+<li>Derive the bending strain $\varepsilon_x=-y/\rho$ and the flexure formula $\sigma_x=-My/I_z$.</li>
+<li>Find the maximum bending stress with the section modulus $W=I/c$ ($bh^2/6$ for a rectangle).</li>
+<li>Combine the BMD (Ch.9–11) with section properties (Ch.15) to check or design a beam.</li>
+</ul>
+</section>
+
+<section id="c16-idea">
+<h2>The big idea</h2>
+<div class="plain">
+<p><b>In plain words.</b> Bend a foam beam into a smile: the top fibres get shorter (compression), the bottom fibres get longer (tension), and somewhere in between there is a layer that keeps its length: the <b>neutral surface</b>. Strain grows linearly with distance $y$ from it, so stress does too (Hooke). The stresses top and bottom form a couple that balances the bending moment M. The result is the flexure formula: the stress at a point is proportional to M and to its distance from the neutral axis, and inversely proportional to I.</p>
+</div>
+<p class="bm"><b>BM:</b> Dalam lenturan positif (sagging), bahagian atas dimampat dan bahagian bawah ditegangkan. Paksi neutral tidak berubah panjang. Formula lenturan σ = −My/I; tegasan maksimum di serat paling jauh: σ<sub>max</sub> = M/W, W = I/c.</p>
+</section>
+
+<section id="c16-def">
+<h2>Bending deformation and assumptions</h2>
+<p><b>Assumptions:</b> (1) straight prismatic beam of homogeneous material; (2) cross-section symmetric about one axis (the y axis); (3) bending moment applied about an axis perpendicular to this axis of symmetry.</p>
+<ul>
+<li>Longitudinal lines become curved; vertical transverse lines remain straight and rotate.</li>
+<li>The longitudinal axis x in the <b>neutral surface</b> does not change length and deforms into a curve in the x-y plane.</li>
+<li>Cross-sections remain <b>plane and perpendicular</b> to the longitudinal axis ($\gamma_{xy}=0$).</li>
+<li>Deformation of the cross-section in its own plane is neglected ($\varepsilon_y=\varepsilon_z=\gamma_{yz}=0$).</li>
+<li>The z axis, about which the section rotates, is the <b>neutral axis</b>; it passes through the centroid.</li>
+<li>Counter-example: a stack of loose paper sheets: sections do not stay perpendicular (layers slide). Composite beams need shear connectors to act as one section.</li>
+</ul>
+<figure class="dg">
+<svg viewBox="0 0 656 260" role="img" aria-label="Bent beam element with strain and stress distributions">
+<rect width="656" height="260" class="bgp"/>
+<path d="M40 70 Q150 110 260 70 L260 170 Q150 210 40 170 Z" class="fill-b"/>
+<path d="M40 120 Q150 160 260 120" class="d-ax dash"/><text x="150" y="128" class="d-ts">neutral surface</text>
+<path d="M30 180 A60 60 0 0 1 30 60" class="d-m" marker-end="url(#ap)"/><text x="6" y="56" class="d-tp">M</text>
+<path d="M270 180 A30 30 0 0 0 270 60" class="d-m" marker-end="url(#ap)"/><text x="282" y="56" class="d-tp">M</text>
+<text x="110" y="80" class="d-tr">shortens (C)</text><text x="110" y="196" class="d-tg">lengthens (T)</text>
+<g transform="translate(330,0)">
+<path d="M40 60 V180" class="d-ax"/><path d="M40 120 H150" class="d-ax dash"/><text x="120" y="114" class="d-ts">NA</text>
+<path d="M40 60 L0 60 L80 180 L40 180" class="area-n"/><text x="0" y="50" class="d-ts">ε = −y/ρ</text>
+<path d="M180 60 V180" class="d-ax"/><path d="M180 60 H130 L180 120 Z" class="area-n"/><path d="M180 120 L230 180 H180 Z" class="area-p"/>
+<text x="128" y="50" class="d-tr">σ_max (C)</text><text x="196" y="200" class="d-tg">σ_max (T)</text><text x="200" y="120" class="d-ts">σ = −My/I</text>
+<path d="M260 60 V180" class="d-d"/><text x="266" y="94" class="d-tb">+y up</text><text x="266" y="160" class="d-tb">−y down</text>
+</g>
+</svg>
+<figcaption>Fig 16.1 Positive (sagging) bending: linear strain and stress, zero at the neutral axis (lecture W6-20).</figcaption>
+</figure>
+</section>
+
+<section id="c16-der">
+<h2>Derivation (lecture slides 11–17)</h2>
+<ol>
+<li>A segment of length Δx on the neutral surface keeps its length: $\Delta x=\Delta s=\rho\,\Delta\theta$, where ρ is the radius of curvature.</li>
+<li>A fibre at distance y above the neutral surface: $\Delta s'=(\rho-y)\Delta\theta$.</li>
+<li>Strain: $\varepsilon_x=\lim\dfrac{\Delta s'-\Delta s}{\Delta s}=\dfrac{(\rho-y)\Delta\theta-\rho\Delta\theta}{\rho\Delta\theta}=-\dfrac{y}{\rho}$. Curvature $\kappa=1/\rho$.</li>
+<li>Hooke: $\sigma_x=E\varepsilon_x=-\dfrac{E}{\rho}y$ (linear in y).</li>
+<li>Equilibrium: the stresses must give the internal moment: $M=-\int_A y\,\sigma_x\,dA=\dfrac{E}{\rho}\int_A y^2dA=\dfrac{EI_z}{\rho}$. (Zero net axial force puts the neutral axis through the centroid.)</li>
+<li>So $\dfrac1\rho=\dfrac{M}{EI_z}$ and, substituting $E/\rho=M/I_z$: $\sigma_x=-\dfrac{My}{I_z}$.</li>
+</ol>
+<div class="key" data-copy="σx = −My/Iz ; 1/ρ = M/(EI) ; σmax = M c / I = M/W ; rectangle W = bh²/6">$$\sigma_x=-\frac{M\,y}{I_z}\qquad\frac1\rho=\frac{M}{EI_z}\qquad\sigma_{\max}=\frac{M\,c}{I_z}=\frac{M}{W_z},\quad W_z=\frac{I_z}{c},\quad W_{\text{rect}}=\frac{bh^2}{6}$$</div>
+<ul>
+<li>Positive M: points with positive y (above NA) have negative σ (compression); points below have tension.</li>
+<li>$c$ = distance from the NA to the extreme fibre ($h/2$ for a rectangle). For unsymmetric sections (T) there are two values, $c_{\text{top}}$ and $c_{\text{bot}}$, so two section moduli.</li>
+<li>$W_z$ (section modulus, also called Z) is tabulated for steel sections (IPE, UB…): $\sigma_{\max}=M/W_z$.</li>
+</ul>
+<div class="db"><b>Data Book:</b> §4.5 Geometrical properties, p.60: $\sigma=My/I$, section modulus $Z=I/y_{\max}$. §4.6 pp.61–62 for I of standard shapes. §7.1 Bending of beams, p.119: $\sigma/y=M/I$, $1/R=M/EI$ (signed y; NA through the centroid). Note the Data Book uses magnitudes; decide the sign (T or C) from the sense of M.</div>
+</section>
+
+<section id="c16-steps">
+<h2>Step-by-step: bending stress check or design</h2>
+<ol class="steps">
+<li><b>Reactions and BMD</b> → maximum |M| (largest sagging and largest hogging if both occur) and where.</li>
+<li><b>Section properties</b>: centroid (NA), $I_z$, distances $c_{\text{top}}$, $c_{\text{bot}}$.</li>
+<li><b>Stresses</b>: $\sigma=-My/I$ at the top ($y=+c_{\text{top}}$) and bottom ($y=-c_{\text{bot}}$). Units: M in N·mm, y in mm, I in mm⁴ → MPa.</li>
+<li><b>Signs</b>: sagging → top C, bottom T; hogging → top T, bottom C. For T-sections check both sagging and hogging peaks: the far fibre changes.</li>
+<li><b>Compare</b> with allowable stresses (tension and compression may differ, e.g. cast iron, concrete).</li>
+<li><b>Design</b>: required $W=M_{\max}/\sigma_{\text{allow}}$; for a rectangle $h=\sqrt{6M/(b\sigma_{\text{allow}})}$; round up.</li>
+</ol>
+</section>
+
+<section id="c16-ex">
+<h2>Worked examples</h2>
+<figure class="dg">
+<svg viewBox="0 0 560 200" role="img" aria-label="Cantilever with end load P and rectangular section">
+<rect width="560" height="200" class="bgp"/>
+<use href="#fixR" x="60" y="90"/><path d="M60 90 H380" class="mem2"/>
+<path d="M380 30 V82" class="d-f" marker-end="url(#ar)"/><text x="388" y="44" class="d-tr">P</text>
+<text x="40" y="140" class="d-t">B</text><text x="384" y="112" class="d-t">A</text><path d="M60 150 H380" class="d-d" marker-start="url(#ab)" marker-end="url(#ab)"/><text x="210" y="168" class="d-tb">L</text>
+<rect x="460" y="50" width="40" height="80" class="fill-b"/><path d="M440 90 H520" class="d-ax dash"/><text x="470" y="146" class="d-tb">b</text><text x="508" y="94" class="d-tb">h</text>
+<text x="60" y="190" class="d-ts">M_max = −PL at the fixed end B (hogging: top in tension)</text>
+</svg>
+<figcaption>Fig 16.2 Lecture Example 1 (W6-20 slides 21–23).</figcaption>
+</figure>
+<div class="ex" id="c16-e1"><h4>Example 16.1 (lecture Example 1, simple): cantilever with end load</h4>
+<div class="exq">A cantilever of length L, rectangular section b × h, carries P at the free end. Find the maximum bending stress. Then evaluate for P = 5 kN, L = 2 m, b = 100 mm, h = 200 mm.</div>
+<details><summary>Step-by-step solution</summary><ol class="sol">
+<li>Reactions: $B_y=P$, $M_B=-PL$.</li>
+<li>Cut at x from the free end: $M+Px=0\Rightarrow M=-Px$; $|M|_{\max}=PL$ at $x=L$ (support).</li>
+<li>$\sigma_{\max}=\dfrac{Mc}{I}=\dfrac{PL\,(h/2)}{bh^3/12}=\dfrac{6PL}{bh^2}$.</li>
+<li>Numbers: $M=10$ kN·m $=10\times10^6$ N·mm; $\sigma_{\max}=\dfrac{6(10\times10^6)}{100(200)^2}=15$ MPa: tension at the top, compression at the bottom (hogging).</li></ol></details></div>
+
+<div class="ex" id="c16-e2"><h4>Example 16.2 (exam level): stresses in a T-section</h4>
+<div class="exq">The T-section of Example 15.2 ($I=7.5\times10^6$ mm⁴, NA 89.6 mm above the bottom, 40.4 mm below the top) carries a sagging moment of 5 kN·m. Find the top and bottom stresses. Which would govern if the moment were hogging?</div>
+<details><summary>Step-by-step solution</summary><ol class="sol">
+<li>Top, $y=+40.4$: $\sigma=-\dfrac{5\times10^6(40.4)}{7.5\times10^6}=-26.9$ MPa (C).</li>
+<li>Bottom, $y=-89.6$: $\sigma=+\dfrac{5\times10^6(89.6)}{7.5\times10^6}=+59.7$ MPa (T).</li>
+<li>Hogging 5 kN·m: top +26.9 MPa (T), bottom −59.7 MPa (C). The web tip is the far fibre in both cases: the largest stress is always at $c_{\max}=89.6$ mm.</li>
+<li>Section moduli: $W_{\text{top}}=7.5\times10^6/40.4=1.86\times10^5$ mm³; $W_{\text{bot}}=7.5\times10^6/89.6=8.37\times10^4$ mm³.</li></ol></details></div>
+
+<div class="ex" id="c16-e3"><h4>Example 16.3 (exam level): simply supported I-beam</h4>
+<div class="exq">The I-section of Example 15.3 ($I_x=45.9\times10^6$ mm⁴, depth 200 mm) spans 6 m, simply supported, with a UDL of 10 kN/m. Find $\sigma_{\max}$, the stress at the flange-web junction, and the radius of curvature at mid-span ($E=200$ GPa).</div>
+<details><summary>Step-by-step solution</summary><ol class="sol">
+<li>$M_{\max}=qL^2/8=10(36)/8=45$ kN·m at mid-span (sagging).</li>
+<li>Extreme fibre $c=100$ mm: $\sigma_{\max}=\dfrac{45\times10^6(100)}{45.9\times10^6}=98.0$ MPa (top C, bottom T).</li>
+<li>Junction $y=80$ mm: $\sigma=98.0\times80/100=78.4$ MPa (linear variation).</li>
+<li>$\rho=EI/M=\dfrac{200\,000(45.9\times10^6)}{45\times10^6}=204\,000$ mm $=204$ m.</li></ol></details></div>
+
+<div class="ex" id="c16-e4"><h4>Example 16.4 (university level): designing a timber beam</h4>
+<div class="exq">A timber floor joist, b = 75 mm, simply supported over 4 m, carries 4 kN/m (including self-weight). Allowable bending stress 10 MPa. Find the required depth h. If instead $h=225$ mm is used, what is the maximum span?</div>
+<details><summary>Step-by-step solution</summary><ol class="sol">
+<li>$M=qL^2/8=4(16)/8=8$ kN·m.</li>
+<li>$W_{\text{req}}=M/\sigma=8\times10^6/10=8\times10^5$ mm³ $=bh^2/6$ → $h=\sqrt{6(8\times10^5)/75}=253$ mm → use 275 mm (next standard size above).</li>
+<li>With $h=225$: $W=75(225)^2/6=6.33\times10^5$ mm³ → $M_{\text{allow}}=6.33$ kN·m → $L=\sqrt{8M/q}=\sqrt{8(6.33)/4}=3.56$ m.</li></ol></details></div>
+</section>
+
+<section id="c16-ec">
+<h2>Week 6 Examples Class (W6-21): stress, strain, elasticity, SMoA</h2>
+<div class="ex" id="c16-e5"><h4>Examples Class Q1: bar in tension with Poisson effect</h4>
+<div class="exq">Prismatic bar, $L_0=0.50$ m, $d=20$ mm, tensile load $F=5000$ N at the centroid, causing $\varepsilon_x=2.0\times10^{-3}$; $\nu=0.30$. (a) Normal stress and elongation. (b) Change in diameter: increased or reduced?</div>
+<details><summary>Step-by-step solution</summary><ol class="sol">
+<li>(a) $A=\pi(0.02)^2/4=3.14\times10^{-4}$ m²; $\sigma=5000/3.14\times10^{-4}=15.9\times10^6$ Pa ≈ 16 MPa. $\Delta L=\varepsilon L_0=2\times10^{-3}(0.5)=0.001$ m $=1$ mm.</li>
+<li>(b) $\varepsilon_y=-\nu\varepsilon_x=-6\times10^{-4}$; $\Delta d=-d_0\nu\varepsilon_x=-0.020(0.3)(2\times10^{-3})=-1.2\times10^{-5}$ m: <b>reduced</b> by 0.012 mm.</li></ol></details></div>
+<div class="ex" id="c16-e6"><h4>Examples Class Q2: shear modulus and shear displacement</h4>
+<div class="exq">A 30 mm cube, shear force V = 5 kN on its top face, $E=15$ GPa, $\nu=0.2$. (A) G; (B) horizontal displacement d of the top.</div>
+<details><summary>Step-by-step solution</summary><ol class="sol">
+<li>(A) $G=E/[2(1+\nu)]=15/2.4=6.25$ GPa (check the Data Book!).</li>
+<li>(B) $\tau=V/A=5000/900=5.56$ MPa; $\gamma=\tau/G=5.56/6250=8.9\times10^{-4}$ rad; $d=L\gamma=30(8.9\times10^{-4})=0.027$ mm.</li></ol></details></div>
+<div class="ex" id="c16-e7"><h4>Examples Class Q3: hollow rectangular section</h4>
+<div class="exq">Outer rectangle B = 100, H = 180; inner hole b = 80, h = 160 (mm), concentric. Find $I_x$.</div>
+<details><summary>Step-by-step solution</summary><ol class="sol">
+<li>All centroids coincide (d = 0), so subtract: $I_x=\dfrac{BH^3}{12}-\dfrac{bh^3}{12}=\dfrac{100(180)^3-80(160)^3}{12}=\dfrac{583.2-327.7}{12}\times10^6=2.13\times10^7$ mm⁴.</li></ol></details></div>
+<p class="tip">Poll answers: Young's modulus is the linear relationship between normal stress and normal strain. A cube compressed in one direction expands in the other two (Poisson). Second moment of area: resists bending, I-beams maximise it with less material, unit m⁴ → "all of the above".</p>
+</section>
+
+<section id="c16-mist">
+<h2>Common mistakes</h2>
+<ul class="mist">
+<li><b>Measuring y from the bottom</b> instead of from the neutral axis.</li>
+<li><b>kN·m with mm:</b> convert M to N·mm (×10⁶).</li>
+<li><b>Symmetric thinking on a T-section:</b> top and bottom stresses differ; check both.</li>
+<li><b>Using the wrong I</b> (about the wrong axis) for the direction of bending.</li>
+<li><b>Sign:</b> sagging → bottom tension. Say T/C explicitly in the answer.</li>
+</ul>
+</section>
+
+<section id="c16-sum">
+<h2>Summary</h2>
+<div class="sum"><ul>
+<li>Plane sections remain plane; $\varepsilon_x=-y/\rho$; NA through the centroid.</li>
+<li>$\sigma_x=-My/I_z$; $1/\rho=M/EI$; $\sigma_{\max}=M/W$, $W=I/c$, rectangle $bh^2/6$.</li>
+<li>Check: BMD → $M_{\max}$ → section properties → stresses top/bottom → compare.</li>
+</ul></div>
+</section>
+
+<section id="c16-pq">
+<h2>Practice questions</h2>
+<div class="pq" id="c16-p1"><span class="lv l1">L1</span> A beam has $I=8\times10^6$ mm⁴ and M = 12 kN·m. Stress at 50 mm below the NA (sagging)?
+<details><summary>Show worked answer</summary>$\sigma=12\times10^6(50)/8\times10^6=75$ MPa tension.</details></div>
+<div class="pq" id="c16-p2"><span class="lv l2">L2</span> A solid circular shaft d = 60 mm carries M = 2 kN·m. Max bending stress?
+<details><summary>Show worked answer</summary>$W=\pi d^3/32=21\,206$ mm³; $\sigma=2\times10^6/21\,206=94.3$ MPa.</details></div>
+<div class="pq" id="c16-p3"><span class="lv l3">L3</span> In Example 16.3, what UDL makes $\sigma_{\max}=165$ MPa?
+<details><summary>Show worked answer</summary>$M=\sigma I/c=165(45.9\times10^6)/100=75.7$ kN·m $=q(36)/8$ → $q=16.8$ kN/m.</details></div>
+<div class="pq" id="c16-p4"><span class="lv l4">L4</span> A cast-iron T-beam (Example 15.2 section) has allowable 30 MPa tension and 90 MPa compression. For a sagging moment, which way up should the T be, and what is $M_{\text{allow}}$?
+<details><summary>Show worked answer</summary>Flange at the bottom (inverted T) puts the short distance 40.4 mm on the tension side: tension limit $M=30(7.5\times10^6)/40.4=5.57$ kN·m; compression limit $M=90(7.5\times10^6)/89.6=7.53$ kN·m → $M_{\text{allow}}=5.57$ kN·m. Flange on top: tension at 89.6 mm → $M=2.51$ kN·m only. So put the flange on the tension side.</details></div>
+</section>
+<p class="src">Sources: Lecture W6 (20) Direct stress due to bending of elastic beams, slides 3–23 (Example 1 slides 21–23); Examples Class W6 (21), polls and Questions 1–3. Krenk &amp; Høgsberg §4.1, §5.3.3 (mandatory). Hibbeler §11.3–11.4.</p>

@@ -1,0 +1,216 @@
+<section id="e18-info">
+<h2>About this paper (January 2018)</h2>
+<p>This is the real ES1960 <b>Statics and Structures</b> paper from January 2018. You must answer all four questions, each worth 25 marks. In 2018 the paper was <b>3 hours</b> long; your exam is 2 hours, so aim for about 30 min per question. The Data Book was provided. No official mark scheme was released for this paper. Every answer here was worked out from scratch and checked twice: once by equilibrium or a second method, and once numerically. The mark badges are a sensible split of the marks printed on the paper.</p>
+<div class="tip"><b>Topics:</b> Q1 is a beam with a couple, an inclined load and a UDL (Chapters <a href="#c04">4</a>, <a href="#c09">9</a>, <a href="#c10">10</a>). Q2 is a truss plus displacement by virtual work (<a href="#c06">6</a>, <a href="#c07">7</a>, <a href="#c14">14</a>). Q3 covers Mohr's circle (<a href="#c22">22</a>, <a href="#c23">23</a>) and E with Poisson's ratio (<a href="#c13">13</a>, <a href="#c14">14</a>). Q4 covers buckling (<a href="#c25">25</a>) and a tube–rod assembly (<a href="#c14">14</a>).</div>
+<p class="bm"><b>Nota:</b> Units wajib! The rubric says "numerical solutions lacking units are considered incomplete", so always write kN, kN·m, MPa and mm.</p>
+</section>
+
+<section id="e18-q1">
+<h2>Question 1: beam with couple, inclined load and UDL [25 marks]</h2>
+<figure class="dg">
+<svg viewBox="0 0 440 200" role="img" aria-label="Beam AB 6 m: roller at A, pin at B, 36 kN·m clockwise couple at C (1 m), 40 kN at 60 degrees down-right at D (3 m), 15 kN/m from E (4 m) to B">
+<rect width="440" height="200" class="bgp"/>
+<path d="M40 110 H400" class="mem"/>
+<use href="#roller" x="40" y="110"/><use href="#pin" x="400" y="110"/>
+<path d="M84 102 A18 18 0 0 1 116 102" class="d-m" marker-end="url(#ap)"/><text x="72" y="74" class="d-tp">36 kN·m</text>
+<path d="M185 48 L219 106" class="d-f" marker-end="url(#ar)"/><text x="140" y="44" class="d-tr">40 kN</text>
+<path d="M202 110 A18 18 0 0 1 211 94.4" class="d-ax"/><text x="172" y="106" class="d-ts">60°</text>
+<path d="M280 72 H400" class="d-d"/>
+<path d="M290 72 V104" class="d-d" marker-end="url(#ab)"/><path d="M320 72 V104" class="d-d" marker-end="url(#ab)"/><path d="M350 72 V104" class="d-d" marker-end="url(#ab)"/><path d="M380 72 V104" class="d-d" marker-end="url(#ab)"/>
+<text x="304" y="64" class="d-tb">15 kN/m</text>
+<text x="26" y="104" class="d-t">A</text><text x="96" y="130" class="d-t">C</text><text x="214" y="130" class="d-t">D</text><text x="274" y="130" class="d-t">E</text><text x="410" y="104" class="d-t">B</text>
+<path d="M40 180 H400" class="d-ax"/><path d="M100 174 V186 M220 174 V186 M280 174 V186" class="d-ax"/>
+<text x="62" y="196" class="d-ts">1 m</text><text x="150" y="196" class="d-ts">2 m</text><text x="242" y="196" class="d-ts">1 m</text><text x="330" y="196" class="d-ts">2 m</text>
+</svg>
+<figcaption>Figure 1, redrawn (60 px/m). A is a roller (vertical reaction only) and B is a pin. Take x from A.</figcaption>
+</figure>
+<div class="ex" id="e18-q1a"><div class="exq">(i) Determine the external reaction forces at A and B. <b>[6]</b></div>
+<details><summary>Step-by-step solution</summary><ol class="sol">
+<li>Resolve the inclined load. 60° to the beam, pointing down and to the right: $F_x=40\cos60°=20$ kN →, $F_y=40\sin60°=34.64$ kN ↓. The UDL resultant is $15(2)=30$ kN ↓ at x = 5 m. <span class="ms">1</span></li>
+<li>$\sum F_x=0$: $x_B+20=0$ ⇒ $x_B=-20$ kN, so it acts to the <b>left</b> (only B can take horizontal force). <span class="ms">1</span></li>
+<li>$\sum M_A=0$ (anticlockwise +). The couple is clockwise, so it enters as −36: $6y_B-34.64(3)-30(5)-36=0$ ⇒ $y_B=\dfrac{289.92}{6}=48.32$ kN ↑. <span class="ms">2</span></li>
+<li>$\sum F_y=0$: $y_A=34.64+30-48.32=16.32$ kN ↑. <span class="ms">1</span></li>
+<li>Check with $\sum M_B$: $-6(16.32)-36+34.64(3)+30(1)=-97.92-36+103.92+30=0$ ✓ <span class="ms">1</span></li></ol></details>
+<p class="warn">A couple does not appear in $\sum F$, but it <b>does</b> appear in every moment equation, with the same value about any point.</p></div>
+
+<div class="ex" id="e18-q1b"><div class="exq">(ii) Derive the equations for N, V and M at any point along the beam. <b>[10]</b></div>
+<details><summary>Step-by-step solution</summary><ol class="sol">
+<li>Convention: N tension +, V + so that $dM/dx=V$, M sagging +. Cut at x and keep the <b>left</b> part. With a clockwise applied couple, M jumps <b>up</b> by 36 as you pass C. <span class="ms">1</span></li>
+<li><b>AC, 0 ≤ x &lt; 1</b>: $N=0$, $V=16.32$ kN, $M=16.32x$, so M(1⁻) = 16.32 kN·m. <span class="ms">2</span></li>
+<li><b>CD, 1 &lt; x &lt; 3</b>: moments about the cut give $M-16.32x-36=0$. So $N=0$, $V=16.32$ kN, $M=16.32x+36$: M(1⁺) = 52.32 and M(3) = 84.96 kN·m. <span class="ms">2</span></li>
+<li><b>DE, 3 &lt; x &lt; 4</b>: the 20 kN pushes the left part to the right, so $N+20=0$ ⇒ $N=-20$ kN (compression). $V=16.32-34.64=-18.32$ kN. $M=16.32x+36-34.64(x-3)=-18.32x+139.92$: M(3) = 84.96 and M(4) = 66.64 kN·m. <span class="ms">2</span></li>
+<li><b>EB, 4 &lt; x ≤ 6</b>: $N=-20$ kN; $V=-18.32-15(x-4)$, so V(4) = −18.32 and V(6) = −48.32 kN. <span class="ms">1</span></li>
+<li>$M=-18.32x+139.92-7.5(x-4)^2$: M(4) = 66.64 and M(6) = −109.92 + 139.92 − 30 = <b>0</b> ✓ (pin at B). Also V(6) = −48.32 = −y<sub>B</sub> ✓. <span class="ms">2</span></li></ol></details>
+<p class="tip">V never crosses zero inside a segment, so the maximum moment sits where V changes sign: at D, under the point load. <b>M<sub>max</sub> = 84.96 kN·m</b> at x = 3 m.</p></div>
+
+<div class="ex" id="e18-q1c"><div class="exq">(iii) Draw the N, V and M diagrams. <b>[9]</b></div>
+<figure class="dg">
+<svg viewBox="0 0 440 420" role="img" aria-label="N zero on AD, minus 20 on DB; V 16.32 on AD, minus 18.32 on DE, linear to minus 48.32 at B; M 16.32 at C jumping to 52.32, peak 84.96 at D, 66.64 at E, parabola to 0 at B">
+<rect width="440" height="420" class="bgp"/>
+<text x="10" y="20" class="d-to">N (kN)</text>
+<path d="M40 50 H400" class="d-ax"/>
+<path d="M220 50 V74 H400 V50 Z" class="area-p fill-o"/>
+<text x="290" y="90" class="d-tr">−20 (C)</text><text x="110" y="44" class="d-ts">0</text>
+<text x="10" y="124" class="d-tb">V (kN)</text>
+<path d="M40 170 H400" class="d-ax"/>
+<path d="M40 170 V145.5 H220 V197.5 H280 L400 242.5 V170 Z" class="area-p fill-b"/>
+<text x="100" y="140" class="d-tb">+16.32</text><text x="212" y="214" class="d-tr">−18.32</text><text x="334" y="256" class="d-tr">−48.32</text>
+<text x="10" y="276" class="d-tp">M (kN·m, sagging below)</text>
+<path d="M40 290 H400" class="d-ax"/>
+<path d="M40 290 L100 309.6 V352.8 L220 392 L280 370 Q340 348 400 290 Z" class="area-p fill-p"/>
+<text x="58" y="326" class="d-tp">16.32</text><text x="104" y="372" class="d-tp">52.32</text><text x="190" y="410" class="d-tp">84.96</text><text x="286" y="388" class="d-tp">66.64</text>
+<text x="26" y="295" class="d-t">A</text><text x="406" y="295" class="d-t">B</text>
+</svg>
+<figcaption>N, V and M for the whole beam (60 px/m). Note the vertical jump in M at C (the couple), the kink at D (point load) and the parabola under the UDL.</figcaption>
+</figure>
+<details><summary>Marking points</summary><ol class="sol">
+<li>N: zero on AD, −20 kN (compression) on DB. <span class="ms">2</span></li>
+<li>V: constant +16.32 on AD, step of −34.64 at D, constant −18.32 on DE, linear down to −48.32 at B. <span class="ms">3</span></li>
+<li>M: linear to 16.32, jump of +36 at C, peak 84.96 at D, 66.64 at E, concave parabola down to 0 at B. Label every value. <span class="ms">4</span></li></ol></details></div>
+</section>
+
+<section id="e18-q2">
+<h2>Question 2: truss and virtual-work displacement [25 marks]</h2>
+<figure class="dg">
+<svg viewBox="0 0 420 380" role="img" aria-label="Truss: A(0,0) pin, P(0,2), Q(0,4), B(2,2) roller, F(2,4), C(2,6), G(4,4), D(4,6), E(6,6); 20 kN down at E, 50 kN down at G">
+<rect width="420" height="380" class="bgp"/>
+<path d="M60 340 L60 140 M60 340 L160 240 M60 240 L160 240 M60 140 L160 240 M60 140 L160 140 M60 140 L160 40 M160 240 L160 40 M160 140 L260 140 M160 40 L360 40 M160 40 L260 140 M260 40 L260 140 M360 40 L260 140" class="mem"/>
+<circle cx="60" cy="340" r="5" class="j"/><circle cx="60" cy="240" r="5" class="j"/><circle cx="60" cy="140" r="5" class="j"/><circle cx="160" cy="240" r="5" class="j"/><circle cx="160" cy="140" r="5" class="j"/><circle cx="160" cy="40" r="5" class="j"/><circle cx="260" cy="40" r="5" class="j"/><circle cx="360" cy="40" r="5" class="j"/><circle cx="260" cy="140" r="5" class="j"/>
+<use href="#pin" x="60" y="340"/><use href="#roller" x="190" y="240"/><path d="M165 240 H185" class="d-ax dash"/>
+<path d="M360 50 V100" class="d-f" marker-end="url(#ar)"/><text x="368" y="90" class="d-tr">20 kN</text>
+<path d="M260 150 V200" class="d-f" marker-end="url(#ar)"/><text x="268" y="190" class="d-tr">50 kN</text>
+<text x="40" y="350" class="d-t">A</text><text x="40" y="236" class="d-t">P</text><text x="40" y="136" class="d-t">Q</text><text x="146" y="262" class="d-t">B</text><text x="166" y="160" class="d-t">F</text><text x="150" y="28" class="d-t">C</text><text x="254" y="28" class="d-t">D</text><text x="366" y="30" class="d-t">E</text><text x="230" y="162" class="d-t">G</text>
+<text x="210" y="300" class="d-ts">all bays 2 m × 2 m</text><text x="210" y="318" class="d-ts">diagonals at 45°</text>
+</svg>
+<figcaption>Figure 2, redrawn (50 px/m). The roller at B is drawn to one side for clarity; it gives a vertical reaction only. A = 250 mm², E = 50 GPa for every bar.</figcaption>
+</figure>
+<div class="ex" id="e18-q2a"><div class="exq">(i) Determine the reaction forces at A and B. <b>[5]</b></div>
+<details><summary>Step-by-step solution</summary><ol class="sol">
+<li>Check determinacy: m = 15, j = 9, r = 3, and m + r = 18 = 2j ✓ (statically determinate). <span class="ms">1</span></li>
+<li>$\sum F_x=0$: no horizontal load, so $x_A=0$. <span class="ms">1</span></li>
+<li>$\sum M_A=0$: $2y_B-20(6)-50(4)=0$ ⇒ $y_B=160$ kN ↑. <span class="ms">2</span></li>
+<li>$\sum F_y=0$: $y_A=70-160=-90$ kN, so <b>90 kN downward</b> (A is holding the truss down; it acts as a tie). <span class="ms">1</span></li></ol></details>
+<p class="tip">A negative reaction is fine. It just means the true direction is opposite to the one you assumed. Here the loads overhang beyond B, so the truss tips about B and A must pull down.</p></div>
+
+<div class="ex" id="e18-q2b"><div class="exq">(ii) Find the forces in CD, DE, CG, GF and GE (tension or compression). <b>[12]</b></div>
+<details><summary>Step-by-step solution (method of joints: E → D → G)</summary><ol class="sol">
+<li>Assume every member is in tension (it pulls on the joint). <b>Joint E</b>: two members, DE (←) and EG (at 45° down-left). $\sum F_y$: $-\frac{EG}{\sqrt2}-20=0$ ⇒ <b>EG = −28.28 kN (C)</b>. <span class="ms">2</span></li>
+<li>$\sum F_x$ at E: $-DE-\frac{EG}{\sqrt2}=0$ ⇒ <b>DE = +20 kN (T)</b>. <span class="ms">2</span></li>
+<li><b>Joint D</b>: CD (←), DE (→), DG (↓). $\sum F_x$: <b>CD = DE = +20 kN (T)</b>. $\sum F_y$: <b>DG = 0</b> (zero-force member). <span class="ms">2</span></li>
+<li><b>Joint G</b>: GE pulls toward E at (+45°), GC toward C at (135°), GF ←, GD = 0, 50 kN ↓. $\sum F_y$: $\frac{GE}{\sqrt2}+\frac{GC}{\sqrt2}-50=0$ ⇒ $-20+0.7071\,GC=50$ ⇒ <b>CG = +98.99 kN (T)</b> (= 70√2). <span class="ms">3</span></li>
+<li>$\sum F_x$ at G: $\frac{GE}{\sqrt2}-\frac{GC}{\sqrt2}-GF=0$ ⇒ $-20-70-GF=0$ ⇒ <b>GF = −90 kN (C)</b>. <span class="ms">3</span></li></ol></details>
+<div class="tbl"><table>
+<tr><th>Member</th><th>Force (kN)</th><th>Member</th><th>Force (kN)</th></tr>
+<tr><td>CD</td><td>+20 T</td><td>CQ</td><td>+127.28 T</td></tr>
+<tr><td>DE</td><td>+20 T</td><td>CF</td><td>−160 C</td></tr>
+<tr><td>CG</td><td>+98.99 T</td><td>FQ</td><td>−90 C</td></tr>
+<tr><td>GF</td><td>−90 C</td><td>FB</td><td>−160 C</td></tr>
+<tr><td>GE</td><td>−28.28 C</td><td>QB, BA, BP</td><td>0</td></tr>
+<tr><td>DG</td><td>0</td><td>QP, PA</td><td>+90 T</td></tr>
+</table></div>
+<p class="tip">The full set is listed because part (iii) needs it. The joint check at B closes exactly: FB = −160 balances y<sub>B</sub> = 160 ✓.</p></div>
+
+<div class="ex" id="e18-q2c"><div class="exq">(iii) Calculate the horizontal displacement of node B using $\delta=\sum \dfrac{N_0N_1L}{EA}$. <b>[8]</b></div>
+<details><summary>Step-by-step solution</summary><ol class="sol">
+<li>Virtual system: remove the real loads and apply a <b>unit horizontal load at B</b> (→). Reactions: $x_A=-1$; $\sum M_A$: $2y_B-1(2)=0$ ⇒ $y_B=1$, so $y_A=-1$. <span class="ms">2</span></li>
+<li>Joint B (virtual): the external forces (1, 1) point exactly along A→B, so member AB alone balances them: $N_{1,AB}=+\sqrt2$, and every other member has N₁ = 0. Joint A checks: (1, 1) − (1, 1) = 0 ✓. <span class="ms">3</span></li>
+<li>Real system: $N_{0,AB}=0$ (from part ii; at joint A, $x_A=0$ means AB has nothing to balance). <span class="ms">1</span></li>
+<li>$u_B=\sum\frac{N_0N_1L}{EA}=\frac{(0)(\sqrt2)(2.83)}{EA}=\boxed{0\ \text{mm}}$ <span class="ms">2</span></li></ol></details>
+<p class="warn"><b>A zero answer is correct here, so don't panic.</b> Bar AB carries no force, so its length doesn't change. The roller stops B moving vertically. A fixed-length bar from a fixed pin, with v<sub>B</sub> = 0, leaves B no way to move horizontally either. In the exam, write this one-line physical check next to the zero. It shows the examiner you understood the result rather than made an arithmetic slip.</p></div>
+</section>
+
+<section id="e18-q3">
+<h2>Question 3: Mohr's circle; E and Poisson's ratio [14 + 11 marks]</h2>
+<figure class="dg">
+<svg viewBox="0 0 440 300" role="img" aria-label="Mohr circle: centre -52.9, radius 96.88; X(-28.3, 93.7) below axis; Y(-77.5,-93.7) above; sigma1 43.98, sigma2 -149.78">
+<rect width="440" height="300" class="bgp"/>
+<path d="M20 150 H430" class="d-ax"/><path d="M300 14 V290" class="d-ax"/>
+<text x="420" y="142" class="d-ts">σ</text><text x="306" y="286" class="d-ts">τ (+ down)</text>
+<circle cx="236.5" cy="150" r="116" fill="none" class="d-d"/>
+<path d="M266 262.4 L207 37.6" class="d-m"/>
+<circle cx="266" cy="262.4" r="4" class="j"/><text x="272" y="280" class="d-tp">X (−28.3, 93.7)</text>
+<circle cx="207" cy="37.6" r="4" class="j"/><text x="60" y="34" class="d-tp">Y (−77.5, −93.7)</text>
+<circle cx="352.5" cy="150" r="4" class="j"/><text x="356" y="140" class="d-tg">σ₁ = 43.98</text>
+<circle cx="120.5" cy="150" r="4" class="j"/><text x="24" y="170" class="d-tg">σ₂ = −149.78</text>
+<circle cx="236.5" cy="150" r="3" class="j"/><text x="196" y="140" class="d-ts">C(−52.9, 0)</text>
+<text x="330" y="70" class="d-tb">R = 96.88</text>
+</svg>
+<figcaption>Mohr's circle for σ<sub>x</sub> = −28.3, σ<sub>y</sub> = −77.5, τ<sub>xy</sub> = +93.7 MPa (1.2 px/MPa, τ positive downward). From X, a 75.3° turn on the circle reaches σ₁, so the element turns 37.6° the same way.</figcaption>
+</figure>
+<div class="ex" id="e18-q3a"><div class="exq">Q3a (i) Using Mohr's circle, find the principal stresses for σ<sub>x</sub> = −28.3 MPa, σ<sub>y</sub> = −77.5 MPa, τ<sub>xy</sub> = 93.7 MPa (Figure 3a). <b>[9]</b></div>
+<details><summary>Step-by-step solution</summary><ol class="sol">
+<li>Centre: $C=\frac{\sigma_x+\sigma_y}{2}=\frac{-28.3-77.5}{2}=-52.9$ MPa. <span class="ms">2</span></li>
+<li>Radius: $R=\sqrt{\left(\frac{-28.3+77.5}{2}\right)^2+93.7^2}=\sqrt{24.6^2+93.7^2}=\sqrt{605.2+8779.7}=96.88$ MPa. <span class="ms">3</span></li>
+<li>$\sigma_1=C+R=-52.9+96.88=\mathbf{43.98}$ MPa (tension) and $\sigma_2=C-R=\mathbf{-149.78}$ MPa (compression). <span class="ms">2</span></li>
+<li>Plot X(σ<sub>x</sub>, τ<sub>xy</sub>) = (−28.3, 93.7) and Y(σ<sub>y</sub>, −τ<sub>xy</sub>) = (−77.5, −93.7). Join them through C and draw the circle. <span class="ms">2</span></li></ol></details></div>
+
+<div class="ex" id="e18-q3b"><div class="exq">Q3a (ii) Give the orientation of the principal element (angle from x to the outward normal, with its direction). <b>[5]</b></div>
+<details><summary>Step-by-step solution</summary><ol class="sol">
+<li>$\tan2\theta_p=\dfrac{2\tau_{xy}}{\sigma_x-\sigma_y}=\dfrac{187.4}{49.2}=3.809$ ⇒ $2\theta_p=75.29°$, so $\theta_p=37.6°$. <span class="ms">2</span></li>
+<li>Test which stress this angle gives: $\sigma(\theta)=C+\frac{\sigma_x-\sigma_y}{2}\cos2\theta+\tau_{xy}\sin2\theta=-52.9+24.6(0.254)+93.7(0.967)=+43.98$ ⇒ σ₁. <span class="ms">1</span></li>
+<li><b>θ<sub>p1</sub> = 37.6° anticlockwise</b> from x gives σ₁ = 43.98 MPa. <b>θ<sub>p2</sub> = 127.6° anticlockwise</b> (the same as 52.4° clockwise) gives σ₂ = −149.78 MPa. On the principal faces, τ = 0. <span class="ms">2</span></li></ol></details>
+<figure class="dg">
+<svg viewBox="0 0 300 200" role="img" aria-label="Principal element rotated 37.6 degrees anticlockwise, tension 43.98 on x prime faces, compression 149.78 on y prime faces">
+<rect width="300" height="200" class="bgp"/>
+<path d="M60 160 H260" class="d-ax dash"/>
+<g transform="translate(150 100) rotate(-37.6)">
+<rect x="-30" y="-30" width="60" height="60" class="fill-gr" stroke="currentColor"/>
+<path d="M32 0 H70" class="d-f" marker-end="url(#ar)"/><path d="M-32 0 H-70" class="d-f" marker-end="url(#ar)"/>
+<path d="M0 -72 V-34" class="d-d" marker-end="url(#ab)"/><path d="M0 72 V34" class="d-d" marker-end="url(#ab)"/>
+</g>
+<text x="214" y="44" class="d-tr">σ₁ = 43.98</text><text x="10" y="30" class="d-tb">σ₂ = −149.78</text><text x="196" y="150" class="d-ts">37.6° ↺</text>
+</svg>
+<figcaption>Principal element: the x′ axis is 37.6° anticlockwise from x. Tension σ₁ acts on the x′ faces (red, outward) and compression σ₂ on the y′ faces (blue, inward).</figcaption>
+</figure></div>
+
+<div class="ex" id="e18-q3c"><div class="exq">Q3b (i) Aluminium bar, d₀ = 25 mm, L₀ = 250 mm, P = 165 kN, elongation 1.20 mm. Find E. <b>[6]</b></div>
+<details><summary>Step-by-step solution</summary><ol class="sol">
+<li>$A=\pi(25)^2/4=490.87$ mm². <span class="ms">1</span></li>
+<li>$\sigma=P/A=165\,000/490.87=336.1$ MPa. <span class="ms">2</span></li>
+<li>$\varepsilon=\delta/L_0=1.20/250=0.0048$. <span class="ms">1</span></li>
+<li>$E=\sigma/\varepsilon=336.1/0.0048=70\,030$ MPa ≈ <b>70.0 GPa</b> (a typical value for aluminium ✓). <span class="ms">2</span></li></ol></details></div>
+
+<div class="ex" id="e18-q3d"><div class="exq">Q3b (ii) With ν = 0.35, find the contraction of the diameter. <b>[5]</b></div>
+<details><summary>Step-by-step solution</summary><ol class="sol">
+<li>$\varepsilon_{lat}=-\nu\,\varepsilon_{long}=-0.35(0.0048)=-0.00168$. <span class="ms">2</span></li>
+<li>$\Delta d=\varepsilon_{lat}\,d_0=-0.00168(25)=\mathbf{-0.042}$ mm, so the diameter shrinks by 0.042 mm to 24.958 mm. <span class="ms">3</span></li></ol></details></div>
+</section>
+
+<section id="e18-q4">
+<h2>Question 4: buckling; tube and rod assembly [15 + 10 marks]</h2>
+<div class="ex" id="e18-q4a"><div class="exq">Q4a (i) Column L₀ = 2.5 m, square section 75 mm, E = 210 GPa, fixed at A and pinned at B. Find I. <b>[3]</b></div>
+<details><summary>Step-by-step solution</summary><ol class="sol">
+<li>Square: $I=\frac{a^4}{12}=\frac{75^4}{12}=\frac{31\,640\,625}{12}=\mathbf{2.637\times10^6}$ mm⁴. It is the same about both axes, so there is no weak axis to pick. <span class="ms">3</span></li></ol></details></div>
+<div class="ex" id="e18-q4b"><div class="exq">Q4a (ii) Determine the critical buckling load. <b>[5]</b></div>
+<details><summary>Step-by-step solution</summary><ol class="sol">
+<li>Fixed–pinned: $L_e=0.7L=0.7(2500)=1750$ mm (Data Book 7.6). <span class="ms">2</span></li>
+<li>$P_{cr}=\dfrac{\pi^2EI}{L_e^2}=\dfrac{\pi^2(210\,000)(2.637\times10^6)}{1750^2}=1.785\times10^6$ N = <b>1785 kN</b>. <span class="ms">3</span></li></ol></details>
+<p class="tip">Check the stress: 1785 kN / 5625 mm² ≈ 317 MPa. That is near the yield stress of common steels, so in reality yielding would compete with buckling. The question asks only for the elastic Euler load.</p></div>
+<div class="ex" id="e18-q4c"><div class="exq">Q4a (iii) Would a circular section of radius 50 mm buckle at a higher or lower load? Justify numerically. <b>[7]</b></div>
+<details><summary>Step-by-step solution</summary><ol class="sol">
+<li>$I_{circle}=\frac{\pi r^4}{4}=\frac{\pi(50)^4}{4}=4.909\times10^6$ mm⁴. <span class="ms">2</span></li>
+<li>Same E and L<sub>e</sub>: $P_{cr}=\frac{\pi^2(210\,000)(4.909\times10^6)}{1750^2}=3.322\times10^6$ N = <b>3322 kN</b>. <span class="ms">3</span></li>
+<li>3322 &gt; 1785 kN (a ratio of $4.909/2.637=1.86$), so the circular column buckles at a <b>higher</b> load. Because $P_{cr}\propto I$ and the circle has the larger I (its area, 7854 mm², is also bigger than 5625 mm²), it is stiffer against buckling. <span class="ms">2</span></li></ol></details></div>
+
+<figure class="dg">
+<svg viewBox="0 0 420 170" role="img" aria-label="Tube AB 300 mm attached to wall at A on the right; collar at B on the left; steel rod from B through tube to C, 500 mm, pulled right by 100 kN">
+<rect width="420" height="170" class="bgp"/>
+<rect x="300" y="20" width="24" height="120" class="fill-k"/>
+<rect x="70" y="62" width="230" height="36" class="fill-gr" stroke="currentColor"/>
+<rect x="62" y="54" width="8" height="52" class="fill-k"/>
+<path d="M50 80 H384" class="mem2"/>
+<path d="M386 80 H420" class="d-f" marker-end="url(#ar)"/><text x="350" y="64" class="d-tr">100 kN</text>
+<text x="56" y="44" class="d-t">B</text><text x="282" y="52" class="d-t">A</text><text x="380" y="104" class="d-t">C</text>
+<path d="M70 124 H300" class="d-ax"/><text x="160" y="120" class="d-ts">tube 300 mm</text>
+<path d="M66 150 H384" class="d-ax"/><text x="190" y="164" class="d-ts">rod 500 mm</text>
+</svg>
+<figcaption>Figure 4b, redrawn. The tube is fixed to the wall at A. The rod is attached to the rigid collar at B, passes through the tube and the wall, and is pulled at C.</figcaption>
+</figure>
+<div class="ex" id="e18-q4d"><div class="exq">Q4b Find the displacement of C. Tube: aluminium, L = 300 mm, A = 550 mm², E = 65 GPa. Rod: steel, L = 500 mm, d = 20 mm, E = 210 GPa. P = 100 kN. <b>[10]</b></div>
+<details><summary>Step-by-step solution</summary><ol class="sol">
+<li>Free bodies: the rod pulls the collar to the right with 100 kN, so the collar pushes the tube against the wall. <b>Tube: N = −100 kN (compression). Rod: N = +100 kN (tension).</b> <span class="ms">2</span></li>
+<li>Tube shortening moves B toward the wall (→): $\delta_B=\frac{PL}{EA}=\frac{100\,000(300)}{65\,000(550)}=0.839$ mm →. <span class="ms">3</span></li>
+<li>Rod: $A=\pi(20)^2/4=314.16$ mm². Stretch of C relative to B: $\delta_{C/B}=\frac{100\,000(500)}{210\,000(314.16)}=0.758$ mm →. <span class="ms">3</span></li>
+<li>Both move the same way: $\delta_C=\delta_B+\delta_{C/B}=0.839+0.758=\mathbf{1.60}$ <b>mm to the right</b>. <span class="ms">2</span></li></ol></details>
+<p class="warn">Common mistake: subtracting the two values. The tube <i>shortens</i>, but because it is fixed at the far end (A), its free end B moves <i>toward</i> A, which is the same direction the rod stretches. Always sketch which way each end moves.</p></div>
+</section>

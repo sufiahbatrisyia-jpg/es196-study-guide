@@ -1,0 +1,58 @@
+<section id="pa-over">
+<h2>What the past papers tell you</h2>
+<p>Three real papers (2018, 2019, 2020) plus the official mock follow <b>one very stable template</b>: four questions, 25 marks each, everything compulsory. Questions 1 and 2 are almost word-for-word the same every year; only the structure changes. Questions 3 and 4 mix and match a small pool of "Term 1 part 2" topics. Learn the template and you already know most of the paper before you open it.</p>
+<div class="tbl"><table>
+<tr><th>Slot</th><th>2018</th><th>2019</th><th>2020</th><th>Mock</th></tr>
+<tr><td><b>Q1</b> (25)</td><td>Beam: couple + inclined load + UDL</td><td>Overhanging beam: UDL + inclined load</td><td>Frame: UDL on column + point load</td><td>Three-pinned frame</td></tr>
+<tr><td><b>Q2</b> (25)</td><td>Truss + virtual-work displacement</td><td>Truss + strain in one bar</td><td>60° truss + strain in one bar</td><td>Truss + buckling of a member</td></tr>
+<tr><td><b>Q3</b> (25)</td><td>Mohr (14) + E and Poisson (11)</td><td>Mohr + von Mises (13) + eccentric load (12)</td><td>Cantilever: I, δ, σ and τ distributions</td><td>Mohr + shear deformation</td></tr>
+<tr><td><b>Q4</b> (25)</td><td>Euler buckling (15) + tube–rod δ (10)</td><td>Elastic line by integration</td><td>I-section I<sub>x</sub>, I<sub>z</sub> + Euler + Mohr</td><td>Deflection + torsion</td></tr>
+</table></div>
+</section>
+
+<section id="pa-freq">
+<h2>Topic frequency (out of 4 papers)</h2>
+<div class="tbl"><table>
+<tr><th>Topic</th><th>Times</th><th>Typical marks</th><th>Notes chapter</th></tr>
+<tr><td>Reactions + N/V/M equations + diagrams</td><td>4 / 4</td><td>6 + 10 + 9</td><td><a href="#c09">9</a>, <a href="#c10">10</a>, <a href="#c11">11</a></td></tr>
+<tr><td>Truss reactions + member forces (T/C)</td><td>4 / 4</td><td>5–6 + 12–14</td><td><a href="#c06">6</a>, <a href="#c07">7</a></td></tr>
+<tr><td>Principal stresses / Mohr's circle + angle</td><td>4 / 4</td><td>8–14</td><td><a href="#c21">21</a>–<a href="#c23">23</a></td></tr>
+<tr><td>Second moment of area (rectangle, hollow box, I-section)</td><td>4 / 4</td><td>3–12</td><td><a href="#c15">15</a></td></tr>
+<tr><td>Euler buckling (choose L<sub>e</sub>, use I<sub>min</sub>)</td><td>3 / 4</td><td>5–7</td><td><a href="#c25">25</a></td></tr>
+<tr><td>Strain / deformation of an axial bar (σ = N/A, ε = σ/E, δ = NL/EA)</td><td>3 / 4</td><td>5–10</td><td><a href="#c13">13</a>, <a href="#c14">14</a></td></tr>
+<tr><td>Deflection (integration or Data Book formula)</td><td>3 / 4</td><td>3–14</td><td><a href="#c17">17</a></td></tr>
+<tr><td>Bending stress σ = My/I and shear τ = VQ/Ib</td><td>2 / 4</td><td>6–14</td><td><a href="#c16">16</a>, <a href="#c19">19</a></td></tr>
+<tr><td>Failure criterion (von Mises / Tresca)</td><td>1 / 4</td><td>3</td><td><a href="#c24">24</a></td></tr>
+<tr><td>Eccentric axial load</td><td>1 / 4</td><td>12</td><td><a href="#c18">18</a></td></tr>
+<tr><td>Virtual work (unit load) displacement</td><td>1 / 4</td><td>8</td><td><a href="#c14">14</a></td></tr>
+<tr><td>Poisson's ratio, torsion</td><td>1 / 4 each</td><td>5–10</td><td><a href="#c14">14</a>, <a href="#c20">20</a></td></tr>
+</table></div>
+<p class="tip"><b>Guaranteed ~60 % of the paper:</b> beam/frame N-V-M (25) + truss (≈ 20) + Mohr (≈ 10) + an I calculation (≈ 5). Master these four first.</p>
+</section>
+
+<section id="pa-tips">
+<h2>Exam technique learned from these papers</h2>
+<ol class="sol">
+<li><b>Q1 is mark-rich in part (ii)</b> (10 marks). Write one equation set per segment with its x-range, and state your sign convention. Check every boundary value: M = 0 at pins and free ends, and V jumps equal to the point loads.</li>
+<li><b>Inclined loads appear every year</b> (60° in 2018, 45° in 2019 and 2020). Resolve them first; the horizontal component is what creates the axial force N.</li>
+<li><b>Couples</b>: they don't appear in ΣF but do appear in every ΣM. A clockwise couple makes the M diagram jump <i>up</i> (2018 Q1).</li>
+<li><b>Negative reactions are normal</b> (2018 Q2 y<sub>A</sub> = −90, 2019 Q2 y<sub>A</sub> = −55). Keep the sign and state the real direction.</li>
+<li><b>Trusses:</b> start at a joint with only two unknowns, usually the loaded tip (E, H or A). Spot zero-force members (DG 2018; DE, EH, CG 2020) to save time. Finish with one section-method check.</li>
+<li><b>Strain questions</b> always ask "contracting or extending". Say it in words: negative ε means contracting (compression).</li>
+<li><b>Mohr:</b> compute C and R, then σ₁,₂ = C ± R. Use tan 2θ<sub>p</sub> = 2τ/(σ<sub>x</sub> − σ<sub>y</sub>) and <b>test the angle</b> in the transformation equation to see whether it gives σ₁ or σ₂. Always write "clockwise" or "anticlockwise" and sketch the rotated element.</li>
+<li><b>Buckling:</b> choose L<sub>e</sub> from the supports (pinned–pinned L, fixed–pinned 0.7L, fixed–free 2L, fixed–fixed 0.5L) and use the <b>smaller</b> I.</li>
+<li><b>I about which axis?</b> The dimension in the direction of the load is the one that gets cubed (2020 Q3: 120 × 200³/12).</li>
+<li><b>Zero or surprising answers</b> (u<sub>B</sub> = 0 in 2018): give a one-line physical reason so the examiner can see it is deliberate.</li>
+</ol>
+<p class="bm"><b>Strategi:</b> 2 jam, 4 soalan, so about 28 min per question with 8 min to check. Do Q1 and Q2 first (they are predictable marks), then Q3 and Q4.</p>
+</section>
+
+<section id="pa-links">
+<h2>Practise in this order</h2>
+<ol class="sol">
+<li><a href="#doc-exams-y2020">2020 paper</a>: same 2-hour length as your exam. Sit it timed.</li>
+<li><a href="#doc-exams-mock">Official mock</a>: closest to the current lecturer's style.</li>
+<li><a href="#doc-exams-y2019">2019 paper</a> and <a href="#doc-exams-y2018">2018 paper</a>: extra Q1/Q2 practice plus less common topics (virtual work, eccentric load, Poisson).</li>
+<li><a href="#doc-exams-p1">Practice Paper 1</a>: an original paper in the same format.</li>
+</ol>
+</section>

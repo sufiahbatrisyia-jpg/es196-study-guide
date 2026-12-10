@@ -1,0 +1,203 @@
+<section id="c06-obj">
+<h2>Learning objectives</h2>
+<ul class="obj">
+<li>Define a truss and list the assumptions that make every member a two-force member.</li>
+<li>Check whether a plane truss is statically determinate: $m+r=2j$.</li>
+<li>Predict tension or compression from physical behaviour.</li>
+<li>Find every member force with the method of joints, using "assume tension".</li>
+<li>Spot zero-force members to save time.</li>
+</ul>
+</section>
+
+<section id="c06-idea">
+<h2>The big idea</h2>
+<div class="plain">
+<p><b>In plain words.</b> A truss is a frame made of straight bars joined by pins at their ends, arranged in triangles. Loads are applied only at the joints. Because nothing bends the bars, each bar can only be stretched (tension) or squashed (compression). Every joint is a tiny particle in equilibrium, so at each joint $\sum F_x=0$ and $\sum F_y=0$. Walk from joint to joint and you find every bar force.</p>
+<p><b>Analogy.</b> A triangle made of three drinking straws pinned at the corners cannot change shape: push on one corner and the straws just get squashed or stretched. A square made the same way folds flat. That is why trusses are built from triangles.</p>
+</div>
+<p class="bm"><b>BM:</b> Kekuda (truss) = anggota lurus disambung pin di hujung. Setiap anggota hanya ada daya paksi (tegangan atau mampatan). Kaedah sambungan: selesaikan setiap sendi dengan ΣFx = 0, ΣFy = 0.</p>
+</section>
+
+<section id="c06-def">
+<h2>Trusses: definitions and assumptions</h2>
+<ul>
+<li>A truss consists of <b>straight members connected at joints</b>, and members are connected <b>only at their ends</b>. Examples: Forth Bridges, Eiffel Tower, Statue of Liberty frame, roof trusses, roller coasters.</li>
+<li><b>All loads are applied at the joints.</b> The self-weight of members is also assumed to act at the joints.</li>
+<li><b>All members are pinned together</b> (no moments transmitted).</li>
+<li>So each member carries a <b>single axial force</b> along its own line: tension or compression. The direction of every member force is known (it is the member's direction); only the magnitude is unknown.</li>
+<li>The whole truss acts as a single rigid body for finding reactions.</li>
+</ul>
+<figure class="dg">
+<svg viewBox="0 0 600 220" role="img" aria-label="Member in tension pulls on its joints; member in compression pushes">
+<rect width="600" height="220" class="bgp"/>
+<text x="40" y="30" class="d-tg">Tension (+): member pulls the joints in</text>
+<circle cx="80" cy="70" r="7" class="j"/><circle cx="260" cy="70" r="7" class="j"/><path d="M87 70 H253" class="mem2"/>
+<path d="M100 70 H140" class="d-r" marker-end="url(#ag)"/><path d="M240 70 H200" class="d-r" marker-end="url(#ag)"/>
+<text x="90" y="105" class="d-ts">arrows on the member point AWAY from the joints' outside → member stretched</text>
+<text x="40" y="145" class="d-tr">Compression (−): member pushes the joints out</text>
+<circle cx="80" cy="185" r="7" class="j"/><circle cx="260" cy="185" r="7" class="j"/><path d="M87 185 H253" class="mem2"/>
+<path d="M140 185 H100" class="d-f" marker-end="url(#ar)"/><path d="M200 185 H240" class="d-f" marker-end="url(#ar)"/>
+<g transform="translate(330,40)"><text x="0" y="10" class="d-t">On a joint FBD:</text><text x="0" y="40" class="d-ts">draw every unknown bar force</text><text x="0" y="60" class="d-ts">pointing AWAY from the joint</text><text x="0" y="80" class="d-ts">(= assume tension).</text><text x="0" y="110" class="d-ts">Positive answer → tension (T)</text><text x="0" y="130" class="d-ts">Negative answer → compression (C)</text></g>
+</svg>
+<figcaption>Fig 6.1 "Always assume positive (tension) force in a member" (lecture W2-07 slide 2).</figcaption>
+</figure>
+</section>
+
+<section id="c06-det">
+<h2>Determinacy and stability of a plane truss</h2>
+<p>Each joint is a particle: 2 equations. With $j$ joints there are $2j$ equations. Unknowns: $m$ member forces plus $r$ reaction components.</p>
+<div class="key">$$m+r=2j\ \Rightarrow\ \text{statically determinate}\qquad m+r&gt;2j\ \Rightarrow\ \text{indeterminate}\qquad m+r&lt;2j\ \Rightarrow\ \text{mechanism}$$</div>
+<p>The count is necessary but not sufficient: the truss must also be geometrically stable (built of triangles, reactions not all parallel or concurrent). A <b>simple truss</b> starts from one triangle and adds two bars and one joint at a time, so it always satisfies $m=2j-3$ and, with $r=3$, is determinate.</p>
+<p>Example (Fig 6.3): $j=5$ (A, B, C, D, E), $m=7$, $r=3$ (pin + roller): $7+3=10=2(5)$ ✓ determinate.</p>
+</section>
+
+<section id="c06-phys">
+<h2>Physical behaviour: guess T or C before calculating</h2>
+<p>Imagine cutting a member and ask what the truss would do:</p>
+<ul>
+<li>If the two pins would move <b>towards</b> each other (collapse closes the gap), the member was holding them apart: <b>compression</b>. Top chords of a simply supported truss are usually in compression.</li>
+<li>If the pins would move <b>apart</b>, the member was holding them together: <b>tension</b>. Bottom chords are usually in tension.</li>
+</ul>
+<p>This is a quick check on your signs at the end. A simply supported truss behaves like a beam: top in compression, bottom in tension (sagging).</p>
+</section>
+
+<section id="c06-zero">
+<h2>Zero-force members (time saver)</h2>
+<ol>
+<li>At an <b>unloaded</b> joint with <b>two non-collinear</b> members, both members carry zero force.</li>
+<li>At an <b>unloaded</b> joint with <b>three</b> members, two of which are collinear, the third (non-collinear) member carries zero force.</li>
+</ol>
+<p>Zero-force members are still needed: they brace the truss and stop compression members buckling. Example: in the Examples Class truss (Fig 6.5), joint E is unloaded and has three members: EC and EF are collinear (both horizontal) and ED is vertical. By rule 2, <b>$F_{ED}=0$</b> without any calculation. Likewise in Example 6.4, joint B gives $N_{BD}=0$.</p>
+</section>
+
+<section id="c06-steps">
+<h2>Step-by-step: method of joints (lecturer's steps)</h2>
+<ol class="steps">
+<li><b>Reactions:</b> treat the whole truss as a rigid body; draw the FBD and apply $\sum F_x=0$, $\sum F_y=0$, $\sum M_A=0$.</li>
+<li><b>Find a joint with only two unknown members</b> (often a support joint). Draw its FBD with every unknown bar force pointing away from the joint (tension).</li>
+<li>Resolve each bar force with the bar's angle ($\cos\theta$ horizontal, $\sin\theta$ vertical). Apply $\sum F_x=0$, $\sum F_y=0$ and solve.</li>
+<li><b>Move to an adjacent joint</b> that now has at most two unknowns. Known forces enter with their signs (a compressive bar pushes on the joint).</li>
+<li>Keep going. It is always possible to solve every member; it is sometimes quicker to work in from both supports.</li>
+<li>Tabulate results: value, T or C. Use the last joint (or a spare equation) as a check.</li>
+</ol>
+</section>
+
+<section id="c06-ex">
+<h2>Worked examples</h2>
+<figure class="dg">
+<svg viewBox="0 -30 560 290" role="img" aria-label="Equilateral truss A B C D E with 16 kN load at B">
+<rect y="-30" width="560" height="290" class="bgp"/>
+<path d="M80 200 L180 27 L380 27 L480 200 Z M80 200 H480 M180 27 L280 200 L380 27" class="mem2"/>
+<g><circle cx="80" cy="200" r="6" class="j"/><circle cx="280" cy="200" r="6" class="j"/><circle cx="480" cy="200" r="6" class="j"/><circle cx="180" cy="27" r="6" class="j"/><circle cx="380" cy="27" r="6" class="j"/></g>
+<use href="#pin" x="80" y="200"/><use href="#roller" x="480" y="200"/>
+<path d="M180 -25 V18" class="d-f" marker-end="url(#ar)"/>
+<text x="190" y="-8" class="d-tr">16 kN</text>
+<text x="56" y="196" class="d-t">A</text><text x="160" y="24" class="d-t">B</text><text x="390" y="24" class="d-t">C</text><text x="490" y="196" class="d-t">D</text><text x="273" y="222" class="d-t">E</text>
+<path d="M80 250 V214" class="d-r" marker-end="url(#ag)"/><text x="88" y="250" class="d-tg">12 kN</text>
+<path d="M480 250 V220" class="d-r" marker-end="url(#ag)"/><text x="420" y="250" class="d-tg">4 kN</text>
+<text x="300" y="120" class="d-ts">all members 2 m, all angles 60°</text>
+</svg>
+<figcaption>Fig 6.3 Lecture example (W2-06 slide 20): equilateral truss, 16 kN at B.</figcaption>
+</figure>
+<div class="ex" id="c06-e1"><h4>Example 6.1 (simple → harder): every member of the equilateral truss</h4>
+<div class="exq">All members 2 m; A pin at $(0,0)$, E $(2,0)$, D roller $(4,0)$, B $(1,\sqrt3)$, C $(3,\sqrt3)$. Load 16 kN down at B. Find all member forces.</div>
+<details><summary>Step-by-step solution</summary><ol class="sol">
+<li><b>Reactions.</b> $\sum M_A$: $4y_D-16(1)=0\Rightarrow y_D=4$ kN. $\sum F_y$: $y_A=16-4=12$ kN. $x_A=0$.</li>
+<li><b>Joint A</b> (unknowns AB at 60°, AE horizontal). $\sum F_y$: $12+F_{AB}\tfrac{\sqrt3}2=0\Rightarrow F_{AB}=-\tfrac{24}{\sqrt3}=-13.86$ kN (C). $\sum F_x$: $F_{AB}\tfrac12+F_{AE}=0\Rightarrow F_{AE}=\tfrac{12}{\sqrt3}=6.93$ kN (T).</li>
+<li><b>Joint B</b> (AB known; unknowns BE, BC). Force from AB on B acts along B→A: $(-\tfrac12,-\tfrac{\sqrt3}2)F_{AB}$; BE along B→E: $(\tfrac12,-\tfrac{\sqrt3}2)F_{BE}$; BC along $(1,0)$.<br>$\sum F_y$: $-F_{AB}\tfrac{\sqrt3}2-16-F_{BE}\tfrac{\sqrt3}2=0\Rightarrow12-16=F_{BE}\tfrac{\sqrt3}2\Rightarrow F_{BE}=-\tfrac8{\sqrt3}=-4.62$ kN (C).<br>$\sum F_x$: $-\tfrac12F_{AB}+\tfrac12F_{BE}+F_{BC}=0\Rightarrow6.93-2.31+F_{BC}=0\Rightarrow F_{BC}=-4.62$ kN (C).</li>
+<li><b>Joint D</b> (unknowns DC, DE). DC along D→C $(-\tfrac12,\tfrac{\sqrt3}2)$. $\sum F_y$: $F_{DC}\tfrac{\sqrt3}2+4=0\Rightarrow F_{DC}=-4.62$ kN (C). $\sum F_x$: $-\tfrac12F_{DC}-F_{DE}=0\Rightarrow F_{DE}=2.31$ kN (T).</li>
+<li><b>Joint C</b> (unknown CE). $\sum F_y$: $-\tfrac{\sqrt3}2F_{CE}-\tfrac{\sqrt3}2F_{CD}=0\Rightarrow F_{CE}=+4.62$ kN (T). Check $\sum F_x$: $-F_{CB}-\tfrac12F_{CE}+\tfrac12F_{CD}=4.62-2.31-2.31=0$ ✓.</li>
+<li><b>Joint E check:</b> $\sum F_x=-F_{EA}-\tfrac12F_{EB}+\tfrac12F_{EC}+F_{ED}=-6.93+2.31+2.31+2.31=0$ ✓.</li>
+<li><b>Results:</b> AB −13.86 C, AE +6.93 T, BE −4.62 C, BC −4.62 C, CD −4.62 C, CE +4.62 T, DE +2.31 T. Physical check: top chord BC in compression, bottom chord in tension ✓.</li></ol></details></div>
+
+<figure class="dg">
+<svg viewBox="0 0 580 250" role="img" aria-label="45 degree truss with loads at C D and F">
+<rect width="580" height="250" class="bgp"/>
+<path d="M80 200 L160 120 L240 40 L320 120 L400 200 Z M80 200 H400 M240 40 V200 M160 120 L240 200 L320 120" class="mem2"/>
+<g><circle cx="80" cy="200" r="6" class="j"/><circle cx="240" cy="200" r="6" class="j"/><circle cx="400" cy="200" r="6" class="j"/><circle cx="160" cy="120" r="6" class="j"/><circle cx="320" cy="120" r="6" class="j"/><circle cx="240" cy="40" r="6" class="j"/></g>
+<use href="#pin" x="80" y="200"/><use href="#roller" x="400" y="200"/>
+<path d="M246 40 H300" class="d-f" marker-end="url(#ar)"/><text x="304" y="44" class="d-tr">20 kN</text>
+<path d="M326 120 H380" class="d-f" marker-end="url(#ar)"/><text x="384" y="124" class="d-tr">20 kN</text>
+<path d="M240 206 V245" class="d-f" marker-end="url(#ar)"/><text x="248" y="244" class="d-tr">50 kN</text>
+<text x="58" y="196" class="d-t">A</text><text x="140" y="116" class="d-t">B</text><text x="232" y="28" class="d-t">C</text><text x="330" y="114" class="d-t">D</text><text x="410" y="196" class="d-t">E</text><text x="222" y="222" class="d-t">F</text>
+<text x="420" y="60" class="d-ts">AF = CF = EF = 2 m</text><text x="420" y="80" class="d-ts">angles 45° or 90°</text>
+</svg>
+<figcaption>Fig 6.4 Examples Class (W2-08b) Question 1.</figcaption>
+</figure>
+<div class="ex" id="c06-e2"><h4>Example 6.2 (exam level): Examples Class Question 1</h4>
+<div class="exq">Using the method of joints find (1) the reactions at A (pin) and E (roller), (2) the forces in ED, DF and EF, stating T or C.</div>
+<details><summary>Step-by-step solution</summary><ol class="sol">
+<li>Coordinates: A $(0,0)$, F $(2,0)$, E $(4,0)$, B $(1,1)$, C $(2,2)$, D $(3,1)$.</li>
+<li><b>Reactions.</b> $\sum F_x$: $x_A+20+20=0\Rightarrow x_A=-40$ kN (acts to the left). $\sum M_A$: $4y_E-20(2)-20(1)-50(2)=0\Rightarrow y_E=40$ kN. (Horizontal forces at heights 2 m and 1 m give clockwise moments.) $\sum F_y$: $y_A=50-40=10$ kN.</li>
+<li><b>Joint E</b> (two unknowns: ED at 135°, EF horizontal). $\sum F_y$: $F_{DE}\sin45^\circ+40=0\Rightarrow F_{DE}=-40\sqrt2=-56.6$ kN (C). $\sum F_x$: $-F_{EF}-F_{DE}\cos45^\circ=0\Rightarrow F_{EF}=40$ kN (T).</li>
+<li><b>Joint D</b> (unknowns DC, DF; known DE and the 20 kN load). Unit vectors from D: to C $(-1,1)/\sqrt2$, to E $(1,-1)/\sqrt2$, to F $(-1,-1)/\sqrt2$.<br>$\sum F_x$: $-\tfrac{F_{DC}}{\sqrt2}+\tfrac{F_{DE}}{\sqrt2}-\tfrac{F_{DF}}{\sqrt2}+20=0\Rightarrow F_{DC}+F_{DF}=-20\sqrt2$.<br>$\sum F_y$: $\tfrac{F_{DC}}{\sqrt2}-\tfrac{F_{DE}}{\sqrt2}-\tfrac{F_{DF}}{\sqrt2}=0\Rightarrow F_{DC}-F_{DF}=-40\sqrt2$.</li>
+<li>Add: $2F_{DC}=-60\sqrt2\Rightarrow F_{DC}=-30\sqrt2=-42.4$ kN (C). Then $F_{DF}=10\sqrt2=14.1$ kN (T). ✓ (slides: $F_{DF}=10\sqrt2$ kN tension).</li>
+<li>Answers: $x_A=-40$ kN, $y_A=10$ kN, $y_E=40$ kN; ED $=56.6$ kN C; DF $=14.1$ kN T; EF $=40$ kN T.</li></ol></details></div>
+
+<figure class="dg">
+<svg viewBox="0 0 560 250" role="img" aria-label="Truss A to F spanning 11 m with loads 50 and 30 kN">
+<rect width="560" height="250" class="bgp"/>
+<path d="M60 200 L220 40 L380 72 L500 200 Z M60 200 H500 M220 40 V200 M220 200 L380 72 M380 72 V200" class="mem2"/>
+<g><circle cx="60" cy="200" r="6" class="j"/><circle cx="220" cy="200" r="6" class="j"/><circle cx="380" cy="200" r="6" class="j"/><circle cx="500" cy="200" r="6" class="j"/><circle cx="220" cy="40" r="6" class="j"/><circle cx="380" cy="72" r="6" class="j"/></g>
+<use href="#pin" x="60" y="200"/><use href="#roller" x="500" y="200"/>
+<path d="M220 0 V32" class="d-f" marker-end="url(#ar)"/><text x="228" y="16" class="d-tr">50 kN</text>
+<path d="M380 30 V64" class="d-f" marker-end="url(#ar)"/><text x="388" y="44" class="d-tr">30 kN</text>
+<text x="40" y="196" class="d-t">A</text><text x="200" y="36" class="d-t">B</text><text x="214" y="222" class="d-t">C</text><text x="390" y="66" class="d-t">D</text><text x="374" y="222" class="d-t">E</text><text x="512" y="196" class="d-t">F</text>
+<text x="128" y="240" class="d-tb">4 m</text><text x="290" y="240" class="d-tb">4 m</text><text x="432" y="240" class="d-tb">3 m</text><text x="226" y="128" class="d-tb">5 m</text><text x="386" y="140" class="d-tb">4 m</text>
+</svg>
+<figcaption>Fig 6.5 Examples Class (W2-08b slide 22): compute the force in all members.</figcaption>
+</figure>
+<div class="ex" id="c06-e3"><h4>Example 6.3 (university level): all members of the 11 m truss</h4>
+<div class="exq">A pin $(0,0)$, C $(4,0)$, E $(8,0)$, F roller $(11,0)$; B $(4,5)$, D $(8,4)$. Loads 50 kN at B, 30 kN at D. Find all member forces.</div>
+<details><summary>Step-by-step solution</summary><ol class="sol">
+<li><b>Reactions.</b> $\sum M_A$: $11y_F-50(4)-30(8)=0\Rightarrow y_F=40$ kN; $y_A=80-40=40$ kN; $x_A=0$.</li>
+<li><b>Joint A.</b> AB length $\sqrt{4^2+5^2}=\sqrt{41}=6.403$ m; $\cos=4/6.403=0.6247$, $\sin=5/6.403=0.7809$. $\sum F_y$: $40+0.7809F_{AB}=0\Rightarrow F_{AB}=-51.22$ kN (C). $\sum F_x$: $F_{AC}+0.6247F_{AB}=0\Rightarrow F_{AC}=32.0$ kN (T).</li>
+<li><b>Joint F.</b> DF length 5 m (3–4–5): unit vector F→D $(-0.6,0.8)$. $\sum F_y$: $40+0.8F_{DF}=0\Rightarrow F_{DF}=-50$ kN (C). $\sum F_x$: $-F_{EF}-0.6F_{DF}=0\Rightarrow F_{EF}=30$ kN (T).</li>
+<li><b>Joint E</b> (EC, ED, EF; no load). EC and EF collinear → $F_{ED}=0$ (zero-force member); $\sum F_x$: $F_{EC}=F_{EF}=30$ kN (T).</li>
+<li><b>Joint C</b> (CA, CB vertical, CD at 45°, CE). $\sum F_x$: $-32+30+F_{CD}/\sqrt2=0\Rightarrow F_{CD}=2\sqrt2=2.83$ kN (T). $\sum F_y$: $F_{CB}+F_{CD}/\sqrt2=0\Rightarrow F_{CB}=-2$ kN (C).</li>
+<li><b>Joint B</b> (BD unknown). BD from $(4,5)$ to $(8,4)$: length $\sqrt{17}=4.123$, unit $(0.9701,-0.2425)$. $\sum F_x$: $-0.6247F_{AB}+0.9701F_{BD}=0\Rightarrow 32+0.9701F_{BD}=0\Rightarrow F_{BD}=-32.98$ kN (C).</li>
+<li><b>Check at B</b>, $\sum F_y$: $-0.7809(-51.22)-(-2)\cdot1-0.2425(-32.98)-50=40+2+8-50=0$ ✓ (the bar CB in compression pushes B up).</li>
+<li><b>Table:</b> AB −51.22 C · AC +32.0 T · BC −2.0 C · BD −32.98 C · CD +2.83 T · CE +30 T · DE 0 · DF −50 C · EF +30 T. Same values as the lecturer's virtual-work table (slide 29).</li></ol></details></div>
+
+<div class="ex" id="c06-e4"><h4>Example 6.4: L-shaped cantilever truss (lecture W2-07 Example #1, joints version)</h4>
+<div class="exq">A cantilever truss has its top chord A–B–C. At the tip C a load $3F$ acts down; at D (directly below B, a distance $L$) a load $F$ acts down. C connects to B (horizontal) and to D (diagonal at 45°). Find the force in AB for $F=20$ kN.</div>
+<details><summary>Step-by-step solution</summary><ol class="sol">
+<li>Start from the free end: joint C has only two members (CB, CD) and a known load ($3F=60$ kN). No reactions needed.</li>
+<li><b>Joint C.</b> CD points from C down-left at 45°. $\sum F_y$: $-N_{CD}\sin45^\circ-60=0\Rightarrow N_{CD}=-60\sqrt2=-84.9$ kN (C). $\sum F_x$: $-N_{CB}-N_{CD}\cos45^\circ=0\Rightarrow N_{CB}=60$ kN (T).</li>
+<li><b>Joint B</b> (members BA left, BC right, BD down; no load). $\sum F_x$: $-N_{AB}+N_{BC}=0\Rightarrow N_{AB}=60$ kN (T). $\sum F_y$: $-N_{BD}=0\Rightarrow N_{BD}=0$ (zero-force member: rule 2).</li>
+<li>Answer: $N_{AB}=60$ kN, tension. Chapter 7 gets the same result with one moment equation.</li></ol></details></div>
+</section>
+
+<section id="c06-mist">
+<h2>Common mistakes</h2>
+<ul class="mist">
+<li><b>Starting at a joint with three unknowns.</b> You only have 2 equations per joint.</li>
+<li><b>Changing the arrow direction of a known compressive force.</b> Keep "away from the joint" for every member and substitute the signed value; the sign handles the rest.</li>
+<li><b>Wrong angle.</b> Compute each member's direction from coordinates (rise/run) rather than guessing 45° or 60°.</li>
+<li><b>Calling a negative force "tension".</b> Negative = compression (with the assume-tension convention).</li>
+<li><b>Forgetting horizontal loads in $\sum M_A$</b>: they create moments through their height (Example 6.2).</li>
+</ul>
+</section>
+
+<section id="c06-sum">
+<h2>Summary</h2>
+<div class="sum"><ul>
+<li>Truss: straight members, pin joints, loads at joints → axial forces only.</li>
+<li>Determinate if $m+r=2j$ and stable.</li>
+<li>Joints: reactions first; then joints with ≤2 unknowns; assume tension.</li>
+<li>Zero-force members: unloaded 2-member joint (both zero); unloaded 3-member joint with two collinear (third zero).</li>
+</ul></div>
+</section>
+
+<section id="c06-pq">
+<h2>Practice questions</h2>
+<div class="pq" id="c06-p1"><span class="lv l1">L1</span> A plane truss has 9 joints, 15 members, pin + roller supports. Determinate?
+<details><summary>Show worked answer</summary>$m+r=15+3=18=2(9)$ ✓ determinate (if stable).</details></div>
+<div class="pq" id="c06-p2"><span class="lv l2">L2</span> Two bars meet at an unloaded joint at 70° to each other. What are their forces?
+<details><summary>Show worked answer</summary>Both zero (rule 1): two non-collinear forces can only balance if both are zero.</details></div>
+<div class="pq" id="c06-p3"><span class="lv l3">L3</span> A simple triangular truss: A pin $(0,0)$, B roller $(6,0)$, C $(3,4)$. 30 kN down at C. Find all forces.
+<details><summary>Show worked answer</summary>$y_A=y_B=15$ kN. AC length 5, unit A→C $(0.6,0.8)$. Joint A: $15+0.8F_{AC}=0\Rightarrow F_{AC}=-18.75$ kN (C); $F_{AB}+0.6(-18.75)=0\Rightarrow F_{AB}=11.25$ kN (T). By symmetry $F_{BC}=-18.75$ kN (C). Check joint C: $\sum F_y=-0.8(-18.75)\times2-30=0$ ✓.</details></div>
+<div class="pq" id="c06-p4"><span class="lv l4">L4</span> In Example 6.1, move the 16 kN load from B to C. Find $F_{AB}$, $F_{BE}$ and $F_{CD}$.
+<details><summary>Show worked answer</summary>By symmetry, mirror the previous results: now $y_A=4$, $y_D=12$ kN. Joint A: $F_{AB}=-4/(\sqrt3/2)=-4.62$ kN (C), $F_{AE}=2.31$ T. Joint D: $F_{CD}=-13.86$ kN (C). Joint B (no load): $\sum F_y$: $-F_{AB}\tfrac{\sqrt3}2-F_{BE}\tfrac{\sqrt3}2=0\Rightarrow F_{BE}=+4.62$ kN (T).</details></div>
+</section>
+<p class="src">Sources: Lecture W2 (06) Trusses and method of joints, slides 4–20; W2 (07) slides 2, 8–9 (Example #1); Examples Class W2 (08b) Question 1 and slides 22–30. Krenk &amp; Høgsberg §2.1–2.2. Hibbeler Ch.5 to §5.2.</p>

@@ -1,0 +1,80 @@
+<section id="t8-info">
+<h2>About this tutorial</h2>
+<p>Week 8: plane stress transformation, principal stresses and Mohr's circle (Chapters <a href="#c21">21</a>–<a href="#c23">23</a>). Exercise 1 uses only the Data Book formulae; Exercise 2 uses only Mohr's circle. The two methods must give the same numbers. θ is positive anticlockwise.</p>
+<div class="db"><b>Data Book:</b> §5.11 Plane stress: transformation equations p.85; principal stresses and $\tan2\theta_p$ p.86; Mohr's circle p.87 (centre $(\sigma_x+\sigma_y)/2$, radius R, $\tau_{\max}=R$).</div>
+<div class="key" data-copy="sx'=(sx+sy)/2+(sx-sy)/2 cos2t+txy sin2t">$\sigma_{x'}=\frac{\sigma_x+\sigma_y}{2}+\frac{\sigma_x-\sigma_y}{2}\cos2\theta+\tau_{xy}\sin2\theta$<br>$\tau_{x'y'}=-\frac{\sigma_x-\sigma_y}{2}\sin2\theta+\tau_{xy}\cos2\theta$, &nbsp; $\sigma_{y'}=\sigma_x+\sigma_y-\sigma_{x'}$<br>$\sigma_{1,2}=\frac{\sigma_x+\sigma_y}{2}\pm R$, &nbsp; $R=\sqrt{\left(\frac{\sigma_x-\sigma_y}{2}\right)^2+\tau_{xy}^2}$, &nbsp; $\tan2\theta_p=\frac{2\tau_{xy}}{\sigma_x-\sigma_y}$</div>
+<div class="tip">Which principal stress does θ<sub>p</sub> give? Put θ<sub>p</sub> back into σ<sub>x′</sub>. If you get σ₁ it is θ<sub>p1</sub>; if you get σ₂ it is θ<sub>p2</sub>; the other is ±90°. Shortcut: if σ<sub>x</sub> &gt; σ<sub>y</sub>, the arctan value (between −45° and 45°) is θ<sub>p1</sub>.</div>
+</section>
+
+<section id="t8-e1">
+<h2>Exercise 1: Data Book formulae [3 × 8 marks]</h2>
+<div class="ex" id="t8-q1a"><div class="exq">(1) σ<sub>x</sub> = 30, σ<sub>y</sub> = 20, τ<sub>xy</sub> = 10 MPa; θ = 23°. (Ans. σ₁ = 36.2, σ₂ = 13.8, θ<sub>p1</sub> = 31.7°, θ<sub>p2</sub> = 121.7°; σ<sub>x′</sub> = 35.7, σ<sub>y′</sub> = 14.3, τ<sub>x′y′</sub> = 3.3 MPa)</div>
+<details><summary>Step-by-step solution</summary><ol class="sol">
+<li>Average $=25$; half-difference $=5$; $R=\sqrt{5^2+10^2}=11.18$. <span class="ms">1</span></li>
+<li>$\sigma_1=36.2$, $\sigma_2=13.8$ MPa. <span class="ms">2</span></li>
+<li>$\tan2\theta_p=20/10=2$ ⇒ $2\theta_p=63.4°$, $\theta_{p1}=31.7°$ (σ<sub>x</sub> &gt; σ<sub>y</sub>), $\theta_{p2}=121.7°$. <span class="ms">2</span></li>
+<li>θ = 23°: $\cos46°=0.6947$, $\sin46°=0.7193$. $\sigma_{x'}=25+5(0.6947)+10(0.7193)=35.7$; $\sigma_{y'}=50-35.7=14.3$; $\tau_{x'y'}=-5(0.7193)+10(0.6947)=3.35$ MPa. <span class="ms">3</span></li></ol></details></div>
+
+<div class="ex" id="t8-q1b"><div class="exq">(2) σ<sub>x</sub> = −36, σ<sub>y</sub> = 0, τ<sub>xy</sub> = −23 MPa; θ = −70°. (Ans. σ₁ = 11.2, σ₂ = −47.2, θ<sub>p2</sub> = 26°; σ<sub>x′</sub> = 10.6, σ<sub>y′</sub> = −46.6, τ<sub>x′y′</sub> = 6 MPa)</div>
+<details><summary>Step-by-step solution</summary><ol class="sol">
+<li>Average $=-18$; half-difference $=-18$; $R=\sqrt{18^2+23^2}=29.2$. <span class="ms">1</span></li>
+<li>$\sigma_1=-18+29.2=11.2$, $\sigma_2=-18-29.2=-47.2$ MPa. <span class="ms">2</span></li>
+<li>$\tan2\theta_p=\frac{2(-23)}{-36}=1.278$ ⇒ $\theta_p=26.0°$. Check: $\sigma_{x'}(26°)=-18-18\cos52°-23\sin52°=-47.2=\sigma_2$, so $\theta_{p2}=26°$ and $\theta_{p1}=116°$ (or −64°). <span class="ms">2</span></li>
+<li>θ = −70°: $\cos(-140°)=-0.766$, $\sin(-140°)=-0.643$. $\sigma_{x'}=-18+(-18)(-0.766)+(-23)(-0.643)=10.6$; $\sigma_{y'}=-36-10.6=-46.6$; $\tau_{x'y'}=-(-18)(-0.643)+(-23)(-0.766)=6.0$ MPa. <span class="ms">3</span></li></ol></details></div>
+
+<div class="ex" id="t8-q1c"><div class="exq">(3) σ<sub>x</sub> = −54, σ<sub>y</sub> = −18, τ<sub>xy</sub> = 0; θ = 65°. (Ans. σ₁ = −18, σ₂ = −54, θ<sub>p2</sub> = 0°; σ<sub>x′</sub> = −24.4, σ<sub>y′</sub> = −47.6, τ<sub>x′y′</sub> = 13.8 MPa)</div>
+<details><summary>Step-by-step solution</summary><ol class="sol">
+<li>τ<sub>xy</sub> = 0, so x and y are already principal: $\sigma_1=-18$ (the algebraically larger), $\sigma_2=-54$; $\theta_{p2}=0°$, $\theta_{p1}=90°$. $R=18$. <span class="ms">3</span></li>
+<li>θ = 65°: $\cos130°=-0.643$, $\sin130°=0.766$. $\sigma_{x'}=-36+(-18)(-0.643)=-24.4$; $\sigma_{y'}=-72+24.4=-47.6$; $\tau_{x'y'}=-(-18)(0.766)=13.8$ MPa. <span class="ms">3</span></li>
+<li>Check: $\sigma_{x'}+\sigma_{y'}=-72=\sigma_x+\sigma_y$ ✓ (invariant). <span class="ms">2</span></li></ol></details>
+<p class="warn">σ₁ is the algebraically largest: −18 &gt; −54. Do not order by magnitude.</p></div>
+</section>
+
+<section id="t8-e2">
+<h2>Exercise 2: Mohr's circle [3 × 8 marks]</h2>
+<figure class="dg">
+<svg viewBox="0 0 420 300" role="img" aria-label="Mohr circle for case 2.1: centre -40, radius 56.6, X(0,-40), Y(-80,40), X' after rotating -110 degrees">
+<rect width="420" height="300" class="bgp"/>
+<path d="M40 150 H400" class="d-ax"/><path d="M300 20 V290" class="d-ax"/><text x="390" y="142" class="d-ts">σ</text><text x="306" y="290" class="d-ts">τ (+ down)</text>
+<circle cx="220" cy="150" r="113" fill="none" class="d-d"/>
+<path d="M300 70 L140 230" class="d-m"/><path d="M220 150 L268 253" class="d-f"/>
+<circle cx="300" cy="70" r="4" class="j"/><text x="306" y="66" class="d-tp">X (0, −40)</text>
+<circle cx="140" cy="230" r="4" class="j"/><text x="70" y="250" class="d-tp">Y (−80, 40)</text>
+<circle cx="268" cy="253" r="4" class="j"/><text x="274" y="272" class="d-tr">X′ (−16.1, 51.3)</text>
+<circle cx="333" cy="150" r="4" class="j"/><text x="338" y="166" class="d-tg">σ₁ = 16.6</text>
+<circle cx="107" cy="150" r="4" class="j"/><text x="44" y="166" class="d-tg">σ₂ = −96.6</text>
+<circle cx="220" cy="150" r="3" class="j"/><text x="200" y="140" class="d-ts">C(−40, 0)</text>
+<text x="226" y="34" class="d-tb">τ<tspan baseline-shift="sub">max</tspan> = R = 56.6</text>
+</svg>
+<figcaption>Case 2.1 (scale 2 px/MPa). Plot X(σ<sub>x</sub>, τ<sub>xy</sub>) with τ positive downward; θ = −55° means rotating 2θ = 110° clockwise from X to reach X′.</figcaption>
+</figure>
+<div class="steps"><b>Mohr procedure (exam layout):</b> (1) centre $C=\frac{\sigma_x+\sigma_y}{2}$; (2) plot X(σ<sub>x</sub>, τ<sub>xy</sub>) and Y(σ<sub>y</sub>, −τ<sub>xy</sub>), with τ positive downward; (3) $R=CX$; (4) σ₁ = C + R and σ₂ = C − R, with 2θ<sub>p1</sub> the angle from X to σ₁ (same sense on circle and element); (5) rotate X by 2θ to X′ and read $\sigma_{x'}=C+R\cos(2\theta-2\theta_{p1})$, $\tau_{x'y'}=-R\sin(2\theta-2\theta_{p1})$; Y′ is diametrically opposite.</div>
+
+<div class="ex" id="t8-q2a"><div class="exq">(1) σ<sub>x</sub> = 0, σ<sub>y</sub> = −80, τ<sub>xy</sub> = −40 MPa; θ = −55°. (Ans. σ₁ = 16.6, σ₂ = −96.6, θ<sub>p1</sub> = −22.5°; σ<sub>x′</sub> = −16.1, σ<sub>y′</sub> = −63.9, τ<sub>x′y′</sub> = 51.3 MPa)</div>
+<details><summary>Step-by-step solution</summary><ol class="sol">
+<li>C = −40; X(0, −40) (plotted 40 above the axis), Y(−80, +40). $R=\sqrt{40^2+40^2}=56.6$. <span class="ms">2</span></li>
+<li>σ₁ = 16.6, σ₂ = −96.6 MPa; τ<sub>max</sub> = 56.6 MPa. <span class="ms">2</span></li>
+<li>X sits 45° above the +σ axis, so reach σ₁ by rotating 45° clockwise: $2\theta_{p1}=-45°$ ⇒ $\theta_{p1}=-22.5°$, $\theta_{p2}=67.5°$. <span class="ms">2</span></li>
+<li>2θ = −110°: X′ is at $-110°-(-45°)=-65°$ from σ₁. $\sigma_{x'}=-40+56.6\cos65°=-16.1$; $\tau_{x'y'}=+56.6\sin65°=51.3$; $\sigma_{y'}=-80+16.1=-63.9$ MPa. <span class="ms">2</span></li></ol></details></div>
+
+<div class="ex" id="t8-q2b"><div class="exq">(2) σ<sub>x</sub> = −60, σ<sub>y</sub> = −10, τ<sub>xy</sub> = −35 MPa; θ = −15°. (Ans. σ₁ = 8, σ₂ = −78, θ<sub>p2</sub> = 27.2°; σ<sub>x′</sub> = −39.2, σ<sub>y′</sub> = −30.8, τ<sub>x′y′</sub> = −42.8 MPa)</div>
+<details><summary>Step-by-step solution</summary><ol class="sol">
+<li>C = −35; X(−60, −35), Y(−10, 35). $R=\sqrt{25^2+35^2}=43.0$. <span class="ms">2</span></li>
+<li>σ₁ = 8.0, σ₂ = −78.0 MPa; τ<sub>max</sub> = 43.0 MPa. <span class="ms">2</span></li>
+<li>X is up and to the left of C (closer to σ₂), at $\tan^{-1}(35/25)=54.5°$ above the −σ direction. Rotating X anticlockwise by 54.5° reaches σ₂: $2\theta_{p2}=+54.5°$ ⇒ $\theta_{p2}=27.2°$. σ₁ is 180° further round: $2\theta_{p1}=54.5°-180°=-125.5°$ ⇒ $\theta_{p1}=-62.8°$. <span class="ms">2</span></li>
+<li>2θ = −30° (30° clockwise from X): X′ is at $-30°-(-125.5°)=95.5°$ from σ₁. $\sigma_{x'}=-35+43.0\cos95.5°=-35-4.15=-39.2$; $\tau_{x'y'}=-43.0\sin95.5°=-42.8$; $\sigma_{y'}=-70+39.2=-30.8$ MPa. <span class="ms">2</span></li></ol></details></div>
+
+<div class="ex" id="t8-q2c"><div class="exq">(3) σ<sub>x</sub> = 74, σ<sub>y</sub> = −30, τ<sub>xy</sub> = −20 MPa; θ = 85°. (Ans. σ₁ = 77.7, σ₂ = −33.7, θ<sub>p1</sub> = −10.5°; σ<sub>x′</sub> = −32.7, σ<sub>y′</sub> = 76.7, τ<sub>x′y′</sub> = 10.7 MPa)</div>
+<details><summary>Step-by-step solution</summary><ol class="sol">
+<li>C = 22; X(74, −20), Y(−30, 20). $R=\sqrt{52^2+20^2}=55.7$. <span class="ms">2</span></li>
+<li>σ₁ = 77.7, σ₂ = −33.7 MPa; τ<sub>max</sub> = 55.7 MPa. <span class="ms">2</span></li>
+<li>$\tan^{-1}(20/52)=21.0°$ from X clockwise to σ₁: $2\theta_{p1}=-21.0°$ ⇒ $\theta_{p1}=-10.5°$, $\theta_{p2}=79.5°$. <span class="ms">2</span></li>
+<li>2θ = 170°: angle from σ₁ $=191.0°$. $\sigma_{x'}=22+55.7\cos191°=-32.7$; $\tau_{x'y'}=-55.7\sin191°=10.7$; $\sigma_{y'}=44+32.7=76.7$ MPa. <span class="ms">2</span></li></ol></details>
+<p class="tip">θ = 85° is almost 90°, so σ<sub>x′</sub> ≈ σ<sub>y</sub> side and σ<sub>y′</sub> ≈ σ<sub>x</sub> side, which is a useful sense check.</p></div>
+
+<div class="ex" id="t8-q2d"><div class="exq">(*) Extra: what do the points on the circle mean, and can we find τ<sub>max</sub>? (Ans. 56.6, 43.0, 55.7 MPa)</div>
+<details><summary>Step-by-step solution</summary><ol class="sol">
+<li>Every point on the circle is the (σ, τ) pair acting on one plane through the point; the plane at angle θ on the element is at 2θ on the circle. <span class="ms">1</span></li>
+<li>The top and bottom points are the planes of maximum in-plane shear: $\tau_{\max}=R$, acting at 45° to the principal planes with normal stress σ = C. <span class="ms">1</span></li>
+<li>τ<sub>max</sub>: case 1: 56.6; case 2: 43.0; case 3: 55.7 MPa. (Absolute max shear for plane stress also uses σ₃ = 0: in cases 1–3 σ₁ &gt; 0 &gt; σ₂, so in-plane R is the absolute maximum.) <span class="ms">2</span></li></ol></details></div>
+</section>

@@ -1,0 +1,109 @@
+<section id="t5-info">
+<h2>About this tutorial</h2>
+<p>Week 5: direct stress and strain, shear stress, generalised Hooke's law with Poisson's ratio, and second moment of area (Chapters <a href="#c12">12</a>–<a href="#c15">15</a>). Work in N and mm, which gives stresses in N/mm² = MPa. Sign convention: tension +, compression −; elongation +, shortening −.</p>
+<div class="db"><b>Data Book:</b> §5.13 Linear elasticity p.89 ($\sigma=F/A$, $\varepsilon=\delta/L$, $\sigma=E\varepsilon$, $\nu$); generalised Hooke's law p.90; §4.6 Plane sections pp.61–62 (I of rectangle $bh^3/12$, triangle $bh^3/36$, circle $\pi d^4/64$, hollow circle $\pi(D^4-d^4)/64$); §4.5 p.60 (parallel axis theorem).</div>
+<div class="tip">Units are where marks are lost most often: 1 MPa = 1 N/mm² = 10⁶ Pa, and 1 GPa = 10³ MPa. Write E in MPa (e.g. 35 GPa = 35 000 MPa) so you can use N and mm throughout.</div>
+</section>
+
+<section id="t5-e1">
+<h2>Exercise 1: stress and strain in a rod [3 marks]</h2>
+<div class="ex" id="t5-q1"><div class="exq">A rod with diameter 2.5 mm and length 1.5 m carries F = 20 N and stretches 0.5 mm. Find (1) the direct stress σ and (2) the strain ε. (Ans. σ = 4.07 MPa, ε = 333 µε)</div>
+<details><summary>Step-by-step solution</summary><ol class="sol">
+<li>$A=\pi d^2/4=\pi(2.5)^2/4=4.909$ mm². <span class="ms">1</span></li>
+<li>$\sigma=F/A=20/4.909=4.07$ MPa (tension). <span class="ms">1</span></li>
+<li>$\varepsilon=\delta/L=0.5/1500=3.33\times10^{-4}=333\ \mu\varepsilon$ (no units). <span class="ms">1</span></li></ol></details>
+<p class="tip">Extra check: $E=\sigma/\varepsilon=4.07/3.33\times10^{-4}\approx12.2$ GPa, so the rod is a low-stiffness material (polymer-like range), not steel.</p></div>
+</section>
+
+<section id="t5-e2">
+<h2>Exercise 2: steel column in compression [5 marks]</h2>
+<div class="ex" id="t5-q2"><div class="exq">A steel column 2 m long with diameter 0.4 m carries a compressive load of 70 MN, with E = 210 GPa. Find (1) the compressive stress, (2) the strain, and (3) the shortening. (Answer sheet: 555.5 MPa, 0.0026, 5.29 mm)</div>
+<details><summary>Step-by-step solution</summary><ol class="sol">
+<li>$A=\pi(400)^2/4=1.2566\times10^5$ mm². <span class="ms">1</span></li>
+<li>$\sigma=-70\times10^6/1.2566\times10^5=-557$ MPa (compressive). <span class="ms">1</span></li>
+<li>$\varepsilon=\sigma/E=-557/210\,000=-2.65\times10^{-3}$. <span class="ms">1</span></li>
+<li>$\delta=\varepsilon L=-2.65\times10^{-3}\times2000=-5.31$ mm, so it shortens by 5.3 mm. <span class="ms">2</span></li></ol></details>
+<p class="warn">The answer sheet gives 555.5 MPa and 5.29 mm. Its rounding is slightly off: 70×10⁶/(π×200²) = 557.0 MPa exactly, which gives 5.31 mm. Either value scores the marks if your working is shown.</p></div>
+</section>
+
+<section id="t5-e3">
+<h2>Exercise 3: force to shear a metal sheet [2 marks]</h2>
+<div class="ex" id="t5-q3"><div class="exq">Find the force needed to cut a sheet 7 mm thick and 1.2 m wide, given ultimate shear stress 80 MPa. (Ans. F = 672 kN)</div>
+<details><summary>Step-by-step solution</summary><ol class="sol">
+<li>The sheared area is the cut length × thickness: $A=1200\times7=8400$ mm². <span class="ms">1</span></li>
+<li>$F=\tau_u A=80\times8400=672\,000$ N $=672$ kN. <span class="ms">1</span></li></ol></details></div>
+</section>
+
+<section id="t5-e4">
+<h2>Exercise 4: clevis pin in double shear [3 marks]</h2>
+<figure class="dg">
+<svg viewBox="0 0 400 230" role="img" aria-label="Clevis: two plates pulled up with P/2 each, pin through bar pulled down with P">
+<rect width="400" height="230" class="bgp"/>
+<rect x="120" y="40" width="24" height="110" class="fill-gr"/><rect x="216" y="40" width="24" height="110" class="fill-gr"/>
+<rect x="144" y="80" width="72" height="50" class="fill-k"/><rect x="160" y="130" width="40" height="60" class="fill-k"/>
+<rect x="108" y="98" width="144" height="14" class="fill-o"/>
+<path d="M132 40 V12" class="d-f" marker-end="url(#ar)"/><text x="96" y="20" class="d-tr">P/2</text>
+<path d="M228 40 V12" class="d-f" marker-end="url(#ar)"/><text x="238" y="20" class="d-tr">P/2</text>
+<path d="M180 190 V222" class="d-f" marker-end="url(#ar)"/><text x="190" y="218" class="d-tr">P</text>
+<path d="M144 92 V120 M216 92 V120" class="dash"/><text x="262" y="110" class="d-to">pin: 2 shear planes</text>
+</svg>
+<figcaption>Week 5 Tutorial Fig 1: the pin is cut on two planes (dashed), each carrying P/2.</figcaption>
+</figure>
+<div class="ex" id="t5-q4"><div class="exq">A clevis pin connects to a bar carrying a maximum force of 100 kN. Allowable shear stress is 60 MPa. Find the minimum pin diameter. (Ans. d = 32.6 mm)</div>
+<details><summary>Step-by-step solution</summary><ol class="sol">
+<li>Double shear: $\tau=\dfrac{F}{2A}$. <span class="ms">1</span></li>
+<li>$A=\dfrac{100\,000}{2\times60}=833.3$ mm². <span class="ms">1</span></li>
+<li>$d=\sqrt{4A/\pi}=\sqrt{4(833.3)/\pi}=32.6$ mm. <span class="ms">1</span></li></ol></details>
+<p class="warn">Using single shear ($\tau=F/A$) gives 46.1 mm, which is a common mistake. Count the planes the pin would be cut along.</p></div>
+</section>
+
+<section id="t5-e5">
+<h2>Exercise 5: strains under biaxial stress [4 marks]</h2>
+<div class="ex" id="t5-q5"><div class="exq">A material carries σ<sub>z</sub> = −50 MPa and σ<sub>x</sub> = −10 MPa, with σ<sub>y</sub> = 0, E = 35 GPa and ν = 0.26. Find ε<sub>x</sub>, ε<sub>y</sub>, ε<sub>z</sub>. (Ans. ε<sub>x</sub> = 8.6×10⁻⁵, ε<sub>y</sub> = 4.5×10⁻⁴, ε<sub>z</sub> = −1.35×10⁻³)</div>
+<details><summary>Step-by-step solution</summary><ol class="sol">
+<li>Generalised Hooke: $\varepsilon_x=\frac1E[\sigma_x-\nu(\sigma_y+\sigma_z)]$, and similarly for y and z. <span class="ms">1</span></li>
+<li>$\varepsilon_x=\frac{1}{35\,000}[-10-0.26(0-50)]=\frac{3}{35\,000}=8.57\times10^{-5}$ (elongation). <span class="ms">1</span></li>
+<li>$\varepsilon_y=\frac{1}{35\,000}[0-0.26(-10-50)]=\frac{15.6}{35\,000}=4.46\times10^{-4}$ (elongation). <span class="ms">1</span></li>
+<li>$\varepsilon_z=\frac{1}{35\,000}[-50-0.26(-10)]=\frac{-47.4}{35\,000}=-1.35\times10^{-3}$ (shortening). <span class="ms">1</span></li></ol></details>
+<p class="tip">x is compressed (−10 MPa) yet it stretches, because the Poisson effect from the much larger σ<sub>z</sub> (−50 MPa) wins: 0.26 × 50 = 13 &gt; 10. The answer sheet lists only magnitudes (0.0013); the sign matters.</p></div>
+</section>
+
+<section id="t5-e6">
+<h2>Exercise 6: confined (triaxial) test [6 marks]</h2>
+<div class="ex" id="t5-q6"><div class="exq">A sample 200 mm high with a 100 × 100 mm cross-section is loaded vertically with 80 kN (compression). Lateral strains are prevented (ε<sub>x</sub> = ε<sub>y</sub> = 0). E = 35 GPa, ν = 0.26. Find (i) σ<sub>x</sub>, σ<sub>y</sub>, σ<sub>z</sub> and (ii) the change in height. (Ans. σ<sub>x</sub> = σ<sub>y</sub> = −2.81 MPa, σ<sub>z</sub> = −8 MPa, ΔL = −0.037 mm)</div>
+<details><summary>Step-by-step solution</summary><ol class="sol">
+<li>$\sigma_z=-80\,000/(100\times100)=-8$ MPa. <span class="ms">1</span></li>
+<li>$\varepsilon_x=0$: $\sigma_x-\nu(\sigma_y+\sigma_z)=0$. By symmetry (square section, same confinement) $\sigma_x=\sigma_y=s$. <span class="ms">1</span></li>
+<li>$s=0.26(s-8)$ ⇒ $0.74s=-2.08$ ⇒ $s=-2.81$ MPa, so $\sigma_x=\sigma_y=-2.81$ MPa (the walls push back in compression). <span class="ms">2</span></li>
+<li>$\varepsilon_z=\frac{1}{35\,000}[-8-0.26(-2.81-2.81)]=\frac{-6.54}{35\,000}=-1.87\times10^{-4}$. <span class="ms">1</span></li>
+<li>$\Delta L=\varepsilon_zL=-1.87\times10^{-4}\times200=-0.0374$ mm (contraction 0.037 mm). <span class="ms">1</span></li></ol></details>
+<p class="tip">General result: $\sigma_x=\sigma_y=\frac{\nu}{1-\nu}\sigma_z=0.351\sigma_z$. Confinement makes the sample stiffer: unconfined it would shorten by $8/35\,000\times200=0.046$ mm. The answer sheet rounds this to 0.04 mm.</p></div>
+</section>
+
+<section id="t5-e7">
+<h2>Exercise 7: second moments of area [18 marks]</h2>
+<figure class="dg">
+<svg viewBox="0 0 600 190" role="img" aria-label="Six cross sections: rectangle, right triangle, circle, ring, I-section, L-section">
+<rect width="600" height="190" class="bgp"/>
+<rect x="30" y="40" width="24" height="110" class="fill-k"/><text x="34" y="176" class="d-t">a</text>
+<path d="M110 40 V150 H160 Z" class="fill-o"/><text x="126" y="176" class="d-t">b</text>
+<circle cx="225" cy="95" r="45" class="fill-b"/><text x="220" y="176" class="d-t">c</text>
+<circle cx="325" cy="95" r="45" class="fill-g"/><circle cx="325" cy="95" r="38" class="bgp"/><text x="320" y="176" class="d-t">d</text>
+<path d="M395 45 H465 V63 H434 V127 H465 V145 H395 V127 H426 V63 H395 Z" class="fill-p"/><text x="425" y="176" class="d-t">e</text>
+<path d="M505 35 V150 H555 V141 H514 V35 Z" class="fill-r"/><text x="525" y="176" class="d-t">f</text>
+</svg>
+<figcaption>Table 1 shapes (not to scale). a: h = 50, b = 10; b: h = 30, b = 20; c: r = 35; d: r = 45, t = 5; e: b<sub>f</sub> = 15, h<sub>w</sub> = 20, t<sub>w</sub> = 2, t<sub>f</sub> = 4; f: b = 12, h = 28, t = 2 (mm). All about centroidal axes.</figcaption>
+</figure>
+<div class="ex" id="t5-q7"><div class="exq">Find I<sub>x</sub> and I<sub>y</sub> about the centroidal axes for each section. (Ans. in mm⁴: a 104 166.7 / 4166.7; b 15 000 / 6666.7; c 1 178 588 both; d 1 210 004 both; e 18 773.3 / 2263.3; f 6155.9 / 715.9)</div>
+<details><summary>Step-by-step solution</summary><ol class="sol">
+<li>(a) Rectangle: $I_x=\frac{bh^3}{12}=\frac{10(50)^3}{12}=104\,166.7$; $I_y=\frac{hb^3}{12}=\frac{50(10)^3}{12}=4166.7$. <span class="ms">2</span></li>
+<li>(b) Right triangle (centroidal): $I_x=\frac{bh^3}{36}=\frac{20(30)^3}{36}=15\,000$; $I_y=\frac{hb^3}{36}=\frac{30(20)^3}{36}=6666.7$. <span class="ms">2</span></li>
+<li>(c) Solid circle d = 70: $I_x=I_y=\frac{\pi d^4}{64}=\frac{\pi(70)^4}{64}=1.179\times10^6$. <span class="ms">2</span></li>
+<li>(d) Ring, D = 2r = 90, d = 90 − 2t = 80: $I=\frac{\pi(90^4-80^4)}{64}=1.210\times10^6$ (both axes). <span class="ms">2</span></li>
+<li>(e) I-section, total height $H=h_w+2t_f=28$. Use "outer box minus two side gaps": $I_x=\frac{15(28)^3}{12}-\frac{(15-2)(20)^3}{12}=27\,440-8666.7=18\,773.3$. <span class="ms">2</span></li>
+<li>(e) $I_y$: all three parts are centred on the y-axis, so add directly: $2\cdot\frac{4(15)^3}{12}+\frac{20(2)^3}{12}=2250+13.3=2263.3$. <span class="ms">2</span></li>
+<li>(f) L-section: split into a vertical leg 2 × 28 (A₁ = 56, centroid (1, 14)) and a foot 10 × 2 (A₂ = 20, centroid (7, 1)). $x_c=\frac{56(1)+20(7)}{76}=2.58$, $y_c=\frac{56(14)+20(1)}{76}=10.58$ mm. <span class="ms">2</span></li>
+<li>(f) $I_x=\left[\frac{2(28)^3}{12}+56(3.42)^2\right]+\left[\frac{10(2)^3}{12}+20(9.58)^2\right]=4314.1+1841.8=6155.9$. <span class="ms">2</span></li>
+<li>(f) $I_y=\left[\frac{28(2)^3}{12}+56(1.58)^2\right]+\left[\frac{2(10)^3}{12}+20(4.42)^2\right]=158.3+557.6=715.9$. <span class="ms">2</span></li></ol></details>
+<p class="warn">For (d), r = 45 mm is the outer radius, so D = 90 and d = 80. For (f), the parallel-axis term $Ad^2$ uses the distance from each part's own centroid to the whole section's centroid, never to the bottom edge.</p></div>
+</section>

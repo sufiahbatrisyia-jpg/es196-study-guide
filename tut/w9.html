@@ -1,0 +1,50 @@
+<section id="t9-info">
+<h2>About this tutorial</h2>
+<p>Week 9: buckling with different end conditions about each axis, failure criteria (Tresca and von Mises), and a bending design check (Chapters <a href="#c24">24</a>–<a href="#c26">26</a>).</p>
+<div class="db"><b>Data Book:</b> §7.6 Euler buckling p.127 ($P_{cr}=\pi^2EI/L_E^2$; $L_E=2L$ fixed–free, $L$ pinned–pinned, $0.7L$ fixed–pinned, $0.5L$ fixed–fixed); §5.14 Yield criteria p.91 (Tresca, von Mises); §5.11 p.86 (principal stresses); §7.4 p.125 (torsion); §4.5 p.60 ($\sigma=My/I$).</div>
+</section>
+
+<section id="t9-e1">
+<h2>Question 1: column braced in one direction [6 marks]</h2>
+<figure class="dg">
+<svg viewBox="0 0 440 254" role="img" aria-label="5 m column fixed at base; about x-x free at top (Le=2L), about y-y pinned at top (Le=0.7L)">
+<rect width="440" height="254" class="bgp"/>
+<rect x="40" y="214" width="120" height="10" class="hatch"/><path d="M100 214 V40" class="mem"/><path d="M100 214 Q60 120 40 40" class="dash"/>
+<path d="M100 10 V36" class="d-f" marker-end="url(#ar)"/><text x="106" y="22" class="d-tr">P</text>
+<text x="20" y="236" class="d-ts">x-x: fixed–free, L<tspan baseline-shift="sub">E</tspan> = 2L</text>
+<rect x="250" y="214" width="120" height="10" class="hatch"/><path d="M310 214 V40" class="mem"/><path d="M310 214 Q340 150 318 90 Q305 60 310 40" class="dash"/>
+<use href="#pin" x="310" y="40"/><path d="M310 10 V30" class="d-f" marker-end="url(#ar)"/>
+<text x="230" y="236" class="d-ts">y-y: fixed–pinned, L<tspan baseline-shift="sub">E</tspan> = 0.7L</text>
+<text x="120" y="130" class="d-ts">5 m</text>
+</svg>
+<figcaption>The cables stop the top from moving in one direction only, so each axis has its own end conditions.</figcaption>
+</figure>
+<div class="ex" id="t9-q1"><div class="exq">A 5 m column is fixed at the base. About x-x the top is free; about y-y the top is pinned (braced by cables). E = 140 GPa, I<sub>x</sub> = 51.3×10⁻⁶ m⁴, I<sub>y</sub> = 21.2×10⁻⁶ m⁴. Find the maximum load. (Ans. P<sub>cr</sub> = P<sub>cr,x</sub> = 710 kN)</div>
+<details><summary>Step-by-step solution</summary><ol class="sol">
+<li>x-x, fixed–free: $L_E=2(5)=10$ m. $P_{cr,x}=\dfrac{\pi^2(140\times10^9)(51.3\times10^{-6})}{10^2}=709$ kN. <span class="ms">2</span></li>
+<li>y-y, fixed–pinned: $L_E=0.7(5)=3.5$ m. $P_{cr,y}=\dfrac{\pi^2(140\times10^9)(21.2\times10^{-6})}{3.5^2}=2391$ kN. <span class="ms">2</span></li>
+<li>The column fails at the smaller value: $P_{cr}=709\approx710$ kN, buckling about x-x. <span class="ms">2</span></li></ol></details>
+<p class="warn">Do not just pick the smaller I. Here I<sub>y</sub> is smaller, but the x-x direction has 2.9× the effective length, and $L_E^2$ dominates. Always compute both axes.</p></div>
+</section>
+
+<section id="t9-e2">
+<h2>Question 2: shaft under axial load and torque [8 marks]</h2>
+<div class="ex" id="t9-q2"><div class="exq">A solid shaft with r = 0.5 cm (steel, σ<sub>Y</sub> = 300 MPa) carries 25 kN axial compression and a torque of 4.5 kN·cm. Does it fail by Tresca and by von Mises? (Ans. fails by both)</div>
+<details><summary>Step-by-step solution</summary><ol class="sol">
+<li>$A=\pi(5)^2=78.54$ mm²; $\sigma=-25\,000/78.54=-318.3$ MPa. <span class="ms">1</span></li>
+<li>T = 4.5 kN·cm = 45 N·m = 45 000 N·mm; $\tau=\frac{Tr}{J}=\frac{2T}{\pi r^3}=\frac{2(45\,000)}{\pi(125)}=229.2$ MPa. <span class="ms">1</span></li>
+<li>At the surface point A: σ<sub>x</sub> = −318.3, σ<sub>y</sub> = 0, τ = 229.2. $\sigma_{1,2}=-159.2\pm\sqrt{159.2^2+229.2^2}=-159.2\pm279.0$ ⇒ $\sigma_1=119.9$, $\sigma_2=-438.2$ MPa. <span class="ms">2</span></li>
+<li>Tresca (opposite signs): $|\sigma_1-\sigma_2|=558.1>300$ ⇒ <b>fails</b>. <span class="ms">2</span></li>
+<li>von Mises: $\sigma_1^2-\sigma_1\sigma_2+\sigma_2^2=14\,376+52\,540+192\,019=258\,935>300^2=90\,000$ ⇒ <b>fails</b> (σ<sub>v</sub> = 509 MPa). <span class="ms">2</span></li></ol></details>
+<p class="tip">The axial stress alone (318 MPa) already exceeds σ<sub>Y</sub>, so failure is expected. Adding torque only makes it worse.</p></div>
+</section>
+
+<section id="t9-e3">
+<h2>Question 3: bending design check [5 marks]</h2>
+<div class="ex" id="t9-q3"><div class="exq">The beam of Week 6 Exercise 3 (6 m span, 5 kN/m UDL, I-section depth 340 mm, I = 301.3×10⁻⁶ m⁴) has σ<sub>allow</sub> = 20 MPa and SF = 1. Check it in bending. (Ans. adequate)</div>
+<details><summary>Step-by-step solution</summary><ol class="sol">
+<li>$M_{\max}=\frac{wL^2}{8}=\frac{5(36)}{8}=22.5$ kN·m (midspan). <span class="ms">1</span></li>
+<li>$y_{\max}=170$ mm; $\sigma_{\max}=\frac{22.5\times10^6(170)}{301.3\times10^6}=12.7$ MPa. <span class="ms">2</span></li>
+<li>Design check: $\sigma_{\max}=12.7\le\sigma_{\text{allow}}/SF=20$ MPa ✓, so the beam is adequate (utilisation 0.63). <span class="ms">2</span></li></ol></details>
+<p class="tip">Optional shear check: $V_{\max}=15$ kN; at the NA $Q=250(20)(160)+20(150)(75)=1.025\times10^6$ mm³; $\tau=\frac{15\,000(1.025\times10^6)}{301.3\times10^6(20)}=2.55$ MPa, which is small.</p></div>
+</section>

@@ -1,0 +1,211 @@
+<section id="mk-info">
+<h2>About this paper</h2>
+<p>This is the official ES196 mock: <b>2 hours, Written – Restricted, answer all four questions (4 × 25 marks)</b>. A calculator, graph paper and the Engineering Data Book are allowed. Each solution follows the lecturer's own solution sheet. The mark badges show the official allocation. Every number has been re-checked, and where the official sheet contains a slip it is flagged in a red box.</p>
+<div class="tip"><b>How to use it:</b> sit it under timed conditions first (about 30 min per question). Then open each solution and mark yourself with the badges. Q1 covers frames (Chapters <a href="#c05">5</a>, <a href="#c09">9</a>–<a href="#c11">11</a>), Q2 trusses, deformation and buckling (<a href="#c06">6</a>, <a href="#c07">7</a>, <a href="#c14">14</a>, <a href="#c25">25</a>), Q3 Mohr's circle and shear deformation (<a href="#c13">13</a>, <a href="#c21">21</a>–<a href="#c23">23</a>), and Q4 deflection by integration plus torsion (<a href="#c15">15</a>, <a href="#c17">17</a>, <a href="#c20">20</a>).</div>
+<div class="warn"><b>Exam format:</b> the official rubric says <i>Written – Restricted</i>, sat in the exam hall with the Data Book. Check your timetable on Tabula. If the real paper turns out to be online and open book, the question style stays the same.</div>
+</section>
+
+<section id="mk-q1">
+<h2>Question 1: three-pinned frame AC–CB [25 marks]</h2>
+<figure class="dg">
+<svg viewBox="0 0 420 250" role="img" aria-label="Frame: A pinned at origin, AC inclined at 30 degrees to C 4 m across; CB horizontal 4 m to pin B; 40 kN at 1 m from C; 15 kN/m on the last 2 m">
+<rect width="420" height="250" class="bgp"/>
+<path d="M40 200 L200 108 L360 108" class="mem"/>
+<circle cx="200" cy="108" r="5" class="j"/>
+<use href="#pin" x="40" y="200"/><use href="#pin" x="360" y="108"/>
+<path d="M240 50 V100" class="d-f" marker-end="url(#ar)"/><text x="246" y="60" class="d-tr">40 kN</text>
+<path d="M280 80 H360" class="d-d"/>
+<path d="M290 80 V102 M310 80 V102 M330 80 V102 M350 80 V102" class="d-d" marker-end="url(#ab)"/>
+<text x="300" y="72" class="d-tb">15 kN/m</text>
+<text x="28" y="196" class="d-t">A</text><text x="194" y="98" class="d-t">C</text><text x="370" y="104" class="d-t">B</text>
+<path d="M90 200 A50 50 0 0 0 84 175" class="d-ax"/><text x="96" y="192" class="d-ts">30°</text>
+<path d="M40 232 H200 M200 232 H360" class="d-ax"/><text x="110" y="246" class="d-ts">4 m</text><text x="270" y="246" class="d-ts">4 m</text>
+<path d="M200 128 H240" class="dash"/><text x="208" y="142" class="d-ts">1 m</text>
+<path d="M280 128 H360" class="dash"/><text x="310" y="142" class="d-ts">2 m</text>
+<text x="220" y="200" class="d-to">h = 4 tan30° = 2.31 m</text>
+</svg>
+<figcaption>Figure 1, redrawn. Pins at A, C and B. AC carries no load, so it is a two-force member.</figcaption>
+</figure>
+<div class="ex" id="mk-q1a"><div class="exq">(a) Determine the external reaction forces at A and B. <b>[7]</b></div>
+<details><summary>Step-by-step solution</summary><ol class="sol">
+<li>Geometry: $h=4\tan30°=4/\sqrt3=2.309$ m. Loads: 40 kN at x = 5 m, and the UDL resultant $15(2)=30$ kN at x = 7 m. <span class="ms">1</span></li>
+<li>Global: $\sum F_x$: $x_A+x_B=0$. $\sum F_y$: $y_A+y_B=70$ kN. $\sum M_A$: $8y_B-h\,x_B-40(5)-30(7)=0$. That is 3 equations in 4 unknowns, so use the hinge at C. <span class="ms">2</span></li>
+<li>Member AC (pinned at both ends, unloaded) is a two-force member, so the reaction at A acts along AC: $x_A=y_A/\tan30°=\sqrt3\,y_A$. (The official sheet gets the same result from $\sum M_A=0$ on AC alone: $4y_C-h\,x_C=0$.) <span class="ms">2</span></li>
+<li>Take moments for CB about C: $4y_B-40(1)-30(3)=0$ ⇒ $y_B=32.5$ kN ↑, so $y_A=70-32.5=37.5$ kN ↑. <span class="ms">1</span></li>
+<li>$x_A=\sqrt3(37.5)=\frac{75\sqrt3}{2}=64.95$ kN → and $x_B=-64.95$ kN (←). Check $\sum M_A$: $8(32.5)-2.309(-64.95)-410=260+150-410=0$ ✓. At C: $x_C=64.95$ and $y_C=37.5$ kN (equal and opposite on the two members). <span class="ms">1</span></li></ol></details>
+<p class="warn">The official sheet writes "(4 m)tan(30) = 4/3 m". That is a typo for $4/\sqrt3=2.31$ m. The reactions are not affected, because h cancels when you use the two-force member AC, but use 2.31 m if you take moments with h. The sheet also writes the vertical equilibrium of AC as "y<sub>A</sub> + y<sub>B</sub> = 0"; it should be y<sub>A</sub> + y<sub>C</sub> = 0.</p></div>
+
+<div class="ex" id="mk-q1b"><div class="exq">(b) Give the equations for the internal axial force, shear force and bending moment at any point along AC and CB. <b>[10]</b></div>
+<details><summary>Step-by-step solution</summary><ol class="sol">
+<li>Convention: N tension +; V + when it gives $dM/dx=V$; sagging M +. <b>AC</b> (x along the member from A): resolve the reaction (37.5, 64.95) along and across the member. $N=-37.5\sin30°-64.95\cos30°=-75$ kN (compression). $V=37.5\cos30°-64.95\sin30°=0$, so $M(x)=0$ everywhere (it is a two-force member). <span class="ms">2</span></li>
+<li><b>CB, 0 ≤ x ≤ 1 m</b> (x from C): $N=-64.95$ kN; $V=+37.5$ kN; $M=37.5x$, so M(0) = 0 and M(1) = 37.5 kN·m. <span class="ms">2</span></li>
+<li><b>CB, 1 ≤ x ≤ 2 m</b>: $N=-64.95$ kN; $V=37.5-40=-2.5$ kN; $M=37.5x-40(x-1)$, so M(1) = 37.5 and M(2) = 35 kN·m. <span class="ms">3</span></li>
+<li><b>CB under the UDL</b>, with u measured from B (0 ≤ u ≤ 2 m): $N=-64.95$ kN; $V(u)=15u-32.5$, so V(0) = −32.5 and V(2) = −2.5 kN; $M(u)=32.5u-7.5u^2$, so M(0) = 0 and M(2) = 65 − 30 = 35 kN·m ✓ (matches the previous segment). <span class="ms">3</span></li></ol></details>
+<p class="tip">Max M check: on the UDL, $dM/du=32.5-15u=0$ at u = 2.17 m. That lies outside the loaded 2 m, so the maximum is at the point load: <b>M<sub>max</sub> = 37.5 kN·m</b>.</p></div>
+
+<div class="ex" id="mk-q1c"><div class="exq">(c) Draw the N, V and M diagrams. <b>[8]</b></div>
+<figure class="dg">
+<svg viewBox="0 0 420 290" role="img" aria-label="Shear and moment diagrams on CB: V +37.5 then -2.5 then linear to -32.5; M rises to 37.5 at 1 m, 35 at 2 m, parabola to 0 at B">
+<rect width="420" height="290" class="bgp"/>
+<text x="10" y="18" class="d-tb">V on CB (kN)</text>
+<path d="M60 80 H380" class="d-ax"/>
+<path d="M60 80 V20 H140 V84 H220 L380 132 V80 Z" class="area-p fill-b"/>
+<text x="146" y="34" class="d-tb">+37.5</text><text x="150" y="100" class="d-tr">−2.5</text><text x="330" y="148" class="d-tr">−32.5</text>
+<text x="40" y="84" class="d-t">C</text><text x="386" y="84" class="d-t">B</text>
+<text x="10" y="186" class="d-tp">M on CB (kN·m, + sagging below)</text>
+<path d="M60 200 H380" class="d-ax"/>
+<path d="M60 200 L140 260 L220 256 Q300 252 380 200 Z" class="area-p fill-p"/>
+<text x="120" y="278" class="d-tp">37.5</text><text x="214" y="274" class="d-tp">35</text>
+<text x="40" y="204" class="d-t">C</text><text x="386" y="204" class="d-t">B</text>
+</svg>
+<figcaption>V and M along CB (80 px/m). On AC, V = M = 0. N is constant: −75 kN on AC and −64.95 kN on CB (both compression).</figcaption>
+</figure>
+<details><summary>Marking points</summary><ol class="sol">
+<li>N diagram: AC −75 kN, CB −64.95 kN, both constant and labelled C (compression). <span class="ms">2</span></li>
+<li>V diagram: AC zero; CB +37.5 → jump of 40 → −2.5 → linear (slope −15 kN/m, i.e. dV/dx = −w) to −32.5 at B. The jump at the point load equals the load. <span class="ms">3</span></li>
+<li>M diagram: AC zero; CB linear to 37.5 (peak at the point load), linear to 35, parabola (concave) to 0 at the pin B; zero at both pins. <span class="ms">3</span></li></ol></details></div>
+</section>
+
+<section id="mk-q2">
+<h2>Question 2: pin-jointed truss and buckling of CD [25 marks]</h2>
+<figure class="dg">
+<svg viewBox="0 0 420 200" role="img" aria-label="Truss: top chord A C E G B at 5 m spacing; D and H 3 m below C and G; F 5 m below E; 14 kN at C, 25 kN at G">
+<rect width="420" height="200" class="bgp"/>
+<path d="M40 70 H360 M40 70 L120 118 L200 150 L280 118 L360 70 M120 70 V118 M200 70 V150 M280 70 V118 M120 118 L200 70 L280 118" class="mem"/>
+<g><circle cx="40" cy="70" r="4" class="j"/><circle cx="120" cy="70" r="4" class="j"/><circle cx="200" cy="70" r="4" class="j"/><circle cx="280" cy="70" r="4" class="j"/><circle cx="360" cy="70" r="4" class="j"/><circle cx="120" cy="118" r="4" class="j"/><circle cx="200" cy="150" r="4" class="j"/><circle cx="280" cy="118" r="4" class="j"/></g>
+<use href="#pin" x="40" y="70"/><use href="#roller" x="360" y="70"/>
+<path d="M120 20 V62" class="d-f" marker-end="url(#ar)"/><text x="126" y="30" class="d-tr">14 kN</text>
+<path d="M280 20 V62" class="d-f" marker-end="url(#ar)"/><text x="286" y="30" class="d-tr">25 kN</text>
+<text x="26" y="64" class="d-t">A</text><text x="108" y="62" class="d-t">C</text><text x="194" y="62" class="d-t">E</text><text x="266" y="62" class="d-t">G</text><text x="366" y="64" class="d-t">B</text>
+<text x="104" y="134" class="d-t">D</text><text x="196" y="170" class="d-t">F</text><text x="288" y="134" class="d-t">H</text>
+<path d="M40 186 H360" class="d-ax"/><text x="70" y="198" class="d-ts">5 m</text><text x="150" y="198" class="d-ts">5 m</text><text x="230" y="198" class="d-ts">5 m</text><text x="310" y="198" class="d-ts">5 m</text>
+<text x="128" y="98" class="d-ts">3 m</text><text x="206" y="138" class="d-ts">+2 m</text>
+<path d="M164 40 V180" class="dash"/><text x="150" y="40" class="d-to">cut</text>
+</svg>
+<figcaption>Figure 2, redrawn (16 px/m). m = 13 members, j = 8 joints: m + 3 = 2j, so the truss is statically determinate. The dashed line is the section through CE, DE and DF.</figcaption>
+</figure>
+<div class="ex" id="mk-q2a"><div class="exq">(a) Determine the reactions at A (pin) and B (roller). All members: A = 2500 mm² (50 × 50 square), E = 200 GPa. <b>[3]</b></div>
+<details><summary>Step-by-step solution</summary><ol class="sol">
+<li>$\sum F_x=0$: $x_A=0$ (only vertical loads, and the roller gives only vertical). <span class="ms">1</span></li>
+<li>$\sum M_A=0$ (anticlockwise +): $20y_B-14(5)-25(15)=0$ ⇒ $y_B=445/20=22.25$ kN ↑. <span class="ms">1</span></li>
+<li>$\sum F_y=0$: $y_A=39-22.25=16.75$ kN ↑. <span class="ms">1</span></li></ol></details></div>
+
+<div class="ex" id="mk-q2b"><div class="exq">(b) Find the forces in CE, DE, DF, AC and DA, stating tension or compression. <b>[15]</b></div>
+<details><summary>Step-by-step solution</summary><ol class="sol">
+<li>Tension +, members assumed pulling away from the joint. Lengths: $AD=DE=\sqrt{5^2+3^2}=\sqrt{34}=5.831$ m; $DF=\sqrt{5^2+2^2}=\sqrt{29}=5.385$ m. <span class="ms">1</span></li>
+<li><b>Joint A</b>, vertical: $16.75-F_{AD}\frac{3}{\sqrt{34}}=0$ ⇒ $F_{AD}=\frac{16.75\sqrt{34}}{3}=+32.56$ kN, <b>tension</b>. <span class="ms">3</span></li>
+<li><b>Joint A</b>, horizontal: $F_{AC}+F_{AD}\frac{5}{\sqrt{34}}=0$ ⇒ $F_{AC}=-\frac{16.75(5)}{3}=-27.92$ kN, <b>compression</b>. <span class="ms">2</span></li>
+<li><b>Section</b> through CE, DE and DF; take the left part (A, C, D). $\sum M_D=0$ (DE and DF pass through D): $-16.75(5)-F_{CE}(3)=0$ ⇒ $F_{CE}=-27.92$ kN, <b>compression</b>. (The 14 kN at C has no lever arm about D, because D is directly below C.) <span class="ms">3</span></li>
+<li>$\sum M_E=0$ (CE and DE pass through E): $-16.75(10)+14(5)+F_{DF}\left[5\cdot\tfrac{2}{\sqrt{29}}+3\cdot\tfrac{5}{\sqrt{29}}\right]=0$ ⇒ $\frac{25}{\sqrt{29}}F_{DF}=97.5$ ⇒ $F_{DF}=+21.0$ kN, <b>tension</b>. <span class="ms">3</span></li>
+<li>$\sum F_y=0$: $16.75-14+F_{DE}\frac{3}{\sqrt{34}}-F_{DF}\frac{2}{\sqrt{29}}=0$ ⇒ $2.75+0.5145F_{DE}-7.80=0$ ⇒ $F_{DE}=+9.82$ kN, <b>tension</b>. <span class="ms">3</span></li></ol></details>
+<p class="tip">Check $\sum F_x$ on the section: $-27.92+9.82\frac{5}{\sqrt{34}}+21.0\frac{5}{\sqrt{29}}=-27.92+8.42+19.50=0$ ✓. Also, at joint C, $F_{CE}=F_{AC}$ because CD is vertical and carries no horizontal force. That is a quick sanity check.</p>
+<p class="warn">The member-force pages of the official sheet are figures only, and they did not survive in the text copy. The values above were derived independently and check by three equilibrium equations.</p></div>
+
+<div class="ex" id="mk-q2c"><div class="exq">(c) For member CD, find the critical Euler buckling load and its change in length. <b>[7]</b></div>
+<details><summary>Step-by-step solution</summary><ol class="sol">
+<li>Joint C, vertical: $-14-F_{CD}=0$ ⇒ $F_{CD}=-14$ kN (<b>compression</b>). This is why buckling matters for CD. <span class="ms">1</span></li>
+<li>$I=\frac{bh^3}{12}=\frac{50(50)^3}{12}=5.21\times10^5$ mm⁴; pinned–pinned, so K = 1 and $L_E=L=3000$ mm. <span class="ms">2</span></li>
+<li>$P_{cr}=\frac{\pi^2EI}{(KL)^2}=\frac{\pi^2(200\,000)(5.21\times10^5)}{3000^2}=114\,200$ N $=114$ kN. Since 14 ≪ 114 kN, CD is safe against buckling (factor ≈ 8). <span class="ms">2</span></li>
+<li>$\delta=\frac{NL}{EA}=\frac{-14\,000(3000)}{200\,000(2500)}=-0.084$ mm (shortening). <span class="ms">2</span></li></ol></details>
+<p class="warn">One line of the official sheet prints I = 5.2 × 10⁶ mm⁴. The correct value is 5.2 × 10⁵ mm⁴, which is the value the sheet actually substitutes to get 114 kN.</p></div>
+</section>
+
+<section id="mk-q3">
+<h2>Question 3: Mohr's circle and shear deflection [25 marks]</h2>
+<figure class="dg">
+<svg viewBox="0 0 420 300" role="img" aria-label="Mohr circle: centre 10, radius 28.28; X(30,20) below axis, Y(-10,-20) above; sigma1 38.28, sigma2 -18.28">
+<rect width="420" height="300" class="bgp"/>
+<path d="M30 150 H400" class="d-ax"/><path d="M150 20 V290" class="d-ax"/>
+<text x="392" y="142" class="d-ts">σ</text><text x="156" y="286" class="d-ts">τ (+ down)</text>
+<circle cx="190" cy="150" r="113" fill="none" class="d-d"/>
+<path d="M270 230 L110 70" class="d-m"/>
+<circle cx="270" cy="230" r="4" class="j"/><text x="276" y="246" class="d-tp">X (30, 20)</text>
+<circle cx="110" cy="70" r="4" class="j"/><text x="40" y="62" class="d-tp">Y (−10, −20)</text>
+<circle cx="303" cy="150" r="4" class="j"/><text x="308" y="142" class="d-tg">σ₁ = 38.28</text>
+<circle cx="77" cy="150" r="4" class="j"/><text x="34" y="168" class="d-tg">σ₂ = −18.28</text>
+<circle cx="190" cy="150" r="3" class="j"/><text x="176" y="140" class="d-ts">C(10, 0)</text>
+<text x="200" y="30" class="d-tb">R = τ<tspan baseline-shift="sub">max</tspan> = 28.28</text>
+<path d="M230 150 A40 40 0 0 1 218 178" class="d-f"/><text x="236" y="176" class="d-tr">2θ<tspan baseline-shift="sub">p</tspan>=45°</text>
+</svg>
+<figcaption>Mohr's circle for σ<sub>x</sub> = 30, σ<sub>y</sub> = −10, τ<sub>xy</sub> = 20 MPa (4 px/MPa). Rotating X by 45° anticlockwise on the circle reaches σ₁, so θ<sub>p1</sub> = 22.5° anticlockwise on the element.</figcaption>
+</figure>
+<div class="ex" id="mk-q3a"><div class="exq">(a) Figure 3a: 30 MPa tension in x, 10 MPa compression in y, 20 MPa shear. Draw Mohr's circle and calculate the principal stresses. <b>[9]</b></div>
+<details><summary>Step-by-step solution</summary><ol class="sol">
+<li>Read the signs from the figure: $\sigma_x=+30$, $\sigma_y=-10$, $\tau_{xy}=+20$ MPa. Centre $C=\left(\frac{30-10}{2},0\right)=(10,0)$. <span class="ms">3</span></li>
+<li>$R=\sqrt{\left(\frac{30+10}{2}\right)^2+20^2}=\sqrt{800}=28.28$ MPa. Plot X(30, 20) and Y(−10, −20) (τ positive down) and draw the circle through them, centred at C. <span class="ms">4</span></li>
+<li>$\sigma_1=C+R=38.28$ MPa, $\sigma_2=C-R=-18.28$ MPa. (Also: $\tan2\theta_p=\frac{2(20)}{40}=1$ ⇒ $\theta_{p1}=22.5°$, and $\tau_{\max}=R=28.28$ MPa.) <span class="ms">2</span></li></ol></details></div>
+
+<div class="ex" id="mk-q3b"><div class="exq">(b) Find σ<sub>x′</sub>, σ<sub>y′</sub> and τ<sub>x′y′</sub> when the element is rotated 45° clockwise. <b>[8]</b></div>
+<details><summary>Step-by-step solution</summary><ol class="sol">
+<li>Clockwise ⇒ θ = −45°, 2θ = −90°: cos 2θ = 0, sin 2θ = −1. <span class="ms">2</span></li>
+<li>$\sigma_{x'}=10+20(0)+20(-1)=-10$ MPa. <span class="ms">2</span></li>
+<li>$\sigma_{y'}=10-20(0)-20(-1)=30$ MPa. <span class="ms">2</span></li>
+<li>$\tau_{x'y'}=-20(-1)+20(0)=20$ MPa. Check $\sigma_{x'}+\sigma_{y'}=20=\sigma_x+\sigma_y$ ✓. On the circle, X moves 90° clockwise and lands exactly on Y's old position. <span class="ms">2</span></li></ol></details></div>
+
+<div class="ex" id="mk-q3c"><div class="exq">(c) A short, deep cantilever (200 mm deep, 2 mm thick) carries 10 kN downward at its free end. Taking τ as uniform over the section and G = 25 GPa, find the vertical displacement due to shear of the free end. <b>[8]</b></div>
+<figure class="dg">
+<svg viewBox="0 0 420 170" role="img" aria-label="Shear deformation of a short cantilever: the rectangle becomes a parallelogram, free end drops delta = gamma L">
+<rect width="420" height="170" class="bgp"/>
+<rect x="40" y="20" width="16" height="130" class="hatch"/>
+<rect x="56" y="40" width="240" height="90" class="dash" fill="none"/>
+<path d="M56 40 L296 64 L296 154 L56 130 Z" class="mem2" fill="none"/>
+<path d="M330 10 V36" class="d-f" marker-end="url(#ar)"/><text x="336" y="24" class="d-tr">V = 10 kN</text>
+<path d="M310 40 V64" class="d-m" marker-end="url(#ap)"/><text x="316" y="58" class="d-tp">δ = γL</text>
+<text x="130" y="30" class="d-tb">γ</text>
+<text x="150" y="166" class="d-ts">L (500 mm on the figure)</text>
+</svg>
+<figcaption>Pure shear deformation: each vertical fibre slides down relative to the one before. The tip drop is δ = γL.</figcaption>
+</figure>
+<details><summary>Step-by-step solution</summary><ol class="sol">
+<li>Short, deep beams deflect mainly by shear. For small strains, $\delta=\gamma L$. <span class="ms">3</span></li>
+<li>Equilibrium of the cantilever: V = 10 kN on every section. $A=200(2)=400$ mm², so $\tau=V/A=10\,000/400=25$ MPa. <span class="ms">3</span></li>
+<li>Hooke's law in shear: $\gamma=\tau/G=25/25\,000=0.001$ rad. Then $\delta=\gamma L=0.001(500)=0.5$ mm. <span class="ms">2</span></li></ol></details>
+<p class="warn">Length mismatch in the paper: the text says 50 mm long, but Figure 3b shows 500 mm. The official answer (0.5 mm) uses 500 mm. Its last line prints "5000 mm × 0.001", which is a typo for 500 mm. With L = 50 mm you would get 0.05 mm. In the exam, state which length you used.</p></div>
+</section>
+
+<section id="mk-q4">
+<h2>Question 4: cantilever deflection and stepped shaft in torsion [25 marks]</h2>
+<figure class="dg">
+<svg viewBox="0 0 420 220" role="img" aria-label="Left: cantilever fixed at A, free at B, 4 m, 5 kN/m UDL, point C at 2 m; section 100 by 180. Right: stepped shaft AB d=100 L=200, BC d=50 L=400, 3 kN m at B, 1 kN m at C">
+<rect width="420" height="220" class="bgp"/>
+<rect x="20" y="30" width="10" height="70" class="hatch"/><path d="M30 70 H230" class="mem"/>
+<path d="M30 42 H230" class="d-d"/><path d="M50 42 V64 M90 42 V64 M130 42 V64 M170 42 V64 M210 42 V64" class="d-d" marker-end="url(#ab)"/>
+<text x="100" y="36" class="d-tb">5 kN/m</text><circle cx="130" cy="70" r="3" class="j"/><text x="124" y="88" class="d-t">C</text>
+<text x="8" y="74" class="d-t">A</text><text x="236" y="74" class="d-t">B</text><text x="110" y="104" class="d-ts">4 m (C at 2 m)</text>
+<rect x="270" y="30" width="40" height="72" class="fill-b area-p"/><text x="250" y="118" class="d-ts">100 × 180 mm</text>
+<rect x="20" y="140" width="10" height="70" class="hatch"/>
+<rect x="30" y="150" width="70" height="50" class="fill-b area-p"/><rect x="100" y="163" width="160" height="24" class="fill-o area-p"/>
+<text x="40" y="146" class="d-ts">d=100, 200</text><text x="130" y="158" class="d-ts">d=50, 400</text>
+<text x="96" y="218" class="d-tr">3 kN·m (B)</text><text x="230" y="208" class="d-tr">1 kN·m (C)</text>
+<text x="8" y="180" class="d-t">A</text><text x="266" y="180" class="d-t">C</text>
+</svg>
+<figcaption>Figures 4a and 4b, redrawn. E = 35 GPa, G = 70 GPa. Both torques act in the same direction.</figcaption>
+</figure>
+<div class="ex" id="mk-q4a"><div class="exq">(a) Calculate the second moment of area I of the 100 × 180 mm section. <b>[3]</b></div>
+<details><summary>Step-by-step solution</summary><ol class="sol">
+<li>Bending is about the axis parallel to the 100 mm side, so h = 180 mm: $I=\frac{bh^3}{12}=\frac{100(180)^3}{12}=4.86\times10^7$ mm⁴ $=4.86\times10^{-5}$ m⁴. <span class="ms">3</span></li></ol></details></div>
+
+<div class="ex" id="mk-q4b"><div class="exq">(b) Obtain w(x) for the cantilever (fixed at A, x = 0; free at B, x = 4 m; q = 5 kN/m), stating C₁ to C₄. <b>[8]</b></div>
+<details><summary>Step-by-step solution</summary><ol class="sol">
+<li>$EI\,w''''=-q=-5$. Integrate four times: $EIw'''=-5x+C_1$; $EIw''=-\frac{5x^2}{2}+C_1x+C_2$; $EIw'=-\frac{5x^3}{6}+\frac{C_1x^2}{2}+C_2x+C_3$; $EIw=-\frac{5x^4}{24}+\frac{C_1x^3}{6}+\frac{C_2x^2}{2}+C_3x+C_4$. <span class="ms">2</span></li>
+<li>Four boundary conditions: (a) w(0) = 0 and (b) w′(0) = 0 at the fixed end; (c) V(4) = 0 ⇒ w‴(4) = 0 and (d) M(4) = 0 ⇒ w″(4) = 0 at the free end. <span class="ms">2</span></li>
+<li>(c): $-20+C_1=0$ ⇒ $C_1=20$ kN. (d): $-40+80+C_2=0$ ⇒ $C_2=-40$ kN·m. <span class="ms">2</span></li>
+<li>(b) ⇒ $C_3=0$; (a) ⇒ $C_4=0$. So $w(x)=\frac{1}{EI}\left(-\frac{5x^4}{24}+\frac{10x^3}{3}-20x^2\right)$ (kN, m). <span class="ms">2</span></li></ol></details>
+<p class="tip">Checks: C₁ = 20 kN is the fixed-end shear reaction (qL), and C₂ = −40 kN·m is the hogging fixed-end moment (qL²/2). At the tip, $w(4)=-\frac{160}{EI}=-\frac{qL^4}{8EI}$, which matches the Data Book cantilever case ✓.</p></div>
+
+<div class="ex" id="mk-q4c"><div class="exq">(c) Calculate the vertical deflection at C (x = 2 m). <b>[4]</b></div>
+<details><summary>Step-by-step solution</summary><ol class="sol">
+<li>$EI=35\times10^9(4.86\times10^{-5})=1.701\times10^6$ N·m² $=1701$ kN·m². <span class="ms">1</span></li>
+<li>$EIw(2)=-\frac{5(16)}{24}+\frac{10(8)}{3}-20(4)=-3.333+26.667-80=-56.67$ kN·m³. <span class="ms">2</span></li>
+<li>$w_C=-56.67/1701=-0.0333$ m $=-33.3$ mm (downwards). <span class="ms">1</span></li></ol></details>
+<p class="warn">Units trap: if you work in N and mm, x = 2000 mm and q = 5 N/mm. Mixing kN with mm gives an answer that is wrong by 10³.</p></div>
+
+<div class="ex" id="mk-q4d"><div class="exq">(d) Stepped shaft (Figure 4b): AB d = 100 mm, L = 200 mm; BC d = 50 mm, L = 400 mm; 3 kN·m at B and 1 kN·m at C (same direction); G = 70 GPa. Find the maximum shear stress and the angle of twist at the free end. <b>[10]</b></div>
+<details><summary>Step-by-step solution</summary><ol class="sol">
+<li>$J=\frac{\pi c^4}{2}$: $J_{AB}=\frac{\pi(50)^4}{2}=9.82\times10^6$ mm⁴; $J_{BC}=\frac{\pi(25)^4}{2}=6.14\times10^5$ mm⁴. <span class="ms">2</span></li>
+<li>Internal torque, cutting from the free end: BC carries $T_{BC}=1$ kN·m; AB carries $T_{AB}=1+3=4$ kN·m. <span class="ms">2</span></li>
+<li>$\tau_{AB}=\frac{T c}{J}=\frac{4\times10^6(50)}{9.82\times10^6}=20.4$ MPa. <span class="ms">2</span></li>
+<li>$\tau_{BC}=\frac{1\times10^6(25)}{6.14\times10^5}=40.7$ MPa ⇒ $\tau_{\max}=40.7$ MPa, in the thin portion BC (the smaller torque, but J is 16× smaller). <span class="ms">2</span></li>
+<li>$\phi_{C/A}=\sum\frac{TL}{GJ}=\frac{4\times10^6(200)}{70\,000(9.82\times10^6)}+\frac{1\times10^6(400)}{70\,000(6.14\times10^5)}=0.00116+0.00931=0.0105$ rad (0.60°), in the sense of the applied torques. <span class="ms">2</span></li></ol></details>
+<p class="warn">The official sheet's last line writes $J_{AB}$ (9.81 × 10⁶) in the BC term, but its number (0.0093) uses the correct $J_{BC}$. It gives the total as "−0.01 rad"; to 3 s.f. that is 0.0105 rad. The minus sign there only reflects its chosen torque sign.</p></div>
+</section>

@@ -1,0 +1,186 @@
+<section id="c12-obj">
+<h2>Learning objectives</h2>
+<ul class="obj">
+<li>Explain why we move from internal forces (N, V, M, T) to stresses and how they connect to a material's characteristic strength.</li>
+<li>Resolve the internal resultant on a section into N, V, M and T.</li>
+<li>Calculate direct (normal) stress $\sigma=N/A$ (tension +, compression −).</li>
+<li>Calculate average shear stress $\tau=V/A$, including single shear, double shear and cutting/punching.</li>
+<li>Recognise the four stress formulas of the module: $N/A$, $My/I$, $VQ/(It)$, $Tr/J$.</li>
+</ul>
+</section>
+
+<section id="c12-idea">
+<h2>The big idea</h2>
+<div class="plain">
+<p><b>In plain words.</b> Up to now we treated members as 1D lines that never break. In reality they have a cross-section, and the internal force is spread over that area. <b>Stress</b> is force per unit area: the "intensity" of the internal force. Every material has a maximum stress it can carry (its <b>characteristic strength</b>). So: loads → reactions → internal forces (N-V-M diagrams) → stresses in the section → compare with the strength. That chain is the whole module.</p>
+<p><b>Analogy.</b> Standing on someone's foot in trainers hurts much less than in stiletto heels: same force, smaller area, higher stress.</p>
+</div>
+<p class="bm"><b>BM:</b> Tegasan (stress) = daya dibahagi luas keratan rentas. Tegasan normal σ bertindak serenjang dengan keratan; tegasan ricih τ bertindak selari dengan keratan. Unit: Pa = N/m²; biasanya guna N/mm² = MPa.</p>
+</section>
+
+<section id="c12-assume">
+<h2>Why we need stresses</h2>
+<p>For N-V-M diagrams we assumed members are: straight, one-dimensional, homogeneous and unbreakable. Real components are three-dimensional, have different shapes, may be heterogeneous, and <b>break</b> if the load exceeds a certain value. When a structural element breaks it has reached its maximum structural capacity, its characteristic strength, which is a property of each material. Stresses link the internal forces to that strength.</p>
+<figure class="dg">
+<svg viewBox="0 0 640 150" role="img" aria-label="Flow from loads to stresses">
+<rect width="640" height="150" class="bgp"/>
+<g class="d-t">
+<rect x="10" y="40" width="130" height="70" rx="12" class="fill-o"/><text x="22" y="70">Loads,</text><text x="22" y="92">reactions</text>
+<rect x="170" y="40" width="130" height="70" rx="12" class="fill-b"/><text x="182" y="70">Internal forces</text><text x="182" y="92">N-V-M diagrams</text>
+<rect x="330" y="40" width="130" height="70" rx="12" class="fill-p"/><text x="342" y="70">Stresses in</text><text x="342" y="92">the section</text>
+<rect x="490" y="40" width="140" height="70" rx="12" class="fill-g"/><text x="502" y="70">Compare with</text><text x="502" y="92">strength (safe?)</text></g>
+<path d="M142 75 H166 M302 75 H326 M462 75 H486" class="d-ax" marker-end="url(#ak)"/>
+<text x="20" y="135" class="d-ts">structure (Weeks 1–4)</text><text x="330" y="135" class="d-ts">section (Weeks 5–9)</text>
+</svg>
+<figcaption>Fig 12.1 From the structure to the section (lecture W5-16 slide 9).</figcaption>
+</figure>
+</section>
+
+<section id="c12-res">
+<h2>Internal resultant loadings on a section</h2>
+<p>At a cut, the internal forces are distributed over the area. Their resultant force $F_R$ and resultant moment $M_{R0}$ can each be split into a component perpendicular and a component parallel to the cross-section:</p>
+<div class="tbl"><table>
+<tr><th>Component</th><th>Name</th><th>Produces</th><th>Formula (chapter)</th></tr>
+<tr><td>$F_R$ perpendicular to section</td><td>Axial force N</td><td>Direct stress σ</td><td>$\sigma=N/A$ (12)</td></tr>
+<tr><td>$F_R$ parallel to section</td><td>Shear force V</td><td>Shear stress τ</td><td>$\tau=VQ/(It)$ (19)</td></tr>
+<tr><td>$M_{R0}$ axis in the plane of the section</td><td>Bending moment M</td><td>Direct stress σ</td><td>$\sigma=-My/I$ (16)</td></tr>
+<tr><td>$M_{R0}$ axis perpendicular to section</td><td>Torsional moment T</td><td>Shear stress τ (circular)</td><td>$\tau=Tr/J$ (20)</td></tr>
+</table></div>
+<p><b>Direct stress</b> acts perpendicular to the section (from N and M). <b>Shear stress</b> acts parallel to the section (from V and T).</p>
+<div class="key" data-copy="σ_z = lim ΔF_z/ΔA ; τ_zx = lim ΔF_x/ΔA ; τ_zy = lim ΔF_y/ΔA">$$\sigma_z=\lim_{\Delta A\to0}\frac{\Delta F_z}{\Delta A}\qquad\tau_{zx}=\lim_{\Delta A\to0}\frac{\Delta F_x}{\Delta A}\qquad\tau_{zy}=\lim_{\Delta A\to0}\frac{\Delta F_y}{\Delta A}$$</div>
+<p>Subscript notation: the first index ($z$) is the normal of the face ΔA; the second ($x$ or $y$) is the direction in which the stress acts.</p>
+<figure class="dg">
+<svg viewBox="0 0 600 220" role="img" aria-label="Normal and shear stress on an area element">
+<rect width="600" height="220" class="bgp"/>
+<path d="M150 70 L260 40 L260 150 L150 180 Z" class="fill-b"/>
+<path d="M205 110 L300 110" class="d-f" marker-end="url(#ar)"/><text x="304" y="114" class="d-tr">σ_z (normal)</text>
+<path d="M205 110 L205 60" class="d-m" marker-end="url(#ap)"/><text x="210" y="58" class="d-tp">τ_zy</text>
+<path d="M205 110 L170 125" class="d-m" marker-end="url(#ap)"/><text x="130" y="140" class="d-tp">τ_zx</text>
+<path d="M60 110 H140" class="d-ax" marker-end="url(#ak)"/><text x="60" y="100" class="d-ts">z (axis)</text>
+<g transform="translate(380,40)"><text x="0" y="10" class="d-t">Units</text><text x="0" y="40" class="d-ts">1 Pa = 1 N/m²</text><text x="0" y="62" class="d-ts">1 MPa = 10⁶ Pa = 1 N/mm²</text><text x="0" y="84" class="d-ts">1 GPa = 10⁹ Pa = 10³ N/mm²</text><text x="0" y="116" class="d-ts">tip: N and mm → MPa directly</text></g>
+</svg>
+<figcaption>Fig 12.2 Stress components on a small area ΔA with normal z (lecture slides 22 and 26).</figcaption>
+</figure>
+</section>
+
+<section id="c12-direct">
+<h2>Normal (direct) stress</h2>
+<div class="key" data-copy="σ = P/A ; tension +, compression −">$$\sigma=\frac{P}{A}\quad\text{(tension, +)}\qquad\sigma=-\frac{P}{A}\quad\text{(compression, −)}$$</div>
+<ul>
+<li>Valid for a prismatic bar with the load through the centroid of the section, at sections away from the load application point (there the stress spreads out and becomes uniform: Saint-Venant, slide 14).</li>
+<li><b>Due to M</b> (preview of Ch.16): in positive bending the upper surface is compressed and the lower surface elongated; the neutral axis keeps its length. Flexure formula $\sigma=-\dfrac{My}{I}$, with $y$ from the neutral axis and $I$ the second moment of area ($I=bd^3/12$ for a rectangle).</li>
+<li><b>Combined axial + bending</b> (preview of Ch.18): $\sigma=\dfrac{P}{A}-\dfrac{My}{I}$; an eccentric axial load $P$ at eccentricity $e$ is equivalent to $P$ at the centroid plus a moment $Pe$.</li>
+</ul>
+<div class="db"><b>Data Book:</b> §5.13 Linear elasticity, p.89: $\sigma=F/A$. §4.5 Geometrical properties, p.60: $\sigma=My/I$, section modulus. §4.6 Plane sections, pp.61–62: A, I for standard shapes.</div>
+</section>
+
+<section id="c12-shear">
+<h2>Shear stress</h2>
+<p>A stress acting tangentially to the section is a shear stress. The simplified (average) formula is</p>
+<div class="key" data-copy="τ_avg = V/A">$$\tau_{\text{avg}}=\frac{V}{A}$$</div>
+<p>It is used for pins, bolts, rivets, glued joints and cutting/punching, where the shear acts over a well-defined area:</p>
+<figure class="dg">
+<svg viewBox="0 0 640 230" role="img" aria-label="Single shear, double shear and punching shear areas">
+<rect width="640" height="230" class="bgp"/>
+<g transform="translate(20,20)"><text x="0" y="10" class="d-t">Single shear</text>
+<rect x="10" y="40" width="140" height="18" class="fill-b"/><rect x="50" y="58" width="140" height="18" class="fill-o"/>
+<rect x="88" y="26" width="16" height="64" class="fill-k"/><path d="M80 58 H112" class="d-f dash"/>
+<path d="M10 49 H-10" class="d-f" marker-end="url(#ar)"/><path d="M190 67 H215" class="d-f" marker-end="url(#ar)"/>
+<text x="0" y="120" class="d-ts">1 shear plane: τ = F / A</text><text x="0" y="140" class="d-ts">A = πd²/4</text></g>
+<g transform="translate(250,20)"><text x="0" y="10" class="d-t">Double shear (clevis)</text>
+<rect x="20" y="32" width="120" height="14" class="fill-b"/><rect x="60" y="48" width="130" height="18" class="fill-o"/><rect x="20" y="68" width="120" height="14" class="fill-b"/>
+<rect x="92" y="24" width="16" height="66" class="fill-k"/>
+<path d="M20 57 H0" class="d-f" marker-end="url(#ar)"/><path d="M190 57 H215" class="d-f" marker-end="url(#ar)"/>
+<text x="0" y="120" class="d-ts">2 shear planes: τ = F / (2A)</text><text x="0" y="140" class="d-ts">each plane carries F/2</text></g>
+<g transform="translate(480,20)"><text x="0" y="10" class="d-t">Cutting / punching</text>
+<rect x="10" y="50" width="130" height="16" class="fill-b"/><rect x="55" y="24" width="40" height="26" class="fill-k"/>
+<path d="M55 50 V66 M95 50 V66" class="d-f"/>
+<text x="0" y="100" class="d-ts">A = perimeter × thickness</text><text x="0" y="120" class="d-ts">hole: A = πd·t</text><text x="0" y="140" class="d-ts">straight cut: A = width × t</text><text x="0" y="160" class="d-ts">F = τ_u A to cut</text></g>
+</svg>
+<figcaption>Fig 12.3 Shear areas for the average shear stress formula.</figcaption>
+</figure>
+<p><b>Other shear formulas</b> (later chapters):</p>
+<ul>
+<li>Due to V in a beam: $\tau=\dfrac{VQ}{I_zt}$ ($Q$ first moment of area, $t$ width at the level considered). Ch.19.</li>
+<li>Due to torsion T: $\dfrac{T}{J}=\dfrac{\tau}{r}=\dfrac{G\theta}{L}$, $J=\dfrac{\pi d^4}{32}$ for a solid circular shaft. Ch.20.</li>
+</ul>
+<p><b>Stress → strain (preview, Ch.13):</b> direct stress causes a length change (strain $\varepsilon=\delta/L$); shear stress causes an angle change (shear strain γ). In the linear elastic range they are related by constitutive laws: Hooke's law $\sigma=E\varepsilon$ and $\tau=G\gamma$.</p>
+</section>
+
+<section id="c12-steps">
+<h2>Step-by-step: stress calculations</h2>
+<ol class="steps">
+<li><b>Internal force</b> at the section of interest: N (from equilibrium, truss analysis or the N diagram), V (shear on the joint/pin), etc.</li>
+<li><b>Identify the resisting area</b>: cross-section $A$ for direct stress; shear planes (count them!) or perimeter × thickness for shear.</li>
+<li><b>Convert units</b>: forces in N, lengths in mm → stress in MPa.</li>
+<li><b>Compute</b> $\sigma=N/A$ or $\tau=V/A$, with the sign (+ tension, − compression).</li>
+<li><b>Design form:</b> to size a member, rearrange: $A_{\text{req}}=N/\sigma_{\text{allow}}$, then $d=\sqrt{4A/\pi}$; round up.</li>
+<li><b>Compare</b> with the material strength (or allowable stress = strength / factor of safety) and state "safe" or "not safe".</li>
+</ol>
+</section>
+
+<section id="c12-ex">
+<h2>Worked examples</h2>
+<div class="ex" id="c12-e1"><h4>Example 12.1 (simple): direct stress in a bar</h4>
+<div class="exq">A rectangular steel bar 20 mm × 10 mm carries an axial tensile force of 30 kN. Find the stress. Repeat for a 25 mm diameter round bar under 60 kN compression.</div>
+<details><summary>Step-by-step solution</summary><ol class="sol">
+<li>$A=20\times10=200$ mm². $\sigma=30\,000/200=150$ N/mm² $=150$ MPa (tension, +).</li>
+<li>Round bar: $A=\pi(25)^2/4=490.9$ mm². $\sigma=-60\,000/490.9=-122.2$ MPa (compression).</li></ol></details></div>
+
+<div class="ex" id="c12-e2"><h4>Example 12.2 (exam level): punching a hole</h4>
+<div class="exq">A punch makes a 20 mm diameter hole in a 5 mm steel plate whose ultimate shear stress is 300 MPa. What force is needed? What is the compressive stress in the punch?</div>
+<details><summary>Step-by-step solution</summary><ol class="sol">
+<li>The plate fails in shear on the cylindrical surface around the hole: $A=\pi dt=\pi(20)(5)=314.2$ mm².</li>
+<li>$F=\tau_uA=300\times314.2=94\,250$ N $=94.2$ kN.</li>
+<li>Punch stress: $\sigma=-F/(\pi d^2/4)=-94\,250/314.2=-300$ MPa. (For $d=4t$ the two areas are equal, so the punch stress equals $\tau_u$: a punch cannot make a hole much smaller than about the plate thickness.)</li></ol></details></div>
+
+<div class="ex" id="c12-e3"><h4>Example 12.3 (exam level): pin in double shear</h4>
+<div class="exq">A clevis connects a bar carrying 50 kN with a pin of diameter 16 mm. (a) Find the shear stress in the pin. (b) The allowable shear stress is 80 MPa: what minimum diameter is needed?</div>
+<details><summary>Step-by-step solution</summary><ol class="sol">
+<li>Clevis → two shear planes, each carrying $F/2=25$ kN.</li>
+<li>(a) $A=\pi(16)^2/4=201.1$ mm²; $\tau=25\,000/201.1=124.3$ MPa.</li>
+<li>(b) $A_{\text{req}}=25\,000/80=312.5$ mm² → $d=\sqrt{4(312.5)/\pi}=19.95$ mm → use 20 mm.</li>
+<li>Same method as Week 5 Tutorial Exercise 4 (with 100 kN and 60 MPa).</li></ol></details></div>
+
+<div class="ex" id="c12-e4"><h4>Example 12.4 (university level): from a truss to member stresses</h4>
+<div class="exq">The truss of Example 6.3 is made of members with $A=400$ mm². Allowable stresses: 160 MPa in tension, 100 MPa in compression (lower, to guard against buckling). Check members AB (−51.22 kN), AC (+32.0 kN), DF (−50 kN).</div>
+<details><summary>Step-by-step solution</summary><ol class="sol">
+<li>AB: $\sigma=-51\,220/400=-128.1$ MPa → |128.1| &gt; 100 → <b>not safe</b> in compression.</li>
+<li>AC: $\sigma=32\,000/400=80$ MPa &lt; 160 → safe.</li>
+<li>DF: $\sigma=-125$ MPa → not safe.</li>
+<li>Required area for AB: $51\,220/100=512$ mm²; for DF: 500 mm². Use 520 mm² for both compression members.</li></ol></details></div>
+</section>
+
+<section id="c12-mist">
+<h2>Common mistakes</h2>
+<ul class="mist">
+<li><b>Unit mix:</b> kN with mm² gives kN/mm² (= 1000 MPa). Convert forces to N.</li>
+<li><b>Diameter vs radius</b> in $A=\pi d^2/4=\pi r^2$.</li>
+<li><b>Forgetting the second shear plane</b> in a clevis (double shear).</li>
+<li><b>Using the cross-section area for cutting</b> instead of perimeter × thickness.</li>
+<li><b>Dropping the sign</b> of compressive stress, which matters later for combined stresses and Mohr's circle.</li>
+</ul>
+</section>
+
+<section id="c12-sum">
+<h2>Summary</h2>
+<div class="sum"><ul>
+<li>Stress = internal force per unit area; Pa = N/m²; N/mm² = MPa.</li>
+<li>N and M → direct stress σ; V and T → shear stress τ.</li>
+<li>$\sigma=\pm P/A$; $\tau_{\text{avg}}=V/A$ (count shear planes; punching uses perimeter × thickness).</li>
+<li>Stresses are compared with the material's characteristic strength.</li>
+</ul></div>
+</section>
+
+<section id="c12-pq">
+<h2>Practice questions</h2>
+<div class="pq" id="c12-p1"><span class="lv l1">L1</span> Convert: 250 N/mm² to Pa; 0.2 GPa to MPa.
+<details><summary>Show worked answer</summary>$250\times10^6$ Pa; 200 MPa.</details></div>
+<div class="pq" id="c12-p2"><span class="lv l2">L2</span> A hollow tube (outer diameter 60 mm, inner 50 mm) carries 40 kN compression. Find σ.
+<details><summary>Show worked answer</summary>$A=\pi(60^2-50^2)/4=863.9$ mm²; $\sigma=-46.3$ MPa.</details></div>
+<div class="pq" id="c12-p3"><span class="lv l3">L3</span> A bolt in single shear joins two plates carrying 12 kN. Allowable shear 90 MPa. Minimum diameter?
+<details><summary>Show worked answer</summary>$A=12\,000/90=133.3$ mm² → $d=\sqrt{4(133.3)/\pi}=13.0$ mm → use 14 mm (M14 or next standard size).</details></div>
+<div class="pq" id="c12-p4"><span class="lv l4">L4</span> A steel rod hangs 120 m down a mine shaft and carries a 15 kN cage at the bottom. $\rho=7850$ kg/m³, allowable stress 120 MPa. Find the minimum area (include self-weight).
+<details><summary>Show worked answer</summary>At the top: $\sigma=P/A+\rho gL\le120$ MPa. $\rho gL=7850(9.81)(120)=9.24$ MPa → $P/A\le110.76$ MPa → $A\ge15\,000/110.76=135.4$ mm².</details></div>
+</section>
+<p class="src">Sources: Lecture W5 (16) Stress, slides 4–29; Week 5 Tutorial Exercises 3–4 (shear in cutting and a clevis pin). Krenk &amp; Høgsberg §8.1 (mandatory). Hibbeler, Statics and Mechanics of Materials, Ch.7 (§7.1–7.5), Ch.8 (excluding 8.4), §14.11.</p>

@@ -1,0 +1,158 @@
+<section id="c14-obj">
+<h2>Learning objectives</h2>
+<ul class="obj">
+<li>Calculate the axial deformation of a bar, $\delta=NL/EA$, including bars made of several segments.</li>
+<li>Define Poisson's ratio $\nu=-\varepsilon_{\text{lat}}/\varepsilon_{\text{long}}$ and use it to find lateral strains and changes in diameter.</li>
+<li>Apply the generalised (3D) Hooke's law to find $\varepsilon_x,\varepsilon_y,\varepsilon_z$ from $\sigma_x,\sigma_y,\sigma_z$, and the reverse for restrained (confined) cases.</li>
+</ul>
+</section>
+
+<section id="c14-idea">
+<h2>The big idea</h2>
+<div class="plain">
+<p><b>In plain words.</b> Pull a rubber band and it gets thinner as it gets longer; squash a rubber eraser and it bulges sideways. Every material does this, by a fixed proportion called Poisson's ratio ν. So a stress in one direction causes strain in all three directions. When stresses act in several directions at once, you add up their effects (superposition): that is the 3D Hooke's law.</p>
+</div>
+<p class="bm"><b>BM:</b> Nisbah Poisson ν = − terikan sisi / terikan paksi. Bar yang ditarik memanjang dan mengecil; bar yang dimampat memendek dan mengembang ke tepi. Untuk tegasan 3 arah, jumlahkan kesan setiap tegasan: ε<sub>x</sub> = [σ<sub>x</sub> − ν(σ<sub>y</sub> + σ<sub>z</sub>)]/E.</p>
+</section>
+
+<section id="c14-def">
+<h2>Deformation of axially loaded bars</h2>
+<p>When a force is applied to a body, it changes the body's shape and size (deformation), described by changes in the lengths of line segments and in the angles between them. For a prismatic bar in the elastic range:</p>
+<div class="key" data-copy="δ = NL/(EA) ; δ_total = Σ N_i L_i / (E_i A_i)">$$\delta=\frac{NL}{EA}\qquad\delta_{\text{total}}=\sum_i\frac{N_iL_i}{E_iA_i}$$</div>
+<ul>
+<li>Derived from $\sigma=N/A$, $\varepsilon=\sigma/E$, $\delta=\varepsilon L$.</li>
+<li>For stepped bars or several loads: split the bar where N, A or E changes; find N in each segment (axial force diagram, Ch.8); add the segment deformations with their signs.</li>
+<li>$EA/L$ is the axial stiffness (N/mm).</li>
+</ul>
+</section>
+
+<section id="c14-pois">
+<h2>Poisson's ratio</h2>
+<figure class="dg">
+<svg viewBox="0 0 620 220" role="img" aria-label="Bar in tension contracts laterally; bar in compression expands laterally">
+<rect width="620" height="220" class="bgp"/>
+<g transform="translate(20,20)"><text x="0" y="10" class="d-t">Tension: longer and thinner</text>
+<rect x="40" y="40" width="160" height="60" class="fill-gr"/><rect x="40" y="50" width="200" height="40" class="fill-b"/>
+<path d="M38 70 H8" class="d-f" marker-end="url(#ar)"/><path d="M242 70 H272" class="d-f" marker-end="url(#ar)"/>
+<text x="40" y="130" class="d-ts">ε_long = δ/L &gt; 0</text><text x="40" y="150" class="d-ts">ε_lat = δ'/r &lt; 0</text></g>
+<g transform="translate(330,20)"><text x="0" y="10" class="d-t">Compression: shorter and fatter</text>
+<rect x="40" y="40" width="160" height="60" class="fill-gr"/><rect x="40" y="30" width="130" height="80" class="fill-o"/>
+<path d="M10 70 H36" class="d-f" marker-end="url(#ar)"/><path d="M200 70 H174" class="d-f" marker-end="url(#ar)"/>
+<text x="40" y="140" class="d-ts">ε_long &lt; 0, ε_lat &gt; 0</text></g>
+<text x="20" y="200" class="d-tp">ν = − ε_lat / ε_long   (0 ≤ ν ≤ 0.5)</text>
+</svg>
+<figcaption>Fig 14.1 Poisson effect (lecture W5-18 slides 4–6). Grey = original shape.</figcaption>
+</figure>
+<div class="key" data-copy="ν = -ε_lat/ε_long ; ε_long = δ/L ; ε_lat = δ'/r">$$\nu=-\frac{\varepsilon_{\text{lat}}}{\varepsilon_{\text{long}}}\qquad\varepsilon_{\text{long}}=\frac{\delta}{L}\qquad\varepsilon_{\text{lat}}=\frac{\delta'}{r}$$</div>
+<ul>
+<li>S.D. Poisson: within the elastic range the ratio is constant for a homogeneous, isotropic material. Dimensionless, $0\le\nu\le0.5$.</li>
+<li>Typical: steel ≈ 0.3, concrete ≈ 0.15, cork ≈ 0, rubber ≈ 0.5 (incompressible), auxetic materials &lt; 0 (they get fatter when stretched).</li>
+<li>Change in diameter: $\Delta d=\varepsilon_{\text{lat}}\,d=-\nu\varepsilon_{\text{long}}d$.</li>
+</ul>
+</section>
+
+<section id="c14-3d">
+<h2>Hooke's law in three dimensions</h2>
+<p>A normal stress in one direction produces strain in all three:</p>
+<div class="tbl"><table>
+<tr><th>Given</th><th>$\varepsilon_x$</th><th>$\varepsilon_y$</th><th>$\varepsilon_z$</th></tr>
+<tr><td>$\sigma_x$</td><td>$\sigma_x/E$</td><td>$-\nu\sigma_x/E$</td><td>$-\nu\sigma_x/E$</td></tr>
+<tr><td>$\sigma_y$</td><td>$-\nu\sigma_y/E$</td><td>$\sigma_y/E$</td><td>$-\nu\sigma_y/E$</td></tr>
+<tr><td>$\sigma_z$</td><td>$-\nu\sigma_z/E$</td><td>$-\nu\sigma_z/E$</td><td>$\sigma_z/E$</td></tr>
+</table></div>
+<p>Adding the columns (superposition):</p>
+<div class="key" data-copy="εx = [σx − ν(σy + σz)]/E ; εy = [σy − ν(σx + σz)]/E ; εz = [σz − ν(σx + σy)]/E">$$\varepsilon_x=\frac1E\big[\sigma_x-\nu(\sigma_y+\sigma_z)\big]\quad\varepsilon_y=\frac1E\big[\sigma_y-\nu(\sigma_x+\sigma_z)\big]\quad\varepsilon_z=\frac1E\big[\sigma_z-\nu(\sigma_x+\sigma_y)\big]$$</div>
+<p class="tip">Pattern: the first term is the stress in the same direction; the bracket holds the other two. Shear strains are independent: $\gamma_{xy}=\tau_{xy}/G$. Volumetric strain $\Delta V/V\approx\varepsilon_x+\varepsilon_y+\varepsilon_z$.</p>
+<div class="db"><b>Data Book:</b> §5.13 Linear elasticity, p.89 (ν, G); generalised Hooke's law p.90 (the three equations above, and their inverse for stresses).</div>
+</section>
+
+<section id="c14-steps">
+<h2>Step-by-step: 3D Hooke's law and deformation problems</h2>
+<ol class="steps">
+<li>Write the stresses with signs (tension +, compression −) in MPa; E in MPa (35 GPa = 35 000 MPa).</li>
+<li>If all stresses are known: substitute into the three equations for $\varepsilon_x,\varepsilon_y,\varepsilon_z$.</li>
+<li>If some strains are known (restrained directions, e.g. $\varepsilon_x=\varepsilon_y=0$): write the equations for those directions, solve for the unknown stresses, then compute the remaining strain.</li>
+<li>Deformations: $\delta_i=\varepsilon_iL_i$ in each direction (e.g. change of height, change of diameter).</li>
+<li>State "elongation" (+) or "shortening" (−) for each.</li>
+</ol>
+</section>
+
+<section id="c14-ex">
+<h2>Worked examples</h2>
+<div class="ex" id="c14-e1"><h4>Example 14.1 (lecture W5-18 Example 1): triaxial test on concrete</h4>
+<div class="exq">A cubic concrete element ($E=25$ GPa, $\nu=0.18$) has $\sigma_x=-5$, $\sigma_y=5$, $\sigma_z=-30$ MPa. Find the three strains.</div>
+<details><summary>Step-by-step solution</summary><ol class="sol">
+<li>$\varepsilon_x=\frac1{25\,000}[-5-0.18(5-30)]=\frac{-5+4.5}{25\,000}=-2.0\times10^{-5}$ (−0.002%, shortening).</li>
+<li>$\varepsilon_y=\frac1{25\,000}[5-0.18(-5-30)]=\frac{5+6.3}{25\,000}=4.52\times10^{-4}$ (0.045%, elongation).</li>
+<li>$\varepsilon_z=\frac1{25\,000}[-30-0.18(-5+5)]=-1.2\times10^{-3}$ (−0.12%, shortening).</li>
+<li>Note: although $\sigma_x$ is compressive, $\varepsilon_x$ is very small because the large compression in z pushes the material outwards in x.</li></ol></details></div>
+
+<div class="ex" id="c14-e2"><h4>Example 14.2 (simple): change of length and diameter</h4>
+<div class="exq">A steel bar, $d=20$ mm, $L=1$ m, $E=200$ GPa, $\nu=0.3$, carries 50 kN tension. Find δ and the change in diameter.</div>
+<details><summary>Step-by-step solution</summary><ol class="sol">
+<li>$A=314.2$ mm²; $\sigma=50\,000/314.2=159.2$ MPa.</li>
+<li>$\varepsilon_{\text{long}}=159.2/200\,000=7.96\times10^{-4}$ → $\delta=0.796$ mm.</li>
+<li>$\varepsilon_{\text{lat}}=-0.3(7.96\times10^{-4})=-2.39\times10^{-4}$ → $\Delta d=-2.39\times10^{-4}(20)=-0.0048$ mm (thinner).</li></ol></details></div>
+
+<figure class="dg">
+<svg viewBox="0 0 600 170" role="img" aria-label="Stepped steel and aluminium bar with two loads">
+<rect width="600" height="170" class="bgp"/>
+<path d="M60 30 V130" class="gnd"/><path d="M60 34 l-10 8 M60 50 l-10 8 M60 66 l-10 8 M60 82 l-10 8 M60 98 l-10 8 M60 114 l-10 8" class="hatch"/>
+<rect x="60" y="66" width="250" height="28" class="fill-b"/><rect x="310" y="58" width="200" height="44" class="fill-gr"/>
+<path d="M310 112 V140" class="dash"/>
+<path d="M316 46 H360" class="d-f" marker-end="url(#ar)"/><text x="320" y="40" class="d-tr">30 kN</text>
+<path d="M512 80 H560" class="d-f" marker-end="url(#ar)"/><text x="520" y="72" class="d-tr">20 kN</text>
+<text x="70" y="120" class="d-ts">steel, 400 mm², 1.0 m</text><text x="330" y="130" class="d-ts">aluminium, 600 mm², 0.8 m</text>
+<text x="48" y="150" class="d-t">A</text><text x="304" y="160" class="d-t">B</text><text x="506" y="150" class="d-t">C</text>
+</svg>
+<figcaption>Fig 14.2 Stepped bar for Example 14.3.</figcaption>
+</figure>
+<div class="ex" id="c14-e3"><h4>Example 14.3 (exam level): stepped bar, two materials</h4>
+<div class="exq">Bar fixed at A. AB: steel, $A=400$ mm², $L=1.0$ m, $E=200$ GPa. BC: aluminium, $A=600$ mm², $L=0.8$ m, $E=70$ GPa. Loads (to the right): 30 kN at B, 20 kN at C. Find the stresses and the displacement of C.</div>
+<details><summary>Step-by-step solution</summary><ol class="sol">
+<li>Axial forces (keep the right part): $N_{BC}=20$ kN; $N_{AB}=20+30=50$ kN (both tension).</li>
+<li>Stresses: $\sigma_{AB}=50\,000/400=125$ MPa; $\sigma_{BC}=20\,000/600=33.3$ MPa.</li>
+<li>$\delta_{AB}=\dfrac{50\,000(1000)}{200\,000(400)}=0.625$ mm; $\delta_{BC}=\dfrac{20\,000(800)}{70\,000(600)}=0.381$ mm.</li>
+<li>Displacement of C = $0.625+0.381=1.006$ mm (to the right).</li></ol></details></div>
+
+<div class="ex" id="c14-e4"><h4>Example 14.4 (university level): laterally confined sample</h4>
+<div class="exq">A rock sample ($E=35$ GPa, $\nu=0.26$), 100 × 100 mm square, 200 mm high, is loaded vertically by 100 kN while lateral strains are prevented ($\varepsilon_x=\varepsilon_y=0$). Find $\sigma_x,\sigma_y,\sigma_z$ and the change in height. (Same method as Week 5 Tutorial Exercise 6.)</div>
+<details><summary>Step-by-step solution</summary><ol class="sol">
+<li>$\sigma_z=-100\,000/(100\times100)=-10$ MPa.</li>
+<li>$\varepsilon_x=0$: $\sigma_x-\nu(\sigma_y+\sigma_z)=0$. By symmetry $\sigma_x=\sigma_y$: $\sigma_x(1-\nu)=\nu\sigma_z\Rightarrow\sigma_x=\dfrac{\nu}{1-\nu}\sigma_z=\dfrac{0.26}{0.74}(-10)=-3.51$ MPa $=\sigma_y$.</li>
+<li>$\varepsilon_z=\frac1{35\,000}[-10-0.26(-3.51-3.51)]=\frac{-10+1.83}{35\,000}=-2.34\times10^{-4}$.</li>
+<li>$\Delta h=-2.34\times10^{-4}(200)=-0.047$ mm (shortening). Without confinement it would be $-10/35\,000\times200=-0.057$ mm: confinement stiffens the sample.</li></ol></details></div>
+</section>
+
+<section id="c14-mist">
+<h2>Common mistakes</h2>
+<ul class="mist">
+<li><b>Sign of ν terms:</b> it is $-\nu(\dots)$; a compressive lateral stress makes the bracket negative, so the strain increases.</li>
+<li><b>Forgetting the signs of the stresses</b> inside the bracket.</li>
+<li><b>Using the total load for every segment</b> of a stepped bar: N changes from segment to segment.</li>
+<li><b>Lateral strain on the radius vs diameter:</b> the strain is the same; the change is $\varepsilon_{\text{lat}}\times$ the dimension you want.</li>
+</ul>
+</section>
+
+<section id="c14-sum">
+<h2>Summary</h2>
+<div class="sum"><ul>
+<li>$\delta=NL/EA$; sum over segments.</li>
+<li>$\nu=-\varepsilon_{\text{lat}}/\varepsilon_{\text{long}}$, $0\le\nu\le0.5$.</li>
+<li>$\varepsilon_x=[\sigma_x-\nu(\sigma_y+\sigma_z)]/E$ and cyclic.</li>
+<li>Restrained directions: set ε = 0 and solve for the unknown stresses.</li>
+</ul></div>
+</section>
+
+<section id="c14-pq">
+<h2>Practice questions</h2>
+<div class="pq" id="c14-p1"><span class="lv l1">L1</span> A bar's length strain is $5\times10^{-4}$ and its diameter strain is $-1.6\times10^{-4}$. Find ν.
+<details><summary>Show worked answer</summary>$\nu=1.6/5=0.32$.</details></div>
+<div class="pq" id="c14-p2"><span class="lv l2">L2</span> Week 5 Tutorial Exercise 5 type: $\sigma_z=-50$ MPa, $\sigma_x=-10$ MPa, $\sigma_y=0$, $E=35$ GPa, $\nu=0.26$. Find the strains.
+<details><summary>Show worked answer</summary>$\varepsilon_x=[-10-0.26(-50)]/35\,000=8.6\times10^{-5}$ (elongation); $\varepsilon_y=[0-0.26(-60)]/35\,000=4.46\times10^{-4}$; $\varepsilon_z=[-50-0.26(-10)]/35\,000=-1.354\times10^{-3}$.</details></div>
+<div class="pq" id="c14-p3"><span class="lv l3">L3</span> In Example 14.1, find the volumetric strain of the cube.
+<details><summary>Show worked answer</summary>$\Delta V/V=-2\times10^{-5}+4.52\times10^{-4}-1.2\times10^{-3}=-7.68\times10^{-4}$ (volume decreases). Check: $(1-2\nu)(\sigma_x+\sigma_y+\sigma_z)/E=0.64(-30)/25\,000=-7.68\times10^{-4}$ ✓.</details></div>
+<div class="pq" id="c14-p4"><span class="lv l4">L4</span> A plate is stretched by $\sigma_x$ while restrained in y ($\varepsilon_y=0$) and free in z ($\sigma_z=0$). Show that $\varepsilon_x=(1-\nu^2)\sigma_x/E$.
+<details><summary>Show worked answer</summary>$\varepsilon_y=0\Rightarrow\sigma_y=\nu\sigma_x$. Then $\varepsilon_x=[\sigma_x-\nu(\nu\sigma_x)]/E=(1-\nu^2)\sigma_x/E$. The plate is stiffer by $1/(1-\nu^2)$.</details></div>
+</section>
+<p class="src">Sources: Lecture W5 (18) Deformation of linear elastic materials and Poisson's Ratio, slides 3–16 (Example 1 on slides 13–16); Week 5 Tutorial Exercises 5–6. Krenk &amp; Høgsberg §8.2 (mandatory). Hibbeler §7.8–7.9, Ch.8.</p>

@@ -1,0 +1,225 @@
+<section id="c02-obj">
+<h2>Learning objectives</h2>
+<ul class="obj">
+<li>Define the moment of a force about a point and find its magnitude $M_O=F\,d$.</li>
+<li>Get the <b>sign</b> of a moment right every time (anticlockwise positive) using the lecturer's 4-step trick.</li>
+<li>Use Varignon's principle: split a force into components and add their moments.</li>
+<li>Move forces with the principle of transmissibility and know when you must add a couple.</li>
+<li>Find the moment of a couple, and the 3D moment $\vec M_O=\vec r\times\vec F$ with a determinant.</li>
+</ul>
+</section>
+
+<section id="c02-idea">
+<h2>The big idea</h2>
+<div class="plain">
+<p><b>In plain words.</b> A force on a particle can only push it along. A force on a <b>rigid body</b> can also turn it, unless the force passes straight through the pivot. The turning effect is called the <b>moment</b> (or torque). It is bigger when the force is bigger <i>and</i> when it acts further from the pivot.</p>
+<p><b>Analogy.</b> Opening a door: push near the handle (far from the hinges) and it swings easily; push near the hinges and you strain. Same force, smaller lever arm, smaller moment. Push on the edge towards the hinges (along the door) and nothing turns at all, because the force goes through the pivot.</p>
+</div>
+<p class="bm"><b>BM:</b> Momen = daya × jarak serenjang (perpendicular) dari pangsi ke garis tindakan daya. Lawan jam (anticlockwise) = positif.</p>
+</section>
+
+<section id="c02-terms">
+<h2>Key terms</h2>
+<dl class="def">
+<dt>Moment of a force $M_O$</dt><dd>Tendency of a force to rotate a body about point (or axis) O. Magnitude $F\,d$; direction perpendicular to the plane containing the force and O.</dd>
+<dt>Pivot / centre of rotation O</dt><dd>The point you take moments about. You may choose any point; in equilibrium problems choose one that removes unknowns.</dd>
+<dt>Moment arm $d$</dt><dd>The <b>perpendicular</b> distance from O to the <b>line of action</b> of the force. Not the distance to the point where the arrow is drawn.</dd>
+<dt>Line of action</dt><dd>The infinite line through the force arrow.</dd>
+<dt>Couple</dt><dd>Two equal, opposite, parallel forces a perpendicular distance $d$ apart. Net force zero; pure turning effect $M=F\,d$, the same about every point.</dd>
+<dt>Right-hand rule</dt><dd>Curl the fingers of your right hand in the sense of rotation; the thumb gives the moment vector. Thumb out of the page (towards you) = anticlockwise = positive $z$.</dd>
+<dt>Resultant moment</dt><dd>Algebraic sum of the moments of all forces and couples: $(M_R)_O=\sum M_O+\sum C$.</dd>
+</dl>
+</section>
+
+<section id="c02-def">
+<h2>Moment of a force in a plane</h2>
+<p>To calculate a moment you need three things: (1) the force, with magnitude, direction and point of application; (2) the pivot O; (3) the perpendicular distance between them.</p>
+<div class="key">$$M_O = F\,d \qquad [\text{N·m}]$$ <b>Sign convention used in ES196 (and the Data Book):</b> anticlockwise $(\circlearrowleft)$ = <b>positive</b>; clockwise $(\circlearrowright)$ = negative. $$\left(M_R\right)_O=\sum F\,d = F_1d_1-F_2d_2+F_3d_3+\dots$$</div>
+<figure class="dg">
+<svg viewBox="0 0 560 250" role="img" aria-label="Moment arm is the perpendicular distance to the line of action">
+<rect width="560" height="250" class="bgp"/>
+<circle cx="90" cy="180" r="8" class="j"/><text x="70" y="208" class="d-t">O</text>
+<path d="M150 40 L430 150" class="d-ax dash"/>
+<path d="M300 99 L360 122" class="d-f" marker-end="url(#ar)"/>
+<text x="330" y="100" class="d-tr">F</text>
+<path d="M90 180 L139 55" class="d-d" marker-end="url(#ab)"/>
+<text x="62" y="110" class="d-tb">d (perpendicular)</text>
+<path d="M131 72 l12 5 l-5 12" class="d-ax"/>
+<path d="M90 180 L300 99" class="d-ax dash"/>
+<text x="200" y="168" class="d-ts">r (NOT the arm unless ⟂)</text>
+<text x="380" y="190" class="d-t">line of action</text>
+<path d="M460 60 a30 30 0 1 0 30 30" class="d-m" marker-end="url(#ap)"/><text x="440" y="50" class="d-tp">+ anticlockwise</text>
+</svg>
+<figcaption>Fig 2.1 The moment arm $d$ is measured perpendicular to the line of action, not along $r$.</figcaption>
+</figure>
+
+<h3>Varignon's principle (moment of the components)</h3>
+<p>Resolve $F$ into $F_x$ and $F_y$. The moment of $F$ about O equals the sum of the moments of $F_x$ and $F_y$ about O. For a force applied at point $(x,y)$ relative to O:</p>
+<div class="key">$$M_O = x\,F_y - y\,F_x$$</div>
+<p>This formula gives the sign automatically if you put in signed coordinates and signed components. It is the 2D version of $\vec r\times\vec F$. When a geometric perpendicular distance is awkward to find, <b>always</b> use components.</p>
+<div class="warn"><b>Lecturer's warning:</b> "Be careful and check the DIRECTION OF THE FORCE! It defines the sense of rotation of the moment." A force with a negative value in your calculation does not automatically give a negative moment; the sign depends on where the force sits relative to the pivot.</div>
+</section>
+
+<section id="c02-sign">
+<h2>The 4-step trick for the sign of a moment</h2>
+<ol class="steps">
+<li><b>Identify the centre of rotation</b> O (the point you are taking moments about).</li>
+<li><b>Draw the horizontal and vertical axes through O.</b></li>
+<li><b>Draw the distance vector</b> $\vec d$ from O to the line of action (perpendicular). Slide the force along its line until its tail touches the tip of $\vec d$.</li>
+<li><b>Follow the path</b> O → tip of $\vec d$ → tip of $F$. If that path turns anticlockwise the moment is <b>positive</b>; clockwise is <b>negative</b>.</li>
+</ol>
+<figure class="dg">
+<svg viewBox="0 0 600 260" role="img" aria-label="Sign examples: four positive and four negative arrangements">
+<rect width="600" height="260" class="bgp"/>
+<text x="20" y="24" class="d-tg">POSITIVE (anticlockwise)</text>
+<g transform="translate(20,40)"><circle cx="70" cy="40" r="5" class="j"/><path d="M70 40 H20" class="d-d" marker-end="url(#ab)"/><path d="M20 40 V85" class="d-f" marker-end="url(#ar)"/></g>
+<g transform="translate(150,40)"><circle cx="30" cy="80" r="5" class="j"/><path d="M30 80 V30" class="d-d" marker-end="url(#ab)"/><path d="M30 30 H-15" class="d-f" marker-end="url(#ar)"/></g>
+<g transform="translate(260,40)"><circle cx="20" cy="10" r="5" class="j"/><path d="M20 10 V60" class="d-d" marker-end="url(#ab)"/><path d="M20 60 H65" class="d-f" marker-end="url(#ar)"/></g>
+<g transform="translate(380,40)"><circle cx="10" cy="60" r="5" class="j"/><path d="M10 60 H60" class="d-d" marker-end="url(#ab)"/><path d="M60 60 V15" class="d-f" marker-end="url(#ar)"/></g>
+<text x="20" y="160" class="d-tr">NEGATIVE (clockwise)</text>
+<g transform="translate(20,170)"><circle cx="70" cy="40" r="5" class="j"/><path d="M70 40 H20" class="d-d" marker-end="url(#ab)"/><path d="M20 40 V0" class="d-f" marker-end="url(#ar)"/></g>
+<g transform="translate(150,170)"><circle cx="30" cy="70" r="5" class="j"/><path d="M30 70 V25" class="d-d" marker-end="url(#ab)"/><path d="M30 25 H75" class="d-f" marker-end="url(#ar)"/></g>
+<g transform="translate(260,170)"><circle cx="20" cy="10" r="5" class="j"/><path d="M20 10 V60" class="d-d" marker-end="url(#ab)"/><path d="M20 60 H-25" class="d-f" marker-end="url(#ar)"/></g>
+<g transform="translate(380,170)"><circle cx="10" cy="20" r="5" class="j"/><path d="M10 20 H60" class="d-d" marker-end="url(#ab)"/><path d="M60 20 V65" class="d-f" marker-end="url(#ar)"/></g>
+<text x="470" y="80" class="d-ts">blue = d (from O)</text><text x="470" y="100" class="d-ts">red = F</text><text x="470" y="120" class="d-ts">• = pivot O</text>
+</svg>
+<figcaption>Fig 2.2 Follow O → end of $d$ → end of $F$. Anticlockwise path = positive moment.</figcaption>
+</figure>
+</section>
+
+<section id="c02-move">
+<h2>Moving forces: transmissibility and force–couple systems</h2>
+<ul>
+<li><b>Principle of transmissibility:</b> a force on a rigid body can slide along its own line of action without changing its effect. Nothing needs to be added.</li>
+<li>A <b>couple</b> (pure moment) can be moved anywhere on a rigid body; its effect does not change.</li>
+<li>If you move a force <b>off</b> its line of action by a perpendicular distance $d$, you must add a couple $M=F\,d$ (with the right sign) to keep the system equivalent. This is how we replace a force by a <b>force–couple system</b> at another point.</li>
+</ul>
+<figure class="dg">
+<svg viewBox="0 0 600 170" role="img" aria-label="Moving a force off its line adds a couple">
+<rect width="600" height="170" class="bgp"/>
+<path d="M30 100 H230" class="mem"/><circle cx="50" cy="100" r="6" class="j"/><text x="42" y="130" class="d-t">A</text>
+<path d="M200 40 V96" class="d-f" marker-end="url(#ar)"/><text x="208" y="55" class="d-tr">F</text>
+<path d="M50 145 H200" class="d-d" marker-start="url(#ab)" marker-end="url(#ab)"/><text x="118" y="162" class="d-tb">d</text>
+<text x="265" y="105" class="d-t" font-size="26">≡</text>
+<path d="M320 100 H520" class="mem"/><circle cx="340" cy="100" r="6" class="j"/><text x="332" y="130" class="d-t">A</text>
+<path d="M340 40 V94" class="d-f" marker-end="url(#ar)"/><text x="348" y="55" class="d-tr">F</text>
+<path d="M395 120 a28 28 0 1 0 -18 -40" class="d-m" marker-end="url(#ap)"/><text x="400" y="80" class="d-tp">M = F·d (clockwise here)</text>
+</svg>
+<figcaption>Fig 2.3 A force at distance $d$ from A equals the same force at A plus a couple $F\,d$.</figcaption>
+</figure>
+</section>
+
+<section id="c02-couple">
+<h2>Force couples</h2>
+<p>Two forces of equal magnitude, opposite direction, separated by a perpendicular distance $d$. With position vectors $\vec r_A$ and $\vec r_B$:</p>
+<div class="key">$$\vec M=\vec r_B\times\vec F+\vec r_A\times(-\vec F)=(\vec r_B-\vec r_A)\times\vec F=\vec r\times\vec F \qquad |M|=F\,d$$</div>
+<p>Because $\vec r=\vec r_B-\vec r_A$ does not depend on where O is, a couple has the <b>same moment about every point</b>. In equilibrium equations a couple appears in $\sum M$ but never in $\sum F_x$ or $\sum F_y$.</p>
+</section>
+
+<section id="c02-3d">
+<h2>Moments in space: the cross product</h2>
+<p>In 3D the moment is a vector: $\vec M_O=\vec r\times\vec F$, where $\vec r$ runs from O to any point on the line of action.</p>
+<ul>
+<li><b>Magnitude:</b> $|\vec r\times\vec F|=rF\sin\theta$ ($\theta$ = angle between them, from $\vec r$ to $\vec F$) $=F\,d$.</li>
+<li><b>Direction:</b> perpendicular to the plane of $\vec r$ and $\vec F$, by the right-hand rule.</li>
+<li><b>Not commutative:</b> $\vec A\times\vec B=-\vec B\times\vec A$. Distributive: $\vec A\times(\vec B+\vec D)=\vec A\times\vec B+\vec A\times\vec D$. Scalars factor out.</li>
+</ul>
+<div class="key">$$\vec M_O=\begin{vmatrix}\mathbf i&\mathbf j&\mathbf k\\ r_x&r_y&r_z\\ F_x&F_y&F_z\end{vmatrix}=(r_yF_z-r_zF_y)\,\mathbf i-(r_xF_z-r_zF_x)\,\mathbf j+(r_xF_y-r_yF_x)\,\mathbf k$$</div>
+<p>2×2 determinant: $\begin{vmatrix}a&b\\c&d\end{vmatrix}=ad-bc$. For a 3×3, expand along the top row with signs $+,-,+$ (or use Sarrus' rule). The $\mathbf k$ term is exactly the 2D formula $xF_y-yF_x$.</p>
+<p><b>Resultant moment of a system:</b> $(\vec M_R)_O=\sum(\vec r\times\vec F)$.</p>
+<div class="db"><b>Data Book</b> §1.17 Vectors (p.18): cross product in components and as a determinant. Matrices/determinants are covered in ES193 Engineering Mathematics.</div>
+</section>
+
+<section id="c02-ex">
+<h2>Worked examples (lecturer's examples, slide 15)</h2>
+<div class="ex" id="c02-e1"><h4>Example 2.1 (simple): cantilever bar</h4>
+<div class="exq">A horizontal bar is fixed at O. A vertical force of 100 N acts downwards at its free end, 2 m from O. Find $M_O$.</div>
+<details><summary>Step-by-step solution</summary><ol class="sol">
+<li>Line of action is vertical; perpendicular distance from O is the horizontal 2 m.</li>
+<li>$|M_O|=100\times2=200\ \text{N·m}$.</li>
+<li>Sign: O → right along $d$ → down along $F$: clockwise, so negative.</li>
+<li>$M_O=-200\ \text{N·m}$ (clockwise).</li></ol></details></div>
+
+<div class="ex" id="c02-e2"><h4>Example 2.2 (harder): bent bar, force not at the "obvious" distance</h4>
+<div class="exq">A bar runs 2 m horizontally from O then bends down 0.75 m. A horizontal force of 50 N acts to the left at the lower end. Find $M_O$.</div>
+<details><summary>Step-by-step solution</summary><ol class="sol">
+<li>The force is horizontal, so its line of action is a horizontal line 0.75 m below O. The 2 m horizontal length is <b>parallel</b> to $F$ and does not count.</li>
+<li>$d=0.75\ \text{m}$, $|M_O|=50\times0.75=37.5\ \text{N·m}$.</li>
+<li>Sign: with components, the point is at $(2,-0.75)$ and $F=(-50,0)$: $M_O=xF_y-yF_x=2(0)-(-0.75)(-50)=-37.5\ \text{N·m}$.</li>
+<li>$M_O=-37.5\ \text{N·m}$ (clockwise). Physically: a leftward push below O swings the bar clockwise.</li></ol></details></div>
+
+<div class="ex" id="c02-e3"><h4>Example 2.3 (exam level): "try at home" 1</h4>
+<div class="exq">A bar runs 3 m horizontally from O, then bends down at $45^\circ$ for 1 m. A horizontal force of 60 kN acts to the right at the end. Find $M_O$. (Answer on slide: 42.4 kN·m.)</div>
+<details><summary>Step-by-step solution</summary><ol class="sol">
+<li>End point: $x=3+1\cos45^\circ=3.707\ \text{m}$, $y=-1\sin45^\circ=-0.7071\ \text{m}$.</li>
+<li>Force horizontal → arm is the vertical offset $d=1\sin45^\circ=0.7071\ \text{m}$.</li>
+<li>$M_O=xF_y-yF_x=3.707(0)-(-0.7071)(60)=+42.4\ \text{kN·m}$.</li>
+<li>Anticlockwise (positive): a rightward push below the pivot rotates the bar anticlockwise.</li></ol></details></div>
+
+<div class="ex" id="c02-e4"><h4>Example 2.4 (exam level): "try at home" 2, several forces</h4>
+<div class="exq">A bar runs 4 m horizontally from O, then a 3 m arm slopes down at $30^\circ$ below the horizontal. Loads: 50 N down at 2 m from O; at the tip of the arm, 40 N down and 20 N horizontal to the right; a 60 N force whose line of action passes through O. Find the resultant moment about O. (Slide answer: −334 N·m.)</div>
+<details><summary>Step-by-step solution</summary><ol class="sol">
+<li>Tip coordinates: $x=4+3\cos30^\circ=6.598\ \text{m}$, $y=-3\sin30^\circ=-1.5\ \text{m}$.</li>
+<li>50 N down at $x=2$: $M_1=2(-50)=-100\ \text{N·m}$ (clockwise).</li>
+<li>20 N right at the tip: $M_2=-yF_x=-(-1.5)(20)=+30\ \text{N·m}$ (anticlockwise).</li>
+<li>40 N down at the tip: $M_3=xF_y=6.598(-40)=-263.9\ \text{N·m}$ (clockwise).</li>
+<li>60 N through O: arm $d=0$, $M_4=0$.</li>
+<li>$(M_R)_O=-100+30-263.9+0=-333.9\approx-334\ \text{N·m}$ (clockwise). ✓ matches the slide.</li></ol></details></div>
+
+<div class="ex" id="c02-e5"><h4>Example 2.5 (exam level): 3D moment by determinant</h4>
+<div class="exq">A force $\vec F=(2\mathbf i-3\mathbf j+6\mathbf k)\ \text{kN}$ acts at point A$(1,2,0)$ m. Find its moment about the origin O.</div>
+<details><summary>Step-by-step solution</summary><ol class="sol">
+<li>$\vec r=(1,2,0)$ m, $\vec F=(2,-3,6)$ kN.</li>
+<li>$\mathbf i$: $r_yF_z-r_zF_y=2(6)-0(-3)=12$.</li>
+<li>$\mathbf j$: $-(r_xF_z-r_zF_x)=-(1(6)-0)=-6$.</li>
+<li>$\mathbf k$: $r_xF_y-r_yF_x=1(-3)-2(2)=-7$.</li>
+<li>$\vec M_O=(12\mathbf i-6\mathbf j-7\mathbf k)\ \text{kN·m}$, $|M_O|=\sqrt{144+36+49}=15.13\ \text{kN·m}$.</li>
+<li><b>Check:</b> $\vec M\perp\vec r$: $12(1)-6(2)-7(0)=0$ ✓; $\vec M\perp\vec F$: $12(2)-6(-3)-7(6)=24+18-42=0$ ✓.</li></ol></details></div>
+</section>
+
+<section id="c02-steps">
+<h2>Step-by-step: moment of a force system about a point</h2>
+<ol class="steps">
+<li>Choose O and draw $x$, $y$ axes through it. Write "anticlockwise +" next to your diagram.</li>
+<li>For each force write the coordinates $(x,y)$ of any point on its line of action, relative to O.</li>
+<li>Resolve each force into $F_x$, $F_y$ with signs.</li>
+<li>Moment of each: $M=xF_y-yF_x$ (or $F\,d$ with the 4-step sign trick).</li>
+<li>Add couples with their own sign (anticlockwise +).</li>
+<li>Sum; say "clockwise/anticlockwise" in words; check one term by the other method.</li>
+</ol>
+</section>
+
+<section id="c02-mist">
+<h2>Common mistakes</h2>
+<ul class="mist">
+<li><b>Using the straight-line distance to the point of application.</b> Fix: the arm must be perpendicular to the line of action; if unsure, use $xF_y-yF_x$.</li>
+<li><b>Counting a length parallel to the force.</b> Example 2.2: the 2 m is parallel to the 50 N force and contributes nothing.</li>
+<li><b>Sign of the moment taken from the sign of the force.</b> Fix: the sign comes from the sense of rotation about O.</li>
+<li><b>Forgetting the couple when moving a force.</b> Moving a force sideways needs $M=F\,d$ added.</li>
+<li><b>Cross-product order.</b> $\vec r\times\vec F$, never $\vec F\times\vec r$ (that flips the sign).</li>
+</ul>
+</section>
+
+<section id="c02-sum">
+<h2>Summary</h2>
+<div class="sum"><ul>
+<li>$M_O=F\,d$, $d$ perpendicular to the line of action; anticlockwise positive.</li>
+<li>$M_O=xF_y-yF_x$ handles geometry and sign together.</li>
+<li>Slide a force along its line freely; move it sideways only with a couple $F\,d$.</li>
+<li>Couple: $M=F\,d$, same about every point, no net force.</li>
+<li>3D: $\vec M_O=\vec r\times\vec F$ by determinant; check $\vec M\cdot\vec r=0$.</li>
+</ul></div>
+</section>
+
+<section id="c02-pq">
+<h2>Practice questions</h2>
+<div class="pq" id="c02-p1"><span class="lv l1">L1</span> A 30 kN force acts vertically upwards 4 m to the left of O. Find $M_O$ with sign.
+<details><summary>Show worked answer</summary>Point $(-4,0)$, $F=(0,30)$: $M_O=(-4)(30)-0=-120\ \text{kN·m}$, clockwise. (Up and to the left of O turns clockwise.)</details></div>
+<div class="pq" id="c02-p2"><span class="lv l2">L2</span> A 10 kN force acts at point $(3,2)$ m at $60^\circ$ above the $+x$ axis. Find $M_O$.
+<details><summary>Show worked answer</summary>$F_x=5$, $F_y=8.660$ kN. $M_O=3(8.660)-2(5)=25.98-10=15.98\ \text{kN·m}$ (anticlockwise).</details></div>
+<div class="pq" id="c02-p3"><span class="lv l3">L3</span> Replace an 8 kN downward force acting 2.5 m to the right of A by an equivalent force–couple system at A.
+<details><summary>Show worked answer</summary>Force: 8 kN downward at A. Couple: $M_A=2.5(-8)=-20\ \text{kN·m}$ (clockwise). Check: about any other point both systems give the same moment, e.g. about the original point: original 0; new $-20+(-2.5)(-8)=-20+20=0$ ✓.</details></div>
+<div class="pq" id="c02-p4"><span class="lv l4">L4</span> A beam AB is 6 m long. Loads: 12 kN down at 1.5 m from A, a 9 kN·m anticlockwise couple at 3 m, and 15 kN at $30^\circ$ to the beam (pushing down and to the right) at B. Find the resultant moment about A, and about B.
+<details><summary>Show worked answer</summary>About A: $12$ kN: $1.5(-12)=-18$; couple $+9$; at B $(6,0)$, $F=(15\cos30^\circ,-15\sin30^\circ)=(12.99,-7.5)$: $6(-7.5)=-45$. $M_A=-18+9-45=-54\ \text{kN·m}$ (clockwise). About B: 12 kN at $x=-4.5$: $(-4.5)(-12)=+54$; couple $+9$; B's own force 0. $M_B=+63\ \text{kN·m}$. Check consistency: $M_B=M_A+(\vec r_{BA}\times\vec F_R)$ with $F_{R,y}=-19.5$: $-54+(-6)(-19.5)=-54+117=63$ ✓.</details></div>
+</section>
+<p class="src">Sources: Lecture W1 (02) Moments, slides 3–22 (sign trick slides 9–14; examples slide 15). Krenk &amp; Høgsberg §1.1.2 (mandatory). Hibbeler Ch.3 up to §3.8 (recommended).</p>

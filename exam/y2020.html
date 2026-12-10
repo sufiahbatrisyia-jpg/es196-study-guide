@@ -1,0 +1,236 @@
+<section id="e20-info">
+<h2>About this paper (January 2020)</h2>
+<p>This is the real ES1960 <b>Statics and Structures</b> paper from January 2020: four questions, all compulsory, 25 marks each, <b>2 hours</b>. That is the same length as your exam, so it is the best paper for a timed run. No official mark scheme was released. Every answer was derived independently and checked a second way.</p>
+<div class="tip"><b>Topics:</b> Q1 is a frame with a UDL on the column (Chapter <a href="#c11">11</a>). Q2 is a 60° truss with an inclined load, plus strain (<a href="#c06">6</a>, <a href="#c07">7</a>, <a href="#c13">13</a>). Q3 is a wind-loaded cantilever tower: I, deflection, σ and τ (<a href="#c15">15</a>–<a href="#c17">17</a>, <a href="#c19">19</a>). Q4 covers the I-section I values, Euler buckling and Mohr's circle (<a href="#c15">15</a>, <a href="#c25">25</a>, <a href="#c23">23</a>).</div>
+</section>
+
+<section id="e20-q1">
+<h2>Question 1: frame with UDL on the column [25 marks]</h2>
+<figure class="dg">
+<svg viewBox="0 0 360 270" role="img" aria-label="Frame: pin A at base of 4 m column AC with 5 kN/m horizontal UDL to the right; beam CB 6 m with 20 kN down at D (3 m); roller at B">
+<rect width="360" height="270" class="bgp"/>
+<path d="M60 220 V60 H300" class="mem"/>
+<use href="#pin" x="60" y="220"/><use href="#roller" x="300" y="60"/>
+<path d="M20 64 V216" class="d-d"/>
+<path d="M20 80 H54" class="d-d" marker-end="url(#ab)"/><path d="M20 120 H54" class="d-d" marker-end="url(#ab)"/><path d="M20 160 H54" class="d-d" marker-end="url(#ab)"/><path d="M20 200 H54" class="d-d" marker-end="url(#ab)"/>
+<text x="4" y="30" class="d-tb">5 kN/m</text>
+<path d="M180 14 V54" class="d-f" marker-end="url(#ar)"/><text x="188" y="30" class="d-tr">20 kN</text>
+<path d="M68 76 H300" class="d-ax dash"/><path d="M76 76 V214" class="d-ax dash"/>
+<text x="36" y="214" class="d-t">A</text><text x="48" y="52" class="d-t">C</text><text x="176" y="80" class="d-t">D</text><text x="310" y="54" class="d-t">B</text>
+<text x="96" y="150" class="d-ts">4 m</text><text x="110" y="100" class="d-ts">3 m</text><text x="230" y="100" class="d-ts">3 m</text>
+</svg>
+<figcaption>Figure 1, redrawn (40 px/m). The dashed reference line on the inside marks the "bottom" fibre, so a positive M means tension on the inside.</figcaption>
+</figure>
+<div class="ex" id="e20-q1a"><div class="exq">(i) Determine the reaction forces at A and B. <b>[6]</b></div>
+<details><summary>Step-by-step solution</summary><ol class="sol">
+<li>UDL resultant: $5(4)=20$ kN →, acting at 2 m above A. <span class="ms">1</span></li>
+<li>$\sum F_x$: $x_A+20=0$ ⇒ $x_A=-20$ kN, i.e. <b>20 kN ←</b>. <span class="ms">1</span></li>
+<li>$\sum M_A$ (anticlockwise +): $6y_B-20(3)-20(2)=0$ ⇒ $y_B=\frac{100}{6}=16.67$ kN ↑. (The horizontal 20 kN acts 2 m above A and turns the frame clockwise.) <span class="ms">2</span></li>
+<li>$\sum F_y$: $y_A=20-16.67=3.33$ kN ↑. <span class="ms">1</span></li>
+<li>Check $\sum M_B$ about B(6, 4), anticlockwise +: $y_A$ gives −6(3.333) = −20; $x_A$ (20 kN ← acting 4 m below B) gives −80; the 20 kN at D gives +60; the UDL resultant (20 kN → acting 2 m below B) gives +40. Total = −20 − 80 + 60 + 40 = 0 ✓ <span class="ms">1</span></li></ol></details></div>
+
+<div class="ex" id="e20-q1b"><div class="exq">(ii) Derive the equations for N, V and M along the structure. <b>[10]</b></div>
+<details><summary>Step-by-step solution</summary><ol class="sol">
+<li><b>Column AC</b> (s measured up from A; inside = right side = bottom). Axial: only $y_A$ acts along the member, so $N=-3.33$ kN (compression). <span class="ms">2</span></li>
+<li>Shear across the column: $V(s)=20-5s$ (V(0) = 20 = |x<sub>A</sub>| and V(4) = 0). <span class="ms">2</span></li>
+<li>Moment: $M(s)=20s-2.5s^2$, giving M(0) = 0 and <b>M(4) = 40 kN·m</b> (inside in tension). Check: $dM/ds=V$ ✓. <span class="ms">2</span></li>
+<li><b>Beam CB</b> (x from C). Only vertical forces act on the right part (roller B), so $N=0$ on the whole beam. <span class="ms">1</span></li>
+<li><b>CD, 0 ≤ x ≤ 3</b>: $V=+3.33$ kN, $M=40+3.33x$, giving M(0) = 40 (moment continuity at the rigid corner ✓) and M(3) = 50 kN·m. <span class="ms">2</span></li>
+<li><b>DB, 3 ≤ x ≤ 6</b>: $V=3.33-20=-16.67$ kN, $M=16.67(6-x)$, giving M(3) = 50 ✓ and M(6) = 0. <span class="ms">1</span></li></ol></details>
+<p class="tip">At a rigid corner with no external couple, the moment carries round the corner unchanged: 40 kN·m at the top of the column equals 40 kN·m at the left end of the beam. N and V swap roles there: the column's shear (0 at C) becomes the beam's axial force (0) ✓, and the column's axial force (−3.33) becomes the beam's shear (3.33) ✓.</p></div>
+
+<div class="ex" id="e20-q1c"><div class="exq">(iii) Draw the N, V and M diagrams. <b>[9]</b></div>
+<figure class="dg">
+<svg viewBox="0 0 330 290" role="img" aria-label="V diagram: column 20 at A to 0 at C, beam plus 3.33 then minus 16.67">
+<rect width="330" height="290" class="bgp"/>
+<text x="10" y="20" class="d-tb">V (kN)</text>
+<path d="M60 240 V80 H300" class="d-ax"/>
+<path d="M60 240 L20 240 Q40 160 60 80 Z" class="area-p fill-b"/>
+<path d="M60 80 V73.3 H180 V113.3 H300 V80 Z" class="area-p fill-b"/>
+<text x="4" y="258" class="d-tb">20</text><text x="64" y="66" class="d-tb">+3.33</text><text x="196" y="130" class="d-tr">−16.67</text>
+<text x="44" y="276" class="d-t">A</text><text x="306" y="84" class="d-t">B</text>
+</svg>
+<svg viewBox="340 0 340 290" role="img" aria-label="M diagram: column parabola 0 to 40 inside, beam 40 to 50 at D to 0 at B, drawn on the inside">
+<rect x="340" width="340" height="290" class="bgp"/>
+<text x="350" y="20" class="d-tp">M (kN·m, on the inside / tension side)</text>
+<path d="M400 240 V80 H640" class="d-ax"/>
+<path d="M400 240 L435 200 L460 160 L475 120 L480 80 H400 Z" class="area-p fill-p"/>
+<path d="M400 80 V160 L520 180 L640 80 Z" class="area-p fill-p"/>
+<text x="486" y="74" class="d-tp">40</text><text x="406" y="176" class="d-tp">40</text><text x="510" y="198" class="d-tp">50</text>
+<text x="384" y="276" class="d-t">A</text><text x="646" y="84" class="d-t">B</text>
+</svg>
+<figcaption>V (left) and M (right) drawn on the frame (40 px/m along the members; V 2 px/kN; M 2 px/kN·m). N is −3.33 kN (C) on the column and 0 on the beam.</figcaption>
+</figure>
+<details><summary>Marking points</summary><ol class="sol">
+<li>N: −3.33 kN constant in AC; 0 in CB. <span class="ms">2</span></li>
+<li>V: linear 20 → 0 up the column; +3.33 on CD and −16.67 on DB. <span class="ms">3</span></li>
+<li>M: parabola 0 → 40 on the column (zero slope at C because V(C) = 0); 40 → 50 → 0 on the beam; all on the inside (tension side). <span class="ms">4</span></li></ol></details></div>
+</section>
+
+<section id="e20-q2">
+<h2>Question 2: 60° truss with an inclined load [25 marks]</h2>
+<figure class="dg">
+<svg viewBox="0 0 440 250" role="img" aria-label="Truss: bottom chord A B C D E at 4 m spacing, top joints F G H at 6.93 m; roller at F, pin at H; 30 kN down at A, 50 kN at 45 degrees down-left at D">
+<rect width="440" height="250" class="bgp"/>
+<path d="M40 200 H392 M40 200 L128 47.5 M128 47.5 H304 M128 47.5 V200 M128 200 L216 47.5 M216 47.5 V200 M216 47.5 L304 200 M304 47.5 V200 M304 47.5 L392 200" class="mem"/>
+<circle cx="40" cy="200" r="5" class="j"/><circle cx="128" cy="200" r="5" class="j"/><circle cx="216" cy="200" r="5" class="j"/><circle cx="304" cy="200" r="5" class="j"/><circle cx="392" cy="200" r="5" class="j"/><circle cx="128" cy="47.5" r="5" class="j"/><circle cx="216" cy="47.5" r="5" class="j"/><circle cx="304" cy="47.5" r="5" class="j"/>
+<g transform="translate(128 47.5) rotate(180)"><use href="#roller"/></g><g transform="translate(304 47.5) rotate(180)"><use href="#pin"/></g>
+<path d="M40 208 V244" class="d-f" marker-end="url(#ar)"/><text x="46" y="240" class="d-tr">30 kN</text>
+<path d="M344 160 L308 196" class="d-f" marker-end="url(#ar)"/><text x="300" y="244" class="d-tr">50 kN at 45°</text>
+<text x="26" y="196" class="d-t">A</text><text x="122" y="222" class="d-t">B</text><text x="210" y="222" class="d-t">C</text><text x="290" y="222" class="d-t">D</text><text x="398" y="196" class="d-t">E</text><text x="104" y="44" class="d-t">F</text><text x="222" y="42" class="d-t">G</text><text x="320" y="44" class="d-t">H</text>
+</svg>
+<figcaption>Figure 2, redrawn (22 px/m). The bottom joints are 4 m apart, the top chord is 6.93 m high (= 8 sin60°) and the diagonals are at 60°. F is a roller (vertical reaction), H is a pin. A = 300 mm², E = 210 GPa.</figcaption>
+</figure>
+<div class="ex" id="e20-q2a"><div class="exq">(i) Determine the reaction forces at F and H. <b>[6]</b></div>
+<details><summary>Step-by-step solution</summary><ol class="sol">
+<li>Coordinates (m): A(0, 0), D(12, 0), F(4, 6.93), H(12, 6.93). The 50 kN at D splits into 35.36 ← and 35.36 ↓. <span class="ms">1</span></li>
+<li>$\sum F_x$: $x_H-35.36=0$ ⇒ $x_H=35.36$ kN →. <span class="ms">1</span></li>
+<li>$\sum M_H$ (anticlockwise +). 30 kN ↓ at 12 m left of H: +360. At D, the force (−35.36, −35.36) at r = (0, −6.93) gives $r_xF_y-r_yF_x=0-(−6.93)(−35.36)=-245.0$. $y_F$ at 8 m left: $-8y_F$. So $360-245.0-8y_F=0$ ⇒ $y_F=14.37$ kN ↑. <span class="ms">2</span></li>
+<li>$\sum F_y$: $y_H=30+35.36-14.37=50.98$ kN ↑. <span class="ms">1</span></li>
+<li>Check $\sum M_F$ about F(4, 6.93), anticlockwise +: the 30 kN at A gives (−4)(−30) = +120; the load at D, r = (8, −6.93), gives 8(−35.36) − (−6.93)(−35.36) = −282.8 − 245.0 = −527.8; the reactions at H, r = (8, 0), give 8(50.98) = +407.8 ($x_H$ has no lever arm). Total = 120 − 527.8 + 407.8 = 0 ✓ <span class="ms">1</span></li></ol></details>
+<p class="tip">The neatest moment centre is H: it removes both of H's reactions, and the horizontal part of the D load has a lever arm equal to the truss height, 6.93 m.</p></div>
+
+<div class="ex" id="e20-q2b"><div class="exq">(ii) Find the forces in AB, AF, DG, GH and CD (T or C). <b>[14]</b></div>
+<details><summary>Step-by-step solution (joints A, E, H, D)</summary><ol class="sol">
+<li><b>Joint A</b> (AB →, AF at 60°, load 30 ↓): $\sum F_y$: $AF\sin60°-30=0$ ⇒ <b>AF = +34.64 kN (T)</b>. $\sum F_x$: $AB+AF\cos60°=0$ ⇒ <b>AB = −17.32 kN (C)</b>. <span class="ms">4</span></li>
+<li><b>Joint E</b>: only DE and EH meet here and there is no load ⇒ DE = EH = 0 (zero-force members). <span class="ms">1</span></li>
+<li><b>Joint H</b> (GH ←, HD ↓, EH = 0, reactions 35.36 → and 50.98 ↑): $\sum F_x$: $-GH+35.36=0$ ⇒ <b>GH = +35.36 kN (T)</b>. $\sum F_y$: $-HD+50.98=0$ ⇒ HD = +50.98 kN (T). <span class="ms">3</span></li>
+<li><b>Joint D</b> (CD ←, DG toward G at 120°, HD ↑, DE = 0, load (−35.36, −35.36)): $\sum F_y$: $0.866\,DG+50.98-35.36=0$ ⇒ <b>DG = −18.04 kN (C)</b>. <span class="ms">3</span></li>
+<li>$\sum F_x$ at D: $-CD-0.5\,DG-35.36=0$ ⇒ $CD=9.02-35.36$ ⇒ <b>CD = −26.33 kN (C)</b>. <span class="ms">3</span></li></ol></details>
+<div class="tbl"><table>
+<tr><th>AB</th><th>AF</th><th>DG</th><th>GH</th><th>CD</th><th>HD</th><th>DE, EH, CG</th><th>FG</th><th>FB</th><th>BG</th><th>BC</th></tr>
+<tr><td>−17.32 C</td><td>+34.64 T</td><td>−18.04 C</td><td>+35.36 T</td><td>−26.33 C</td><td>+50.98 T</td><td>0</td><td>+17.32 T</td><td>−15.63 C</td><td>+18.04 T</td><td>−26.34 C</td></tr>
+</table></div>
+<p class="tip">Full check: at joint C, BC = CD (−26.3) and CG = 0, so the joint balances ✓. At joint F: AF pulls with (−17.32, −30), FB = −15.63 pushes up with +15.63, FG gives +17.32 and y<sub>F</sub> = 14.37. So x: −17.32 + 17.32 = 0 and y: −30 + 15.63 + 14.37 = 0 ✓.</p></div>
+
+<div class="ex" id="e20-q2c"><div class="exq">(iii) Calculate the strain in CD (contracting or extending?). <b>[5]</b></div>
+<details><summary>Step-by-step solution</summary><ol class="sol">
+<li>$\sigma_{CD}=\frac{-26\,330}{300}=-87.8$ MPa. <span class="ms">2</span></li>
+<li>$\varepsilon_{CD}=\frac{-87.8}{210\,000}=\mathbf{-4.18\times10^{-4}}$, so the bar is <b>contracting</b> (compression). <span class="ms">2</span></li>
+<li>Shortening: $\delta=\varepsilon L=-4.18\times10^{-4}(4000)=-1.67$ mm. <span class="ms">1</span></li></ol></details></div>
+</section>
+
+<section id="e20-q3">
+<h2>Question 3: wind-loaded tower (cantilever column) [25 marks]</h2>
+<figure class="dg">
+<svg viewBox="0 0 400 240" role="img" aria-label="Cantilever tower fixed at A, height 5 m, horizontal UDL 4 kN/m along it; section 0.2 m along y by 0.12 m">
+<rect width="400" height="240" class="bgp"/>
+<path d="M120 210 V30" class="mem"/>
+<g transform="translate(120 210) rotate(90)"><use href="#fixR"/></g>
+<path d="M70 30 V206" class="d-d"/>
+<path d="M70 50 H114" class="d-d" marker-end="url(#ab)"/><path d="M70 90 H114" class="d-d" marker-end="url(#ab)"/><path d="M70 130 H114" class="d-d" marker-end="url(#ab)"/><path d="M70 170 H114" class="d-d" marker-end="url(#ab)"/>
+<text x="40" y="22" class="d-tb">4 kN/m</text>
+<text x="128" y="36" class="d-t">B</text><text x="128" y="206" class="d-t">A</text><text x="140" y="120" class="d-ts">H = 5 m</text>
+<rect x="240" y="90" width="120" height="72" class="fill-gr" stroke="currentColor"/>
+<path d="M300 126 H380" class="d-ax" marker-end="url(#ak)"/><text x="382" y="120" class="d-ts">y</text>
+<path d="M300 126 V60" class="d-ax" marker-end="url(#ak)"/><text x="304" y="62" class="d-ts">x</text>
+<text x="272" y="182" class="d-ts">h = 0.2 m (along y)</text><text x="316" y="84" class="d-ts">b = 0.12 m</text>
+</svg>
+<figcaption>Figure 3, redrawn. The wind acts in the y direction, so the section bends about the x axis, and the 0.2 m side (h) is the depth.</figcaption>
+</figure>
+<div class="ex" id="e20-q3a"><div class="exq">(i) Calculate I about the x axis (b = 120 mm, h = 200 mm). <b>[3]</b></div>
+<details><summary>Step-by-step solution</summary><ol class="sol">
+<li>Bending is about x with depth h = 200 mm in the load direction: $I_x=\frac{bh^3}{12}=\frac{120(200)^3}{12}=\mathbf{8.0\times10^7}$ mm⁴ $=8.0\times10^{-5}$ m⁴. <span class="ms">3</span></li></ol></details>
+<p class="warn">Do not use $hb^3/12=2.88\times10^7$ mm⁴. That is the weak axis, and the wind does not bend the tower that way. The depth that goes into "cubed" is the dimension <i>in the direction of the load</i>.</p></div>
+
+<div class="ex" id="e20-q3b"><div class="exq">(ii) Calculate the maximum horizontal deflection. <b>[3]</b></div>
+<details><summary>Step-by-step solution</summary><ol class="sol">
+<li>Cantilever with a UDL (Data Book 7.2): $\delta_{max}=\frac{wH^4}{8EI}$, at the free end B. <span class="ms">1</span></li>
+<li>$EI=180\times10^6\ \text{kN/m}^2\times8.0\times10^{-5}\ \text{m}^4=14\,400$ kN·m². <span class="ms">1</span></li>
+<li>$\delta_{max}=\frac{4(5)^4}{8(14\,400)}=\frac{2500}{115\,200}=0.0217$ m = <b>21.7 mm</b> (downwind). <span class="ms">1</span></li></ol></details></div>
+
+<div class="ex" id="e20-q3c"><div class="exq">(iii) Calculate the maximum absolute direct stress and shear stress. <b>[14]</b></div>
+<details><summary>Step-by-step solution</summary><ol class="sol">
+<li>Both V and M are largest at the fixed base A. $V_{max}=wH=4(5)=20$ kN. <span class="ms">2</span></li>
+<li>$M_{max}=\frac{wH^2}{2}=\frac{4(25)}{2}=50$ kN·m $=50\times10^6$ N·mm. <span class="ms">2</span></li>
+<li>Direct stress at the extreme fibres, $y=\pm h/2=\pm100$ mm: $\lvert\sigma\rvert_{max}=\frac{My}{I}=\frac{50\times10^6(100)}{8.0\times10^7}=\mathbf{62.5}$ <b>MPa</b>. <span class="ms">3</span></li>
+<li>Signs: the windward face is in tension (+62.5 MPa) and the leeward face in compression (−62.5 MPa). Check with $Z=bh^2/6=8\times10^5$ mm³: 50×10⁶ / 8×10⁵ = 62.5 ✓ <span class="ms">2</span></li>
+<li>Shear: $\tau(y)=\frac{6V}{bh^3}\left(\frac{h^2}{4}-y^2\right)$ (the standard form of the paper's formula). This is largest at the neutral axis, y = 0. <span class="ms">2</span></li>
+<li>$\tau_{max}=\frac{6V}{bh^3}\cdot\frac{h^2}{4}=\frac{3V}{2bh}=\frac{1.5(20\,000)}{120(200)}=\mathbf{1.25}$ <b>MPa</b>. <span class="ms">3</span></li></ol></details>
+<p class="warn">On the printed paper the exponent in the shear formula is hard to read. If it looks like $\frac{6V}{bh}(\ldots)$, check the units: they don't work. The correct form is $\frac{6V}{bh^3}\left(\frac{h^2}{4}-y^2\right)$, which gives the familiar $\tau_{max}=1.5V/A$. Quote 1.5V/A as your check.</p></div>
+
+<div class="ex" id="e20-q3d"><div class="exq">(iv) Draw the distribution of the direct and shear stresses across h. <b>[5]</b></div>
+<figure class="dg">
+<svg viewBox="0 0 460 240" role="img" aria-label="Left: linear direct stress from minus 62.5 to plus 62.5 across h, zero at the neutral axis. Right: parabolic shear stress zero at faces, 1.25 MPa at neutral axis">
+<rect width="460" height="240" class="bgp"/>
+<path d="M110 30 V210" class="d-ax"/><path d="M20 120 H220" class="d-ax dash"/>
+<path d="M110 40 L35 40 L185 200 L110 200 Z" class="area-p fill-b"/>
+<path d="M35 40 L185 200" class="d-m"/>
+<text x="10" y="34" class="d-tb">−62.5 (leeward)</text><text x="150" y="222" class="d-tr">+62.5 (windward)</text>
+<text x="30" y="114" class="d-ts">NA: σ = 0</text><text x="116" y="24" class="d-ts">σ (MPa)</text>
+<path d="M300 30 V210" class="d-ax"/><path d="M260 120 H440" class="d-ax dash"/>
+<path d="M300 40 Q450 120 300 200 Z" class="area-p fill-o"/>
+<text x="380" y="114" class="d-to">1.25</text><text x="306" y="24" class="d-ts">τ (MPa)</text>
+<text x="230" y="44" class="d-ts">y = +h/2</text><text x="230" y="204" class="d-ts">y = −h/2</text>
+</svg>
+<figcaption>Direct stress varies linearly with y (zero at the neutral axis, ±62.5 MPa at the faces). Shear stress is parabolic (zero at the faces, 1.25 MPa at the neutral axis). Both are drawn for the base section A.</figcaption>
+</figure>
+<details><summary>Marking points</summary><ol class="sol">
+<li>σ: straight line through zero at the NA, with tension and compression on opposite faces and ±62.5 labelled. <span class="ms">2</span></li>
+<li>τ: parabola, zero at y = ±h/2, maximum 1.25 MPa at y = 0. <span class="ms">2</span></li>
+<li>Note that σ<sub>max</sub> occurs where τ = 0, and the reverse. Here σ is 50 times larger than τ, so for a slender member bending governs. <span class="ms">1</span></li></ol></details></div>
+</section>
+
+<section id="e20-q4">
+<h2>Question 4: I-section column (Euler buckling) and Mohr's circle [25 marks]</h2>
+<figure class="dg">
+<svg viewBox="0 0 260 240" role="img" aria-label="I-section: flanges 100 by 20 mm, web 40 thick by 140 clear, overall depth 180 mm">
+<rect width="260" height="240" class="bgp"/>
+<path d="M60 30 H160 V50 H130 V190 H160 V210 H60 V190 H90 V50 H60 Z" class="fill-gr" stroke="currentColor"/>
+<path d="M20 120 H240" class="d-ax dash"/><path d="M110 14 V226" class="d-ax dash"/>
+<text x="232" y="114" class="d-ts">x</text><text x="116" y="18" class="d-ts">z</text>
+<text x="168" y="44" class="d-ts">100 × 20</text><text x="136" y="150" class="d-ts">web 40</text><text x="8" y="80" class="d-ts">140 clear</text><text x="166" y="206" class="d-ts">180 deep</text>
+</svg>
+<figcaption>Figure 4(b), redrawn (1 px/mm). The flange thickness is (180 − 140)/2 = 20 mm. The column is pinned–pinned, L = 12 m, E = 90 GPa.</figcaption>
+</figure>
+<div class="ex" id="e20-q4a"><div class="exq">(i) Determine the second moments of area about the two neutral axes (parallel to x and z). <b>[12]</b></div>
+<details><summary>Step-by-step solution</summary><ol class="sol">
+<li>The section is doubly symmetric, so the centroid sits at mid-depth and mid-width. Parts: two flanges 100 × 20 (centres ±80 mm from x) and a web 40 × 140. <span class="ms">2</span></li>
+<li><b>About x</b> (horizontal axis), by "box minus voids": $I_x=\frac{100(180)^3}{12}-\frac{60(140)^3}{12}=48.60\times10^6-13.72\times10^6$ <span class="ms">2</span></li>
+<li>$I_x=\mathbf{3.488\times10^7}$ mm⁴. Check by parallel axes: flanges $2[\frac{100(20)^3}{12}+2000(80)^2]=25.73\times10^6$, web $\frac{40(140)^3}{12}=9.147\times10^6$, sum = 34.88×10⁶ ✓ <span class="ms">3</span></li>
+<li><b>About z</b> (vertical axis): every part is centred on z, so no parallel-axis terms. Flanges $2\cdot\frac{20(100)^3}{12}=3.333\times10^6$; web $\frac{140(40)^3}{12}=0.747\times10^6$. <span class="ms">3</span></li>
+<li>$I_z=\mathbf{4.08\times10^6}$ mm⁴, the weak axis ($I_x/I_z\approx8.5$). <span class="ms">2</span></li></ol></details></div>
+
+<div class="ex" id="e20-q4b"><div class="exq">(ii) Determine the elastic critical Euler load. <b>[5]</b></div>
+<details><summary>Step-by-step solution</summary><ol class="sol">
+<li>Pinned–pinned: $L_e=L=12$ m $=12\,000$ mm. Buckling happens about the <b>weak axis</b>, so use $I_{min}=I_z$. <span class="ms">2</span></li>
+<li>$P_{cr}=\frac{\pi^2EI_{min}}{L_e^2}=\frac{\pi^2(90\,000)(4.08\times10^6)}{12\,000^2}=\frac{3.624\times10^{12}}{1.44\times10^8}=25\,170$ N <span class="ms">2</span></li>
+<li>$P_{cr}=\mathbf{25.2}$ <b>kN</b>. (About x it would be 215 kN, but the column fails first about z.) <span class="ms">1</span></li></ol></details></div>
+
+<div class="ex" id="e20-q4c"><div class="exq">(iii) Bolt stress state (Figure 4c): σ<sub>x</sub> = 0, σ<sub>y</sub> = 18 MPa (tension), τ<sub>xy</sub> = 45 MPa. Find σ₁, σ₂ and the principal orientation. <b>[8]</b></div>
+<figure class="dg">
+<svg viewBox="0 0 440 300" role="img" aria-label="Mohr circle centre 9 radius 45.89: X(0,45) below, Y(18,-45) above, sigma1 54.89, sigma2 -36.89">
+<rect width="440" height="300" class="bgp"/>
+<path d="M20 150 H430" class="d-ax"/><path d="M200 14 V290" class="d-ax"/>
+<text x="420" y="142" class="d-ts">σ</text><text x="206" y="286" class="d-ts">τ (+ down)</text>
+<circle cx="222.5" cy="150" r="114.7" fill="none" class="d-d"/>
+<path d="M200 262.5 L245 37.5" class="d-m"/>
+<circle cx="200" cy="262.5" r="4" class="j"/><text x="110" y="284" class="d-tp">X (0, 45)</text>
+<circle cx="245" cy="37.5" r="4" class="j"/><text x="252" y="32" class="d-tp">Y (18, −45)</text>
+<circle cx="337.2" cy="150" r="4" class="j"/><text x="318" y="126" class="d-tg">σ₁ = 54.89</text>
+<circle cx="107.8" cy="150" r="4" class="j"/><text x="22" y="170" class="d-tg">σ₂ = −36.89</text>
+<circle cx="222.5" cy="150" r="3" class="j"/><text x="228" y="168" class="d-ts">C(9, 0)</text>
+<text x="330" y="230" class="d-tb">R = 45.89</text>
+</svg>
+<figcaption>Mohr's circle (2.5 px/MPa). Shear arrows: up on the right face, right on the top face, so τ<sub>xy</sub> = +45 and X plots below the axis.</figcaption>
+</figure>
+<details><summary>Step-by-step solution</summary><ol class="sol">
+<li>Read the figure: no arrow on the x faces ⇒ σ<sub>x</sub> = 0; outward arrows on the y faces ⇒ σ<sub>y</sub> = +18 MPa; shear up on the +x face ⇒ τ<sub>xy</sub> = +45 MPa. <span class="ms">1</span></li>
+<li>$C=\frac{0+18}{2}=9$ MPa; $R=\sqrt{(-9)^2+45^2}=\sqrt{2106}=45.89$ MPa. <span class="ms">2</span></li>
+<li>$\sigma_1=9+45.89=\mathbf{54.89}$ MPa and $\sigma_2=9-45.89=\mathbf{-36.89}$ MPa. <span class="ms">2</span></li>
+<li>$\tan2\theta_p=\frac{2(45)}{0-18}=-5$ ⇒ $2\theta_p=-78.69°$, so $\theta_p=-39.35°$. Test: $\sigma=9-9\cos(78.69°)+45\sin(-78.69°)=9-1.76-44.13=-36.89$ ⇒ σ₂. <span class="ms">2</span></li>
+<li><b>θ<sub>p2</sub> = 39.35° clockwise</b> gives σ₂ = −36.89 MPa. <b>θ<sub>p1</sub> = 50.65° anticlockwise</b> gives σ₁ = 54.89 MPa. τ<sub>max</sub> = R = 45.89 MPa. <span class="ms">1</span></li></ol></details>
+<figure class="dg">
+<svg viewBox="0 0 300 220" role="img" aria-label="Element rotated 39.35 degrees clockwise: compression 36.89 on x prime faces, tension 54.89 on y prime faces">
+<rect width="300" height="220" class="bgp"/>
+<path d="M150 110 H270" class="d-ax dash"/>
+<g transform="translate(150 110) rotate(39.35)">
+<rect x="-30" y="-30" width="60" height="60" class="fill-gr" stroke="currentColor"/>
+<path d="M72 0 H34" class="d-d" marker-end="url(#ab)"/><path d="M-72 0 H-34" class="d-d" marker-end="url(#ab)"/>
+<path d="M0 -32 V-70" class="d-f" marker-end="url(#ar)"/><path d="M0 32 V70" class="d-f" marker-end="url(#ar)"/>
+</g>
+<text x="200" y="190" class="d-tb">σ₂ = −36.89</text><text x="196" y="40" class="d-tr">σ₁ = 54.89</text><text x="230" y="130" class="d-ts">39.35° ↻</text>
+</svg>
+<figcaption>Principal element: x′ is turned 39.35° clockwise from x. Compression σ₂ acts on the x′ faces and tension σ₁ on the y′ faces.</figcaption>
+</figure></div>
+</section>

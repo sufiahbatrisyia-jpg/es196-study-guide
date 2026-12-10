@@ -1,0 +1,154 @@
+<section id="c25-obj">
+<h2>Learning objectives</h2>
+<ul class="obj">
+<li>Explain buckling as an instability: lateral deflection under compression, not crushing.</li>
+<li>Define the critical load $P_{cr}$ and state the assumptions of the ideal column.</li>
+<li>Derive Euler's load for a pin-ended column from $EIv''=M$.</li>
+<li>Use the effective length $L_e=KL$ for different end supports, and check buckling about both axes (use the smaller $P_{cr}$).</li>
+<li>Use the Euler stress and slenderness ratio, and know when Euler applies.</li>
+</ul>
+</section>
+
+<section id="c25-idea">
+<h2>The big idea</h2>
+<div class="plain">
+<p><b>In plain words.</b> Push on the ends of a plastic ruler. At first it just shortens a tiny bit. Then, at a certain load, it suddenly bows sideways: it has <b>buckled</b>. The material has not crushed; the ruler simply found it easier to bend than to shorten. That load is the critical load. It depends on how stiff the member is in bending (EI) and on how long it is (L²), <b>not</b> on the material's strength.</p>
+</div>
+<p class="bm"><b>BM:</b> Lengkokan (buckling) = ketidakstabilan. P<sub>cr</sub> = π²EI/(KL)². Guna I yang <b>paling kecil</b> (paksi paling lemah) dan K mengikut jenis sokongan. Kekuatan bahan (Y) tidak masuk dalam formula Euler.</p>
+<p>Real examples from the lecture: Le Corbusier's Dom-ino house with very slender <i>pilotis</i>; columns in earthquakes where vertical seismic action adds inertial compression and the column deflects laterally; buckled steel and reinforced concrete columns (the bars buckle outwards when the cover spalls).</p>
+</section>
+
+<section id="c25-def">
+<h2>Critical load and the ideal column</h2>
+<p>Long, slender members in compression may buckle. The <b>critical load</b> $P_{cr}$ is the largest axial load the column can carry on the verge of buckling. Below it, a small lateral push F is resisted and the column straightens when F is removed; at $P_{cr}$ the column stays in the deflected position (neutral equilibrium); above it, the lateral deflection keeps growing.</p>
+<p><b>Ideal column assumptions:</b> perfectly straight; load through the centroid (no eccentricity); homogeneous, isotropic, linear-elastic; buckles in one plane.</p>
+<h3>Derivation (pin–pin)</h3>
+<figure class="dg">
+<svg viewBox="0 0 600 260" role="img" aria-label="Pin ended column buckled shape and free body">
+<rect width="600" height="260" class="bgp"/>
+<path d="M120 30 V230" class="dash"/>
+<path d="M120 30 Q190 130 120 230" class="mem"/>
+<use href="#pin" x="120" y="230"/>
+<path d="M120 0 V26" class="d-f" marker-end="url(#ar)"/><text x="128" y="16" class="d-tr">P</text>
+<path d="M120 130 H153" class="d-d" marker-end="url(#ab)"/><text x="160" y="134" class="d-tb">v(x)</text>
+<path d="M60 230 V40" class="d-ax" marker-end="url(#ak)"/><text x="50" y="40" class="d-ts">x</text>
+<path d="M360 40 V200" class="dash"/>
+<path d="M360 200 Q400 140 395 110" class="mem"/>
+<path d="M360 250 V204" class="d-r" marker-end="url(#ag)"/><text x="368" y="246" class="d-tg">P</text>
+<path d="M395 80 V106" class="d-f" marker-end="url(#ar)"/><text x="402" y="92" class="d-tr">P</text>
+<path d="M420 100 A16 16 0 1 1 420 124" class="d-m" marker-end="url(#ap)"/><text x="440" y="116" class="d-tp">M = −P v</text>
+<text x="300" y="30" class="d-ts">cut at x: ΣM = 0 ⇒ M + P v = 0</text>
+</svg>
+<figcaption>Fig 25.1 Pin-ended column at the critical load and a free body of its lower part.</figcaption>
+</figure>
+<p>Equilibrium of the lower part: $M+Pv=0$ so $M=-Pv$. With $EI\,v''=M$:</p>
+<div class="key" data-copy="EI v'' = −P v ⇒ v'' + (P/EI) v = 0 ; v = C1 sin(√(P/EI) x) + C2 cos(√(P/EI) x)">$$EI\frac{d^2v}{dx^2}=-Pv\ \Rightarrow\ \frac{d^2v}{dx^2}+\frac{P}{EI}v=0\ \Rightarrow\ v=C_1\sin\!\left(\sqrt{\tfrac{P}{EI}}\,x\right)+C_2\cos\!\left(\sqrt{\tfrac{P}{EI}}\,x\right)$$</div>
+<ol>
+<li>$v(0)=0$ ⇒ $C_2=0$.</li>
+<li>$v(L)=0$ ⇒ $C_1\sin\left(\sqrt{P/EI}\,L\right)=0$. $C_1=0$ is the trivial (straight) solution; otherwise $\sqrt{P/EI}\,L=n\pi$ ⇒ $P=\dfrac{n^2\pi^2EI}{L^2}$, n = 1, 2, 3 …</li>
+<li>Smallest (n = 1): the <b>Euler load</b> (Euler, 1757) and buckled shape $v=C_1\sin(\pi x/L)$, with $C_1=v_{max}$ at mid-height (amplitude undetermined in this linear theory).</li>
+</ol>
+<div class="key" data-copy="Pcr = π² E I / L² (pin-pin); general Pcr = π² E I / (K L)², Le = K L">$$P_{cr}=\frac{\pi^2EI}{L^2}\qquad\text{general: }P_{cr}=\frac{\pi^2EI}{(KL)^2},\quad L_e=KL$$</div>
+<p class="tip">$P_{cr}$ does not contain the yield strength: a high-strength steel column offers <b>no advantage</b> against buckling over a mild steel one, because E is about the same (≈ 200–210 GPa).</p>
+<p class="warn">A column can buckle about either principal axis. Compute $P_{cr}$ about both (each with its own I and its own K if the supports differ in the two planes) and take the <b>minimum</b>: $P_{cr}=\min\{P_{cr,a},P_{cr,b}\}$. For the same K, this is the axis with the smaller I.</p>
+</section>
+
+<section id="c25-supp">
+<h2>Other supports: effective length</h2>
+<p>The <b>effective length</b> $L_e=KL$ is the distance between points of zero moment (inflection points) of the buckled shape.</p>
+<figure class="dg">
+<svg viewBox="0 0 640 270" role="img" aria-label="Four columns with effective length factors 1, 0.5, 0.7, 2">
+<rect width="640" height="270" class="bgp"/>
+<path d="M80 40 Q130 135 80 230" class="mem"/><use href="#pin" x="80" y="230"/><circle cx="80" cy="40" r="5" class="j"/>
+<text x="40" y="267" class="d-t">Pin–pin</text><text x="56" y="22" class="d-tr">K = 1</text>
+<path d="M230 40 C230 90 270 100 270 135 C270 170 230 180 230 230" class="mem"/>
+<rect x="210" y="230" width="40" height="8" class="fill-k"/><rect x="210" y="32" width="40" height="8" class="fill-k"/>
+<path d="M240 87 h20 M240 183 h20" class="dash"/><text x="190" y="267" class="d-t">Fixed–fixed</text><text x="206" y="22" class="d-tr">K = 0.5</text>
+<path d="M380 40 Q420 110 400 160 Q390 200 380 230" class="mem"/>
+<rect x="360" y="230" width="40" height="8" class="fill-k"/><circle cx="380" cy="40" r="5" class="j"/>
+<text x="336" y="267" class="d-t">Fixed–pinned</text><text x="356" y="22" class="d-tr">K = 0.7</text>
+<path d="M530 230 Q530 130 580 40" class="mem"/>
+<rect x="510" y="230" width="40" height="8" class="fill-k"/>
+<path d="M530 230 V40" class="dash"/>
+<text x="496" y="267" class="d-t">Fixed–free</text><text x="560" y="22" class="d-tr">K = 2</text>
+<path d="M120 135 h0" class="d-f"/>
+</svg>
+<figcaption>Fig 25.2 Effective length factors (lecture W9-33 slide 24; Data Book p.127 Figs a–d). Fixed–free behaves like half of a pin–pin column of length 2L.</figcaption>
+</figure>
+<div class="tbl"><table>
+<tr><th>Ends</th><th>K</th><th>$L_e$</th><th>$P_{cr}$ relative to pin–pin</th></tr>
+<tr><td>Pinned–pinned</td><td>1</td><td>L</td><td>1</td></tr>
+<tr><td>Fixed–fixed</td><td>0.5</td><td>0.5L</td><td>4×</td></tr>
+<tr><td>Fixed–pinned</td><td>0.7</td><td>0.7L</td><td>≈ 2×</td></tr>
+<tr><td>Fixed–free (cantilever)</td><td>2</td><td>2L</td><td>¼</td></tr>
+</table></div>
+<h3>Euler stress and slenderness</h3>
+<p>With $I=Ar^2$ (r = radius of gyration of the weakest axis): $\sigma_{cr}=\dfrac{P_{cr}}{A}=\dfrac{\pi^2E}{(L_e/r)^2}$; $L_e/r$ is the <b>slenderness ratio</b>. Euler is valid only for slender, elastic columns: if $\sigma_{cr}$ comes out above the yield stress, the short column crushes/yields first (use $P=\sigma_YA$).</p>
+<div class="db"><b>Data Book:</b> §7.6 Euler buckling of struts, p.127: $F_{cr}=\pi^2EI/L_E^2$, I about the weakest axis; $L_E=2L$ (cantilever), L (pin–pin), ≈0.7L (fixed–pin), 0.5L (fixed–fixed); Euler stress $\sigma_E=\pi^2E/S^2$, $S=L_E/r$; amplification of initial bowing $\alpha=F_{cr}/(F_{cr}-F)$. I values: §4.6 pp.61–62.</div>
+</section>
+
+<section id="c25-steps">
+<h2>Step-by-step: buckling check</h2>
+<ol class="steps">
+<li>Find the compressive axial force N in the member (truss/frame analysis).</li>
+<li>Identify the end conditions in <b>each</b> plane ⇒ $K_x$, $K_y$.</li>
+<li>Compute $I_x$, $I_y$ (Ch.15; tube: $\pi(r_o^4-r_i^4)/4$).</li>
+<li>$P_{cr,x}=\pi^2EI_x/(K_xL)^2$, $P_{cr,y}=\pi^2EI_y/(K_yL)^2$; $P_{cr}=\min$.</li>
+<li>Units: E in N/mm², I in mm⁴, L in mm ⇒ N.</li>
+<li>Check $\sigma_{cr}=P_{cr}/A$ against yield (Euler valid?). Compare N with $P_{cr}$ (or $P_{cr}/\text{FS}$, Ch.26).</li>
+</ol>
+</section>
+
+<section id="c25-ex">
+<h2>Worked examples</h2>
+<div class="ex" id="c25-e1"><h4>Example 25.1 (lecture W9-33)</h4>
+<div class="exq">A 5 m aluminium column (E = 70 GPa) has $I_x=61.3\times10^{-6}$ m⁴ and $I_y=23.2\times10^{-6}$ m⁴. About x–x it is fixed at the base and free at the top (K = 2); about y–y it is fixed at the base and pinned at the top (K = 0.7). Find $P_{cr}$.</div>
+<details><summary>Step-by-step solution</summary><ol class="sol">
+<li>x–x: $P_{cr,x}=\dfrac{\pi^2(70\times10^9)(61.3\times10^{-6})}{(2\times5)^2}=424$ kN.</li>
+<li>y–y: $P_{cr,y}=\dfrac{\pi^2(70\times10^9)(23.2\times10^{-6})}{(0.7\times5)^2}=1308$ kN.</li>
+<li>$P_{cr}=\min=424$ kN, buckling about x–x, even though $I_x&gt;I_y$: the bracing (K) matters as much as I.</li></ol></details>
+<p class="src">Note: the slide's y–y value is garbled in the PDF text; the correct value is 1308 kN (1.31 MN). The answer 424 kN is unaffected.</p></div>
+
+<div class="ex" id="c25-e2"><h4>Example 25.2 (weak axis)</h4>
+<div class="exq">A timber post 50 × 100 mm, L = 3 m, fixed at the base and pinned at the top in both planes, E = 12 GPa. Find $P_{cr}$ and compare the two axes.</div>
+<details><summary>Step-by-step solution</summary><ol class="sol">
+<li>$I_{min}=100(50)^3/12=1.042\times10^6$ mm⁴; $I_{max}=50(100)^3/12=4.167\times10^6$ mm⁴.</li>
+<li>$L_e=0.7(3000)=2100$ mm.</li>
+<li>$P_{cr}=\dfrac{\pi^2(12\,000)(1.042\times10^6)}{2100^2}=28.0$ kN (weak axis); strong axis 4× = 111.9 kN. $P_{cr}=28.0$ kN.</li></ol></details></div>
+
+<div class="ex" id="c25-e3"><h4>Example 25.3 (Euler validity)</h4>
+<div class="exq">A solid square steel strut 50 × 50 mm, 2 m long, pinned both ends, E = 200 GPa, yield 250 MPa. Does it buckle or yield first?</div>
+<details><summary>Step-by-step solution</summary><ol class="sol">
+<li>$I=50^4/12=520\,833$ mm⁴, $A=2500$ mm², $r=\sqrt{I/A}=14.43$ mm, slenderness $L/r=138.6$.</li>
+<li>$\sigma_{cr}=\pi^2(200\,000)/138.6^2=102.8$ MPa &lt; 250 MPa ⇒ Euler valid; buckles first.</li>
+<li>$P_{cr}=102.8\times2500=257$ kN (check: $\pi^2EI/L^2=257$ kN ✓). Yield load would be 625 kN.</li></ol></details></div>
+</section>
+
+<section id="c25-mist">
+<h2>Common mistakes</h2>
+<ul class="mist">
+<li>Using the larger I, or checking only one axis.</li>
+<li>Forgetting K (or using K = 0.7 for a cantilever).</li>
+<li>Applying buckling to members in tension.</li>
+<li>Unit mix: GPa with m⁴ and m gives N; MPa with mm⁴ and mm gives N. Don't mix them.</li>
+<li>Squaring L but not K.</li>
+</ul>
+</section>
+
+<section id="c25-sum">
+<h2>Summary</h2>
+<div class="key" data-copy="Pcr = π²EI/(KL)², K = 1, 0.5, 0.7, 2; σcr = π²E/(Le/r)²; take min over axes">$$P_{cr}=\frac{\pi^2EI}{(KL)^2},\quad K=1,\ 0.5,\ 0.7,\ 2,\quad \sigma_{cr}=\frac{\pi^2E}{(L_e/r)^2}$$</div>
+<p>Readings: Krenk & Høgsberg Ch.5 (mandatory); Hibbeler §17.1–17.3.</p>
+</section>
+
+<section id="c25-pq">
+<h2>Practice questions</h2>
+<div class="pq" id="c25-p1"><span class="lv l1">L1</span> Pin-ended steel rod, d = 30 mm, L = 1.5 m, E = 200 GPa. $P_{cr}$?
+<details><summary>Answer</summary>$I=\pi(30)^4/64=39\,761$ mm⁴; $P_{cr}=\pi^2(200\,000)(39\,761)/1500^2=34.9$ kN.</details></div>
+<div class="pq" id="c25-p2"><span class="lv l2">L2</span> The same rod fixed at both ends?
+<details><summary>Answer</summary>K = 0.5 ⇒ 4× ⇒ 139.5 kN (σ = 197 MPa: check it is below yield).</details></div>
+<div class="pq" id="c25-p3"><span class="lv l3">L3</span> A flagpole (fixed–free), tube $r_o=60$, $r_i=55$ mm, E = 70 GPa, L = 6 m. Self-weight ignored: $P_{cr}$ for a top load?
+<details><summary>Answer</summary>$I=\pi(60^4-55^4)/4=2.99\times10^6$ mm⁴; $L_e=12$ m; $P_{cr}=\pi^2(70\,000)(2.99\times10^6)/12\,000^2=14.4$ kN.</details></div>
+<div class="pq" id="c25-p4"><span class="lv l4">L4</span> For Example 25.1, what K about y–y would make both axes buckle at the same load?
+<details><summary>Answer</summary>$\dfrac{I_y}{(K_y)^2}=\dfrac{I_x}{2^2}$ ⇒ $K_y=2\sqrt{23.2/61.3}=1.23$.</details></div>
+</section>

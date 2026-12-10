@@ -1,0 +1,136 @@
+<section id="c21-obj">
+<h2>Learning objectives</h2>
+<ul class="obj">
+<li>Explain why we need the stresses on inclined planes (cracks and failure happen on planes that are not the x or y faces).</li>
+<li>Describe the general 3D stress state, show $\tau_{xy}=\tau_{yx}$ from moment equilibrium, and reduce it to <b>plane stress</b>.</li>
+<li>Use the sign conventions for σ, τ and θ exactly as the lecture and the Data Book do.</li>
+<li>Derive and apply the transformation equations for $\sigma_{x'}$, $\sigma_{y'}$ and $\tau_{x'y'}$.</li>
+<li>Check results with the invariant $\sigma_{x'}+\sigma_{y'}=\sigma_x+\sigma_y$.</li>
+</ul>
+</section>
+
+<section id="c21-idea">
+<h2>The big idea</h2>
+<div class="plain">
+<p><b>In plain words.</b> The stresses you calculate with $N/A$, $My/I$, $VQ/It$ and $Tc/J$ act on the faces of a little square aligned with the beam axes. But the material does not care about your axes: concrete cracks at 45°, chalk twisted breaks along a helix. If you rotate the little square, the same internal forces look like different σ and τ on the new faces. The transformation equations tell you those values for any angle θ.</p>
+</div>
+<p class="bm"><b>BM:</b> Elemen tegasan yang sama, cuma dipusingkan sudut θ. θ positif jika lawan arah jam (anticlockwise). Guna persamaan transformasi (Data Book §5.11 p.85) untuk dapat σx′, σy′ dan τx′y′.</p>
+</section>
+
+<section id="c21-gen">
+<h2>General and plane stress</h2>
+<p>At a point inside a loaded body, a cube element has 3 normal stresses ($\sigma_x,\sigma_y,\sigma_z$) and 6 shear stresses ($\tau_{xy},\tau_{yx},\tau_{xz},\tau_{zx},\tau_{yz},\tau_{zy}$). Moment equilibrium about an edge, e.g.</p>
+<div class="key" data-copy="ΣM = 0: −τzy (dx dy) dz + τyz (dx dz) dy = 0 ⇒ τzy = τyz ; similarly τxy = τyx, τzx = τxz">$$\sum M_O=0:\ -\tau_{zy}(dx\,dy)\,dz+\tau_{yz}(dx\,dz)\,dy=0\ \Rightarrow\ \tau_{zy}=\tau_{yz},\quad \tau_{xy}=\tau_{yx},\quad \tau_{zx}=\tau_{xz}$$</div>
+<p>so only <b>6 independent components</b> remain (complementary shear, Ch.19). For thin plates and the beams of this module, the stresses on the z faces are zero: <b>plane stress</b>, $\sigma_z=\tau_{xz}=\tau_{yz}=0$, described by $\sigma_x,\ \sigma_y,\ \tau_{xy}$ only.</p>
+<p>Simple start (lecture slides 8–9): a bar under axial P. On a section inclined at θ, the area is $A/\cos\theta$ and P splits into a normal part N and a shear part V. So even pure tension produces shear on inclined planes: $\sigma_\theta=\dfrac PA\cos^2\theta$, $\tau_\theta=-\dfrac PA\sin\theta\cos\theta$, maximum shear $P/2A$ at 45°.</p>
+</section>
+
+<section id="c21-sign">
+<h2>Sign conventions</h2>
+<figure class="dg">
+<svg viewBox="0 0 640 260" role="img" aria-label="Plane stress element with positive sigma x sigma y tau xy, and rotated element x' y' at angle theta">
+<rect width="640" height="260" class="bgp"/>
+<rect x="90" y="80" width="100" height="100" class="fill-b"/>
+<path d="M190 130 H240" class="d-f" marker-end="url(#ar)"/><path d="M90 130 H40" class="d-f" marker-end="url(#ar)"/><text x="244" y="134" class="d-tr">σx</text>
+<path d="M140 80 V30" class="d-f" marker-end="url(#ar)"/><path d="M140 180 V230" class="d-f" marker-end="url(#ar)"/><text x="148" y="34" class="d-tr">σy</text>
+<path d="M198 160 V100" class="d-q" marker-end="url(#ao)"/><path d="M82 100 V160" class="d-q" marker-end="url(#ao)"/>
+<path d="M110 72 H170" class="d-q" marker-end="url(#ao)"/><path d="M170 188 H110" class="d-q" marker-end="url(#ao)"/>
+<text x="204" y="96" class="d-to">τxy</text>
+<text x="40" y="252" class="d-ts">all shown positive</text>
+<path d="M360 210 H600" class="d-ax" marker-end="url(#ak)"/><path d="M380 230 V20" class="d-ax" marker-end="url(#ak)"/><text x="604" y="214" class="d-ts">x</text><text x="386" y="24" class="d-ts">y</text>
+<g transform="rotate(-30 470 140)"><rect x="430" y="100" width="80" height="80" class="fill-o"/><path d="M510 140 H570" class="d-f" marker-end="url(#ar)"/><text x="574" y="144" class="d-tr">σx′</text><path d="M516 170 V110" class="d-q" marker-end="url(#ao)"/></g>
+<path d="M540 210 A60 60 0 0 0 532 180" class="d-m" marker-end="url(#ap)"/><text x="548" y="196" class="d-tp">θ</text>
+<text x="360" y="252" class="d-ts">x′ = outward normal; θ + anticlockwise</text>
+</svg>
+<figcaption>Fig 21.1 Positive stresses on the element (left) and the rotated element at θ (right).</figcaption>
+</figure>
+<ul>
+<li><b>θ</b> is positive <b>anticlockwise</b>, measured from x to x′ (the outward normal of the inclined face).</li>
+<li><b>σ</b> (σx, σx′) is positive when it acts in the positive x (x′) direction on the positive face, i.e. <b>tension</b> is positive.</li>
+<li><b>τ</b> (τxy, τx′y′) is positive when it acts in the positive y (y′) direction on the positive x (x′) face; on the opposite face it points the other way.</li>
+</ul>
+<p class="warn">Read signs off the figure carefully in the exam: a shear arrow pointing <i>down</i> on the right-hand face means $\tau_{xy}&lt;0$. Compression means σ &lt; 0. Clockwise rotation means θ &lt; 0.</p>
+</section>
+
+<section id="c21-eq">
+<h2>Transformation equations</h2>
+<p>Cut the element along the inclined plane (area ΔA). The vertical face has area $\Delta A\cos\theta$, the horizontal face $\Delta A\sin\theta$. Equilibrium:</p>
+<p>$\sum F_{x'}=0$: $\sigma_{x'}\Delta A-(\tau_{xy}\Delta A\sin\theta)\cos\theta-(\sigma_y\Delta A\sin\theta)\sin\theta-(\tau_{xy}\Delta A\cos\theta)\sin\theta-(\sigma_x\Delta A\cos\theta)\cos\theta=0$</p>
+<p>⇒ $\sigma_{x'}=\sigma_x\cos^2\theta+\sigma_y\sin^2\theta+\tau_{xy}(2\sin\theta\cos\theta)$</p>
+<p>$\sum F_{y'}=0$ ⇒ $\tau_{x'y'}=(\sigma_y-\sigma_x)\sin\theta\cos\theta+\tau_{xy}(\cos^2\theta-\sin^2\theta)$</p>
+<p>With $\sin2\theta=2\sin\theta\cos\theta$, $\cos^2\theta=\dfrac{1+\cos2\theta}{2}$, $\sin^2\theta=\dfrac{1-\cos2\theta}{2}$:</p>
+<div class="key" data-copy="σx' = (σx+σy)/2 + (σx−σy)/2 cos2θ + τxy sin2θ ; τx'y' = −(σx−σy)/2 sin2θ + τxy cos2θ ; σy' = (σx+σy)/2 − (σx−σy)/2 cos2θ − τxy sin2θ">$$\sigma_{x'}=\frac{\sigma_x+\sigma_y}{2}+\frac{\sigma_x-\sigma_y}{2}\cos2\theta+\tau_{xy}\sin2\theta$$
+$$\tau_{x'y'}=-\frac{\sigma_x-\sigma_y}{2}\sin2\theta+\tau_{xy}\cos2\theta$$
+$$\sigma_{y'}=\frac{\sigma_x+\sigma_y}{2}-\frac{\sigma_x-\sigma_y}{2}\cos2\theta-\tau_{xy}\sin2\theta$$</div>
+<p>$\sigma_{y'}$ comes from putting $\theta+90°$ into the $\sigma_{x'}$ equation ($\cos(2\theta+180°)=-\cos2\theta$, $\sin(2\theta+180°)=-\sin2\theta$). Adding: $\sigma_{x'}+\sigma_{y'}=\sigma_x+\sigma_y$ (invariant: a free check).</p>
+<div class="db"><b>Data Book:</b> §5.11 Continuum mechanics, p.85: σ<sub>θ</sub> and τ<sub>θ</sub> for a plane whose normal is at θ anticlockwise from x (same form as above, tension +); sign conventions on p.85; principal stresses p.86; Mohr's circle p.87. <b>The lecturer says: "Check the Engineering Data Book!!"</b> — you do not have to memorise these.</div>
+</section>
+
+<section id="c21-steps">
+<h2>Step-by-step: stresses on an inclined plane</h2>
+<ol class="steps">
+<li><b>Read σx, σy, τxy with signs</b> from the element (tension +; τxy + if up on the right face).</li>
+<li><b>θ:</b> the angle from x to the <b>normal</b> of the plane you want (not to the plane itself!); + anticlockwise.</li>
+<li>Compute the two constants $\dfrac{\sigma_x+\sigma_y}2$ and $\dfrac{\sigma_x-\sigma_y}2$, and $\cos2\theta$, $\sin2\theta$.</li>
+<li>Substitute into $\sigma_{x'}$, $\tau_{x'y'}$, $\sigma_{y'}$.</li>
+<li><b>Check</b> $\sigma_{x'}+\sigma_{y'}=\sigma_x+\sigma_y$.</li>
+<li><b>Sketch</b> the rotated element with arrows in the true directions (negative σ → arrows pointing in; negative τ → opposite to the positive sense).</li>
+</ol>
+</section>
+
+<section id="c21-ex">
+<h2>Worked examples</h2>
+<div class="ex" id="c21-e1"><h4>Example 21.1 (lecture W8-28, Example 1)</h4>
+<div class="exq">$\sigma_x=-80$ MPa, $\sigma_y=40$ MPa, $\tau_{xy}=-30$ MPa. Find the stresses on the element rotated 30° clockwise (plane CD and plane BC).</div>
+<details><summary>Step-by-step solution</summary><ol class="sol">
+<li>$\theta=-30°$ (clockwise). $\dfrac{\sigma_x+\sigma_y}2=-20$, $\dfrac{\sigma_x-\sigma_y}2=-60$; $\cos(-60°)=0.5$, $\sin(-60°)=-0.866$.</li>
+<li>Plane CD: $\sigma_{x'}=-20+(-60)(0.5)+(-30)(-0.866)=-20-30+25.98=-24.0$ MPa.</li>
+<li>$\tau_{x'y'}=-(-60)(-0.866)+(-30)(0.5)=-51.96-15=-67.0$ MPa.</li>
+<li>Plane BC: $\sigma_{y'}=-20-(-60)(0.5)-(-30)(-0.866)=-20+30-25.98=-16.0$ MPa.</li>
+<li>Check: $-24.02+(-15.98)=-40=\sigma_x+\sigma_y$ ✓.</li>
+<li>Rotated element: compression 24.0 MPa on the x′ faces, compression 16.0 MPa on the y′ faces, shear 67.0 MPa acting in the negative sense.</li></ol></details></div>
+
+<div class="ex" id="c21-e2"><h4>Example 21.2 (Examples Class 31 / Stress-Strain sheet Q3)</h4>
+<div class="exq">A point in a column has $\sigma_x=-80$ MPa, $\sigma_y=50$ MPa, $\tau_{xy}=-25$ MPa. Find the stresses on an element oriented 30° clockwise.</div>
+<details><summary>Step-by-step solution</summary><ol class="sol">
+<li>$\theta=-30°$; $\dfrac{\sigma_x+\sigma_y}2=-15$, $\dfrac{\sigma_x-\sigma_y}2=-65$.</li>
+<li>$\sigma_{x'}=-15+(-65)(0.5)+(-25)(-0.866)=-15-32.5+21.65=-25.9$ MPa.</li>
+<li>$\sigma_{y'}=-15+32.5-21.65=-4.15$ MPa.</li>
+<li>$\tau_{x'y'}=-(-65)(-0.866)+(-25)(0.5)=-56.3-12.5=-68.8$ MPa.</li>
+<li>Check: $-25.85-4.15=-30=\sigma_x+\sigma_y$ ✓. (Ch.22–23 finish this question.)</li></ol></details></div>
+
+<div class="ex" id="c21-e3"><h4>Example 21.3 (pure tension on an inclined plane)</h4>
+<div class="exq">A bar of area 400 mm² carries P = 60 kN tension. Find σ and τ on a plane whose normal is at 30° to the axis, and the maximum shear stress.</div>
+<details><summary>Step-by-step solution</summary><ol class="sol">
+<li>$\sigma_x=60\,000/400=150$ MPa, $\sigma_y=\tau_{xy}=0$.</li>
+<li>$\sigma_{x'}=75+75\cos60°=112.5$ MPa; $\tau_{x'y'}=-75\sin60°=-65.0$ MPa.</li>
+<li>Max |τ| at θ = 45°: $\sigma_x/2=75$ MPa. That is why ductile bars in tension yield along 45° slip lines.</li></ol></details></div>
+</section>
+
+<section id="c21-mist">
+<h2>Common mistakes</h2>
+<ul class="mist">
+<li>Using the angle of the plane instead of the angle of its normal.</li>
+<li>Wrong sign for θ (clockwise is negative) or for τxy read from the figure.</li>
+<li>Forgetting the 2 in 2θ, or calculator in radians.</li>
+<li>Not checking $\sigma_{x'}+\sigma_{y'}=\sigma_x+\sigma_y$.</li>
+</ul>
+</section>
+
+<section id="c21-sum">
+<h2>Summary</h2>
+<p>Plane stress: $(\sigma_x,\sigma_y,\tau_{xy})$. Rotating the element by θ gives new stresses from the transformation equations (Data Book p.85). θ + anticlockwise, tension +, τ + up on the right face.</p>
+<p>Readings: Krenk & Høgsberg §8.4.1–8.4.2 (mandatory); Hibbeler §14.1–14.2.</p>
+</section>
+
+<section id="c21-pq">
+<h2>Practice questions</h2>
+<div class="pq" id="c21-p1"><span class="lv l1">L1</span> $\sigma_x=100$, $\sigma_y=0$, $\tau_{xy}=0$ MPa. Stresses at θ = 45°?
+<details><summary>Answer</summary>$\sigma_{x'}=50$, $\sigma_{y'}=50$, $\tau_{x'y'}=-50$ MPa.</details></div>
+<div class="pq" id="c21-p2"><span class="lv l2">L2</span> Pure shear $\tau_{xy}=40$ MPa. Stresses at θ = 45°?
+<details><summary>Answer</summary>$\sigma_{x'}=+40$, $\sigma_{y'}=-40$, $\tau_{x'y'}=0$: pure shear = tension and compression at 45°.</details></div>
+<div class="pq" id="c21-p3"><span class="lv l3">L3</span> $\sigma_x=60$, $\sigma_y=-20$, $\tau_{xy}=30$ MPa, θ = +25°.
+<details><summary>Answer</summary>$\cos50°=0.643$, $\sin50°=0.766$: $\sigma_{x'}=20+40(0.643)+30(0.766)=68.7$; $\sigma_{y'}=-28.7$; $\tau_{x'y'}=-40(0.766)+30(0.643)=-11.4$ MPa. Check $68.7-28.7=40$ ✓.</details></div>
+<div class="pq" id="c21-p4"><span class="lv l4">L4</span> A glued joint is at 50° to the axis of a 2000 mm² bar in compression (P = 100 kN). The plane's normal is at 40° to the axis. Glue limits: σ (compression) 40 MPa, τ 25 MPa. Safe?
+<details><summary>Answer</summary>$\sigma_x=-50$. θ = 40°: $\sigma=-25-25\cos80°=-29.3$ MPa (OK); $\tau=-(-25)\sin80°=24.6$ MPa (just OK, 98% of limit).</details></div>
+</section>

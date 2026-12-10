@@ -1,0 +1,147 @@
+<section id="c20-obj">
+<h2>Learning objectives</h2>
+<ul class="obj">
+<li>State the assumptions for torsion of circular shafts and the deformation (shear strain) they imply.</li>
+<li>Use the torsion formula $\tau=\dfrac{T\rho}{J}$, $\tau_{max}=\dfrac{Tc}{J}$ for solid and hollow shafts.</li>
+<li>Draw the internal torque diagram of a shaft with several applied torques, using $\sum T=0$ and the right-hand-rule sign convention.</li>
+<li>Find the angle of twist $\phi=\dfrac{TL}{JG}$ and, for stepped/composite shafts, $\phi=\sum\dfrac{T_iL_i}{J_iG_i}$.</li>
+</ul>
+</section>
+
+<section id="c20-idea">
+<h2>The big idea</h2>
+<div class="plain">
+<p><b>In plain words.</b> Twist a round rubber rod with a grid drawn on it. The circles stay circles and the long lines become helices: every little square turns into a rhombus, which is shear strain. The outer surface is distorted most and the centre not at all, so shear stress grows linearly from zero at the centre to a maximum at the surface. How much it twists depends on the torque, the length, the shape ($J$) and the material ($G$).</p>
+</div>
+<p class="bm"><b>BM:</b> Tork dalaman T dalam setiap segmen dicari dengan keseimbangan ΣT = 0 (sama seperti daya paksi N). τ maksimum di permukaan luar (ρ = c). Sudut piuh φ = TL/(JG), tambah untuk setiap segmen.</p>
+</section>
+
+<section id="c20-ass">
+<h2>Assumptions and deformation</h2>
+<ol>
+<li>Cross-sections remain <b>plane</b> and <b>circular</b> (circles remain circles), and do not change size.</li>
+<li>Radial lines remain <b>straight</b> and radial.</li>
+<li>Longitudinal lines twist into helices; small rotations (small φ).</li>
+<li>Linear elastic, homogeneous material ($\tau=G\gamma$).</li>
+</ol>
+<p class="warn">These hold only for <b>circular</b> (solid or hollow) shafts. Non-circular sections warp and need other formulas.</p>
+<figure class="dg">
+<svg viewBox="0 0 640 230" role="img" aria-label="Twisted shaft element showing shear strain gamma and linear stress distribution">
+<rect width="640" height="230" class="bgp"/>
+<rect x="60" y="70" width="260" height="90" class="fill-gr"/>
+<ellipse cx="60" cy="115" rx="16" ry="45" class="fill-b"/><ellipse cx="320" cy="115" rx="16" ry="45" class="fill-gr"/>
+<path d="M60 90 H320" class="dash"/><path d="M60 90 L320 110" class="d-q"/>
+<text x="150" y="86" class="d-ts">line before</text><text x="200" y="126" class="d-to">helix after</text>
+<path d="M300 90 A24 24 0 0 1 306 106" class="d-m"/><text x="282" y="84" class="d-tp">γ</text>
+<path d="M330 70 A50 50 0 0 1 330 160" class="d-m" marker-end="url(#ap)"/><text x="344" y="70" class="d-tp">T, φ</text>
+<path d="M44 70 A50 50 0 0 0 44 160" class="d-m" marker-end="url(#ap)"/>
+<path d="M480 30 V200" class="d-ax"/><path d="M480 115 L560 30 M480 115 L400 200" class="d-f"/>
+<path d="M480 30 H560 M480 200 H400" class="dash"/>
+<text x="520" y="24" class="d-tr">τ_max at ρ = c</text><text x="490" y="128" class="d-ts">τ = 0 at centre</text>
+<text x="400" y="220" class="d-ts">τ = (ρ/c) τ_max (linear)</text>
+</svg>
+<figcaption>Fig 20.1 Torsion: a surface line becomes a helix (shear strain γ); stress varies linearly with radius.</figcaption>
+</figure>
+<p>For an element of length dx at radius ρ: $\gamma=\rho\,\dfrac{d\phi}{dx}$, so γ is linear in ρ: $\gamma=\dfrac{\rho}{c}\gamma_{max}$. With $\tau=G\gamma$: $\tau=\dfrac{\rho}{c}\tau_{max}$.</p>
+</section>
+
+<section id="c20-def">
+<h2>Torsion formula and angle of twist</h2>
+<p>The internal torque equals the moment of the shear stresses: $T=\int_A\rho\,\tau\,dA=\dfrac{\tau_{max}}{c}\int_A\rho^2dA=\dfrac{\tau_{max}}{c}J$.</p>
+<div class="key" data-copy="τ_max = T c / J ; τ(ρ) = T ρ / J ; J_solid = π c⁴/2 ; J_tube = π(co⁴ − ci⁴)/2 ; φ = T L/(J G) ; φ = Σ T_i L_i/(J_i G_i)">$$\tau_{max}=\frac{Tc}{J},\qquad \tau(\rho)=\frac{T\rho}{J},\qquad \phi=\frac{TL}{JG},\qquad \phi=\sum_i\frac{T_iL_i}{J_iG_i}$$</div>
+<div class="tbl"><table>
+<tr><th>Section</th><th>Polar second moment J</th><th>τ<sub>max</sub></th></tr>
+<tr><td>Solid, radius c (diameter d)</td><td>$J=\dfrac{\pi c^4}{2}=\dfrac{\pi d^4}{32}$</td><td>$\dfrac{2T}{\pi c^3}=\dfrac{16T}{\pi d^3}$</td></tr>
+<tr><td>Tube, radii $c_o$, $c_i$</td><td>$J=\dfrac{\pi(c_o^4-c_i^4)}{2}$</td><td>$\dfrac{Tc_o}{J}$ (outer surface)</td></tr>
+</table></div>
+<p>J has units mm⁴; G in MPa (= N/mm²); T in N·mm → τ in MPa, φ in <b>radians</b>. $JG$ is the <b>torsional stiffness</b> (compare $EA$ for axial and $EI$ for bending).</p>
+<p><b>Sign convention (right-hand rule):</b> curl the fingers of your right hand with the torque; if the thumb points <b>away</b> from the cut face (outward normal), the internal torque is positive. Assume all unknown internal torques positive; a negative answer means the opposite sense. Then φ positive/negative follows the sign of T.</p>
+<div class="db"><b>Data Book:</b> §7.4 Torsion of circular shafts, p.125 ($\tau/r=T/J=G\theta/L$); §7.5 Torsion constants, p.126 (J for solid/hollow sections). G from §3.3–3.7 pp.42–46 or $G=E/2(1+\nu)$ (§5.13 p.89).</div>
+</section>
+
+<section id="c20-steps">
+<h2>Step-by-step: shafts with several torques</h2>
+<ol class="steps">
+<li><b>Reaction:</b> if a support is fixed, $\sum T=0$ gives the reaction torque.</li>
+<li><b>Cut</b> in each segment (between applied torques / changes of section or material). Keep the free end side if possible (no reaction needed).</li>
+<li><b>Internal torque</b> $T_i$ from $\sum T=0$ on the free body, assuming positive (right-hand rule, thumb out of the cut). Draw the torque diagram.</li>
+<li><b>J</b> per segment; <b>τ<sub>max</sub></b> $=T_ic_i/J_i$ per segment; the largest |τ| governs.</li>
+<li><b>Angle of twist:</b> $\phi_{end/end}=\sum T_iL_i/(J_iG_i)$ with signs; state the sense.</li>
+<li><b>Units:</b> N·mm, mm, MPa → τ in MPa, φ in rad (× 180/π for degrees).</li>
+</ol>
+</section>
+
+<section id="c20-ex">
+<h2>Worked examples</h2>
+<figure class="dg">
+<svg viewBox="0 0 640 260" role="img" aria-label="Shaft ABCD with torques 80 150 60 10 N m and torque diagram">
+<rect width="640" height="260" class="bgp"/>
+<rect x="60" y="40" width="500" height="36" class="fill-gr"/>
+<path d="M60 30 A14 30 0 0 1 60 86" class="d-m" marker-end="url(#ap)"/><text x="40" y="104" class="d-tp">80</text>
+<path d="M280 86 A14 30 0 0 1 280 30" class="d-m" marker-end="url(#ap)"/><text x="268" y="104" class="d-tp">150</text>
+<path d="M380 30 A14 30 0 0 1 380 86" class="d-m" marker-end="url(#ap)"/><text x="370" y="104" class="d-tp">60</text>
+<path d="M560 30 A14 30 0 0 1 560 86" class="d-m" marker-end="url(#ap)"/><text x="550" y="104" class="d-tp">10</text>
+<text x="56" y="124" class="d-t">A</text><text x="276" y="124" class="d-t">B</text><text x="376" y="124" class="d-t">C</text><text x="556" y="124" class="d-t">D</text>
+<text x="150" y="124" class="d-ts">4 m</text><text x="316" y="124" class="d-ts">2 m</text><text x="456" y="124" class="d-ts">3 m</text>
+<path d="M60 190 H560" class="d-ax"/>
+<path d="M60 190 V158 H280 V218 H380 V198 H560 V190" class="area-p"/>
+<text x="140" y="152" class="d-tg">T_AB = +80</text><text x="290" y="236" class="d-tg">−70</text><text x="440" y="214" class="d-tg">−10 N·m</text>
+</svg>
+<figcaption>Fig 20.2 Lecture W7-26 Example 1: applied torques (N·m) and internal torque diagram.</figcaption>
+</figure>
+<div class="ex" id="c20-e1"><h4>Example 20.1 (lecture W7-26, Example 1)</h4>
+<div class="exq">Shaft ABCD, radius 50 mm, G = 79 GPa, $L_{AB}=4$ m, $L_{BC}=2$ m, $L_{CD}=3$ m. Torques: 80 N·m at A, 150 N·m at B (opposite sense), 60 N·m at C and 10 N·m at D (same sense as A). Find the internal torques, τ<sub>max</sub> in each portion and $\phi_{A/D}$.</div>
+<details><summary>Step-by-step solution</summary><ol class="sol">
+<li>Check: $80-150+60+10=0$ ✓ (shaft in equilibrium).</li>
+<li>Cuts from A: $T_{AB}=80$ N·m; $T_{BC}=80-150=-70$ N·m; $T_{CD}=-70+60=-10$ N·m.</li>
+<li>$J=\pi(50)^4/2=9.82\times10^6$ mm⁴.</li>
+<li>$\tau_{AB}=\dfrac{80\times10^3(50)}{9.82\times10^6}=0.407$ MPa (407 kPa); $\tau_{BC}=-0.356$ MPa; $\tau_{CD}=-0.0509$ MPa. Max |τ| in AB.</li>
+<li>$\phi_{A/D}=\dfrac{(80)(4000)+(-70)(2000)+(-10)(3000)}{JG}\times10^3=\dfrac{1.50\times10^8}{9.82\times10^6(79\,000)}=1.93\times10^{-4}$ rad.</li></ol></details></div>
+
+<div class="ex" id="c20-e2"><h4>Example 20.2 (Examples Class 27, Ex 3): stepped shaft, three materials</h4>
+<div class="exq">Shaft fixed at A. AB: diameter 0.4 m, L = 2.0 m, G = 20 GPa. BC: diameter 0.3 m, L = 2.2 m, G = 30 GPa. CD: diameter 0.25 m, L = 1.0 m, G = 50 GPa. Torques: 11 000 N·m at B, 7000 N·m at C (opposite to B), 3000 N·m at D (same as B). Plot the torque distribution, find τ<sub>max</sub> and the total angle of twist.</div>
+<details><summary>Step-by-step solution</summary><ol class="sol">
+<li>Work from the free end D (no reaction needed). With the sign convention of the slide: $T_{CD}=-3000$, $T_{BC}=-3000+7000=4000$, $T_{AB}=4000-11\,000=-7000$ N·m. Reaction at A: 7000 N·m.</li>
+<li>J: $J_{AB}=\pi(200)^4/2=2.51\times10^9$; $J_{BC}=\pi(150)^4/2=7.95\times10^8$; $J_{CD}=\pi(125)^4/2=3.83\times10^8$ mm⁴.</li>
+<li>τ: $\tau_{AB}=\dfrac{7\times10^6(200)}{2.51\times10^9}=0.56$ MPa; $\tau_{BC}=\dfrac{4\times10^6(150)}{7.95\times10^8}=0.75$ MPa; $\tau_{CD}=\dfrac{3\times10^6(125)}{3.83\times10^8}=0.98$ MPa (max, smallest shaft).</li>
+<li>φ: $\phi_{AB}=\dfrac{-7\times10^6(2000)}{2.51\times10^9(20\,000)}=-2.79\times10^{-4}$; $\phi_{BC}=+3.69\times10^{-4}$; $\phi_{CD}=-1.56\times10^{-4}$ rad.</li>
+<li>$\phi_{D/A}=-2.79+3.69-1.56=-0.66\times10^{-4}$ rad ≈ $-6.6\times10^{-5}$ rad (the slide rounds to $-6.7\times10^{-5}$).</li></ol></details>
+<p class="src">Note: one slide labels the AB stress "τmaxCD"; it is the AB value (0.56 MPa).</p></div>
+
+<div class="ex" id="c20-e3"><h4>Example 20.3 (design): hollow vs solid</h4>
+<div class="exq">A shaft carries T = 2 kN·m with τ<sub>allow</sub> = 60 MPa. (a) Minimum solid diameter. (b) A tube with $c_i=0.8c_o$: minimum outer diameter, and mass ratio tube/solid.</div>
+<details><summary>Step-by-step solution</summary><ol class="sol">
+<li>(a) $d=\left(\dfrac{16T}{\pi\tau}\right)^{1/3}=\left(\dfrac{16(2\times10^6)}{\pi(60)}\right)^{1/3}=55.4$ mm.</li>
+<li>(b) $J/c_o=\dfrac{\pi c_o^3(1-0.8^4)}{2}=0.927c_o^3$; need $T/\tau=33\,333$ mm³ ⇒ $c_o=33.0$ mm, $d_o=66.1$ mm.</li>
+<li>Areas: solid $\pi(27.7)^2=2410$ mm²; tube $\pi(33.0^2-26.4^2)=1232$ mm². Ratio ≈ 0.51: the tube uses about half the material, because material near the centre carries little stress.</li></ol></details></div>
+</section>
+
+<section id="c20-mist">
+<h2>Common mistakes</h2>
+<ul class="mist">
+<li>Using the applied torque instead of the internal torque of each segment.</li>
+<li>Using the diameter instead of the radius in $J=\pi c^4/2$ (or mixing the two formulas).</li>
+<li>Mixing units: G in GPa with T in N·m. Convert to N·mm and MPa.</li>
+<li>Giving φ in degrees without converting, or dropping signs before adding segment twists.</li>
+<li>Using the torsion formula for non-circular sections.</li>
+</ul>
+</section>
+
+<section id="c20-sum">
+<h2>Summary</h2>
+<div class="key" data-copy="τ = Tρ/J ; τ_max = Tc/J ; φ = Σ TL/(JG) ; J = πc⁴/2 solid">$$\tau=\frac{T\rho}{J},\quad \phi=\sum\frac{T_iL_i}{J_iG_i},\quad J=\frac{\pi c^4}{2}$$</div>
+<p>Analogies: axial $\delta=NL/EA$ ↔ torsion $\phi=TL/JG$ ↔ bending $1/\rho=M/EI$.</p>
+<p>Readings: Krenk & Høgsberg §11.3; Hibbeler §10.1, 10.2, 10.4.</p>
+</section>
+
+<section id="c20-pq">
+<h2>Practice questions</h2>
+<div class="pq" id="c20-p1"><span class="lv l1">L1</span> A 40 mm solid shaft carries 500 N·m. τ<sub>max</sub>?
+<details><summary>Answer</summary>$16T/\pi d^3=16(5\times10^5)/(\pi\cdot64\,000)=39.8$ MPa.</details></div>
+<div class="pq" id="c20-p2"><span class="lv l2">L2</span> Same shaft, L = 1.5 m, G = 80 GPa. Angle of twist in degrees?
+<details><summary>Answer</summary>$J=\pi(20)^4/2=2.513\times10^5$; $\phi=5\times10^5(1500)/(2.513\times10^5\cdot80\,000)=0.0373$ rad = 2.14°.</details></div>
+<div class="pq" id="c20-p3"><span class="lv l3">L3</span> A tube, outer diameter 60 mm, inner 50 mm, carries 800 N·m. τ at the outer and inner surfaces?
+<details><summary>Answer</summary>$J=\pi(30^4-25^4)/2=6.58\times10^5$ mm⁴. Outer: $8\times10^5(30)/J=36.4$ MPa; inner: $\times25/30=30.4$ MPa.</details></div>
+<div class="pq" id="c20-p4"><span class="lv l4">L4</span> A shaft fixed at A has 1.2 kN·m at B (x = 1 m) and 0.5 kN·m in the opposite sense at C (x = 2 m, free end). d = 50 mm, G = 77 GPa. Find τ<sub>max</sub> and the rotation of C.
+<details><summary>Answer</summary>$T_{BC}=0.5$, $T_{AB}=0.5-1.2=-0.7$ kN·m (signs relative to the 0.5 sense). $J=6.136\times10^5$ mm⁴; $\tau_{max}=0.7\times10^6(25)/J=28.5$ MPa in AB. $\phi_C=\dfrac{(-0.7+0.5)\times10^6(1000)}{6.136\times10^5(77\,000)}=-4.23\times10^{-3}$ rad (C turns in the 1.2 kN·m sense).</details></div>
+</section>

@@ -1,0 +1,168 @@
+<section id="c09-obj">
+<h2>Learning objectives</h2>
+<ul class="obj">
+<li>Find $V(x)$ and $M(x)$ in each segment of a beam with point loads by cutting and using equilibrium.</li>
+<li>Draw shear force (SFD) and bending moment (BMD) diagrams with the lecturer's sign convention.</li>
+<li>Explain the "jump" in V at a point load and the kink in M.</li>
+<li>Use $dM/dx=V$: slope of the BMD = value of the SFD; maximum M where V changes sign.</li>
+</ul>
+</section>
+
+<section id="c09-idea">
+<h2>The big idea</h2>
+<div class="plain">
+<p><b>In plain words.</b> Cut the beam at a distance $x$. The piece on one side must be in equilibrium, so the cut face carries a vertical force $V$ (shear) and a moment $M$ (bending) that balance everything on that piece. Write $V$ and $M$ as functions of $x$ for each segment between loads, then plot them. The BMD shows where the beam bends most, which is where bending stress is largest (Chapter 16).</p>
+<p><b>Shortcut thinking:</b> walking from left to right, an upward force makes the SFD jump up, a downward force makes it jump down. The BMD is the running area under the SFD.</p>
+</div>
+<p class="bm"><b>BM:</b> Daya ricih V = jumlah daya menegak pada satu bahagian. Momen lentur M = jumlah momen di titik potongan. Di mana ada beban titik, gambarajah V "melompat" sebanyak beban itu dan M berubah cerun. M maksimum bila V = 0 (tukar tanda).</p>
+</section>
+
+<section id="c09-sign">
+<h2>Sign convention (recap of Krenk Fig 3.2)</h2>
+<figure class="dg">
+<svg viewBox="0 0 600 170" role="img" aria-label="Positive V and M on the faces of a cut">
+<rect width="600" height="170" class="bgp"/>
+<rect x="60" y="60" width="200" height="36" class="fill-b"/><rect x="340" y="60" width="200" height="36" class="fill-b"/>
+<path d="M60 96 H260 M340 96 H540" class="dash"/>
+<path d="M262 96 V140" class="d-f" marker-end="url(#ar)"/><text x="268" y="146" class="d-tr">+V</text>
+<path d="M272 108 A30 30 0 0 0 272 48" class="d-m" marker-end="url(#ap)"/><text x="282" y="40" class="d-tp">+M</text>
+<path d="M338 60 V18" class="d-f" marker-end="url(#ar)"/><text x="310" y="22" class="d-tr">+V</text>
+<path d="M328 108 A30 30 0 0 1 328 48" class="d-m" marker-end="url(#ap)"/>
+<text x="110" y="50" class="d-t">left part</text><text x="400" y="50" class="d-t">right part</text>
+<text x="60" y="162" class="d-ts">dashed = reference line (tension side for +M) · +M = sagging (smile)</text>
+</svg>
+<figcaption>Fig 9.1 Keeping the left part: +V acts down and +M anticlockwise on its right face. Keeping the right part: +V up, +M clockwise on its left face.</figcaption>
+</figure>
+<ul>
+<li>Equivalent rule: <b>V</b> at a section = sum of the upward forces to the left of the cut (or downward forces to the right).</li>
+<li><b>M</b> at a section = sum of the clockwise moments about the cut of the forces to the left (or anticlockwise of those to the right). Sagging = positive.</li>
+<li><b>Plotting (lecture slide 15):</b> positive M is always plotted on the same side as the reference line, i.e. on the tension side. With the reference line along the bottom, a sagging BMD hangs below the axis. In the diagrams here, SFD + is plotted above and BMD + below the axis, as in the lecture.</li>
+</ul>
+<p class="tip">In the exam, say which convention you use (one line + a small sketch of positive N, V, M). Plotting M on the tension side is common in structural engineering; markers accept either side if labelled.</p>
+</section>
+
+<section id="c09-rel">
+<h2>Observations from the lecture (slides 15–16)</h2>
+<ul>
+<li>Sudden changes in SF and BM occur where a force is applied.</li>
+<li>The <b>jump</b> in the SFD at a point load equals the value of that external force.</li>
+<li>At the jump in SF the BMD changes slope (a kink).</li>
+<li>The slope of the BMD equals the value of the SF in that part: $\dfrac{dM}{dx}=V$ (SF is the derivative of BM, using the same reference system).</li>
+<li>Where SF changes sign (passes through zero), M has a maximum or minimum.</li>
+<li>M is zero at pin and roller supports at the ends of a beam (and at free ends), unless a couple is applied there.</li>
+</ul>
+<div class="key" data-copy="dM/dx = V ; jump in V = point load ; M(end pin/roller) = 0">$$\frac{dM}{dx}=V\qquad \Delta V\big|_{\text{point load }P}=-P\ (\text{downward }P)\qquad M_{\text{pin/roller end}}=0$$</div>
+</section>
+
+<section id="c09-steps">
+<h2>Step-by-step: SFD and BMD for point loads</h2>
+<ol class="steps">
+<li><b>Reactions</b> from $\sum F_y=0$ and $\sum M_A=0$.</li>
+<li><b>Points of interest:</b> supports and every point load (also couples).</li>
+<li><b>For each segment</b> cut at distance $x$ from A (keep the left part). Draw $V$ down and $M$ anticlockwise on the cut face.</li>
+<li>$\sum F_y=0\Rightarrow V(x)$; $\sum M_{\text{cut}}=0\Rightarrow M(x)$. Use $(x-a)$ as the lever arm for a load at $x=a$.</li>
+<li><b>Evaluate</b> at the segment ends; plot. SFD: horizontal lines with jumps. BMD: straight lines with kinks at loads.</li>
+<li><b>Check:</b> V at the right end equals minus the right reaction; M at the end supports is 0; $M_{\max}$ where $V$ changes sign; area of SFD between two points = change in M.</li>
+</ol>
+</section>
+
+<section id="c09-ex">
+<h2>Worked examples</h2>
+<figure class="dg">
+<svg viewBox="0 0 600 380" role="img" aria-label="Simply supported beam with 3 kN at 1 m, SFD and BMD">
+<rect width="600" height="380" class="bgp"/>
+<path d="M80 70 H480" class="mem2"/><use href="#pin" x="80" y="70"/><use href="#roller" x="480" y="70"/>
+<path d="M180 20 V62" class="d-f" marker-end="url(#ar)"/><text x="188" y="34" class="d-tr">3 kN</text>
+<text x="66" y="58" class="d-t">A</text><text x="172" y="58" class="d-t">B</text><text x="488" y="58" class="d-t">D</text>
+<text x="120" y="120" class="d-tb">1 m</text><text x="320" y="120" class="d-tb">3 m</text>
+<text x="30" y="125" class="d-tg">2.25 kN</text><text x="470" y="125" class="d-tg">0.75 kN</text>
+<path d="M80 190 H480" class="d-ax"/><text x="20" y="194" class="d-t">V</text>
+<rect x="80" y="150" width="100" height="40" class="area-p"/><rect x="180" y="190" width="300" height="14" class="area-n"/>
+<text x="100" y="146" class="d-tg">+2.25</text><text x="300" y="222" class="d-tr">−0.75 kN</text>
+<path d="M190 150 V204" class="dash"/><text x="196" y="178" class="d-ts">jump = 3 kN</text>
+<path d="M80 290 H480" class="d-ax"/><text x="20" y="294" class="d-t">M</text>
+<path d="M80 290 L180 350 L480 290 Z" class="area-p"/>
+<text x="150" y="372" class="d-tp">+2.25 kN·m (max, where V changes sign)</text>
+<text x="380" y="282" class="d-ts">plotted on the tension side</text>
+</svg>
+<figcaption>Fig 9.2 Lecture example (W3-11 slides 8–16): 3 kN point load on a 4 m simply supported beam.</figcaption>
+</figure>
+<div class="ex" id="c09-e1"><h4>Example 9.1 (lecture): one point load</h4>
+<div class="exq">Beam AD, span 4 m, pin at A, roller at D, 3 kN downward at B ($x=1$ m). Find the reactions and draw the SFD and BMD.</div>
+<details><summary>Step-by-step solution</summary><ol class="sol">
+<li><b>Reactions:</b> $\sum M_A$: $4y_D-3(1)=0\Rightarrow y_D=0.75$ kN. $\sum F_y$: $y_A=3-0.75=2.25$ kN. $x_A=0$.</li>
+<li><b>Segment AB</b> ($0&lt;x&lt;1$): $\sum F_y$: $2.25-V=0\Rightarrow V=2.25$ kN. $\sum M_{\text{cut}}$: $M-2.25x=0\Rightarrow M=2.25x$; $M(0)=0$, $M(1)=2.25$ kN·m.</li>
+<li><b>Segment BD</b> ($1&lt;x&lt;4$): $2.25-3-V=0\Rightarrow V=-0.75$ kN. $M-2.25x+3(x-1)=0\Rightarrow M=2.25x-3(x-1)$; $M(1)=2.25$, $M(4)=9-9=0$ ✓.</li>
+<li><b>Jump at B:</b> $2.25-(-0.75)=3$ kN = the applied load ✓.</li>
+<li><b>Max moment</b> at B where V changes sign: $M_{\max}=2.25$ kN·m. Slope of M: $+2.25$ on AB (= V), $-0.75$ on BD (= V) ✓. The BMD is steeper on AB because |V| is larger.</li></ol></details></div>
+
+<figure class="dg">
+<svg viewBox="0 0 600 380" role="img" aria-label="Beam with 15 N and 20 N loads, SFD and BMD">
+<rect width="600" height="380" class="bgp"/>
+<path d="M80 70 H480" class="mem2"/><use href="#pin" x="80" y="70"/><use href="#roller" x="480" y="70"/>
+<path d="M160 20 V62" class="d-f" marker-end="url(#ar)"/><text x="168" y="34" class="d-tr">15 N</text>
+<path d="M320 20 V62" class="d-f" marker-end="url(#ar)"/><text x="328" y="34" class="d-tr">20 N</text>
+<text x="66" y="58" class="d-t">A</text><text x="488" y="58" class="d-t">D</text>
+<text x="112" y="120" class="d-tb">1 m</text><text x="232" y="120" class="d-tb">2 m</text><text x="392" y="120" class="d-tb">2 m</text>
+<text x="40" y="125" class="d-tg">20 N</text><text x="470" y="125" class="d-tg">15 N</text>
+<path d="M80 200 H480" class="d-ax"/><text x="20" y="204" class="d-t">V</text>
+<rect x="80" y="160" width="80" height="40" class="area-p"/><rect x="160" y="190" width="160" height="10" class="area-p"/><rect x="320" y="200" width="160" height="30" class="area-n"/>
+<text x="96" y="154" class="d-tg">+20</text><text x="220" y="184" class="d-tg">+5</text><text x="380" y="248" class="d-tr">−15 N</text>
+<path d="M80 280 H480" class="d-ax"/><text x="20" y="284" class="d-t">M</text>
+<path d="M80 280 L160 320 L320 340 L480 280 Z" class="area-p"/>
+<text x="140" y="338" class="d-tp">20</text><text x="306" y="360" class="d-tp">30 N·m (max)</text>
+</svg>
+<figcaption>Fig 9.3 SF &amp; BM Diagram Example 1 (W3-11 slides 17–19).</figcaption>
+</figure>
+<div class="ex" id="c09-e2"><h4>Example 9.2 (lecture Example 1, exam level): two point loads</h4>
+<div class="exq">Simply supported beam AD, span 5 m. 15 N down at $x=1$ m, 20 N down at $x=3$ m. Draw the SFD and BMD; how are they related?</div>
+<details><summary>Step-by-step solution</summary><ol class="sol">
+<li><b>Reactions:</b> $\sum M_A$: $5y_D-15(1)-20(3)=0\Rightarrow y_D=15$ N. $y_A=35-15=20$ N.</li>
+<li><b>$0&lt;x&lt;1$:</b> $V=20$ N; $M=20x$ → $M(1)=20$ N·m.</li>
+<li><b>$1&lt;x&lt;3$:</b> $V=20-15=5$ N; $M=20x-15(x-1)$ → $M(3)=60-30=30$ N·m.</li>
+<li><b>$3&lt;x&lt;5$:</b> $V=20-15-20=-15$ N; $M=20x-15(x-1)-20(x-3)$ → $M(5)=100-60-40=0$ ✓.</li>
+<li><b>Relationship:</b> slopes of BMD are 20, 5, −15 = the SF values. V changes sign at $x=3$ m → $M_{\max}=30$ N·m there. Area check: SFD area from 0 to 3 = $20(1)+5(2)=30$ = M(3) ✓.</li></ol></details></div>
+
+<div class="ex" id="c09-e3"><h4>Example 9.3 (university level): beam with an overhang</h4>
+<div class="exq">Beam ABC: pin at A ($x=0$), roller at B ($x=4$ m), free end C ($x=6$ m). 10 kN down at $x=2$ m; 6 kN down at C. Draw SFD and BMD; find the maximum sagging and hogging moments.</div>
+<details><summary>Step-by-step solution</summary><ol class="sol">
+<li><b>Reactions:</b> $\sum M_A$: $4y_B-10(2)-6(6)=0\Rightarrow y_B=14$ kN; $y_A=16-14=2$ kN.</li>
+<li><b>$0&lt;x&lt;2$:</b> $V=2$, $M=2x$ → $M(2)=4$ kN·m.</li>
+<li><b>$2&lt;x&lt;4$:</b> $V=2-10=-8$, $M=2x-10(x-2)$ → $M(4)=8-20=-12$ kN·m.</li>
+<li><b>$4&lt;x&lt;6$:</b> $V=-8+14=6$, $M=2x-10(x-2)+14(x-4)$ → $M(6)=12-40+28=0$ ✓ (free end).</li>
+<li><b>Results:</b> max sagging $+4$ kN·m at the load; max hogging $-12$ kN·m over support B. V changes sign at $x=2$ (+2→−8) and at $x=4$ (−8→+6): both are extremes of M.</li>
+<li>Zero moment (contraflexure) between: $2x-10(x-2)=0\Rightarrow x=2.5$ m.</li></ol></details></div>
+</section>
+
+<section id="c09-mist">
+<h2>Common mistakes</h2>
+<ul class="mist">
+<li><b>Lever arm $x$ instead of $(x-a)$</b> for a load at $x=a$.</li>
+<li><b>Sign of V when keeping the right part:</b> on the right part's left face, +V acts upward.</li>
+<li><b>Forgetting the reaction jump</b> at an interior support (Example 9.3, at B the SFD jumps up by 14).</li>
+<li><b>Assuming M is maximum at mid-span.</b> It is where V = 0 or changes sign.</li>
+<li><b>Not labelling values and signs</b> on the diagrams: marks are lost even if the shape is right.</li>
+</ul>
+</section>
+
+<section id="c09-sum">
+<h2>Summary</h2>
+<div class="sum"><ul>
+<li>V(x) from $\sum F_y$, M(x) from $\sum M$ at the cut, segment by segment.</li>
+<li>Point loads: SFD constant between loads with jumps equal to the loads; BMD linear with kinks.</li>
+<li>$dM/dx=V$; $M_{\max}$ where V changes sign; M = 0 at end pins, rollers and free ends.</li>
+</ul></div>
+</section>
+
+<section id="c09-pq">
+<h2>Practice questions</h2>
+<div class="pq" id="c09-p1"><span class="lv l1">L1</span> A 6 m simply supported beam carries 12 kN at mid-span. Give $V$ and $M_{\max}$.
+<details><summary>Show worked answer</summary>Reactions 6 kN each. $V=+6$ then $-6$ kN. $M_{\max}=6\times3=18$ kN·m $=PL/4$.</details></div>
+<div class="pq" id="c09-p2"><span class="lv l2">L2</span> A cantilever of length 3 m, fixed at A ($x=0$), with 5 kN down at the free end. Find $V(x)$, $M(x)$.
+<details><summary>Show worked answer</summary>Keep the right part: $V=+5$ kN (upward on its left face balances the 5 kN). $M$ on right part's left face (clockwise +): $M+5(3-x)=0\Rightarrow M=-5(3-x)$; $M(0)=-15$ kN·m (hogging), $M(3)=0$.</details></div>
+<div class="pq" id="c09-p3"><span class="lv l3">L3</span> Simply supported beam, span 8 m: 10 kN at 2 m and 10 kN at 6 m. Draw SFD and BMD.
+<details><summary>Show worked answer</summary>Symmetric: $y_A=y_D=10$ kN. $V=10$ (0–2), 0 (2–6), −10 (6–8). $M=10x$ up to 20 kN·m at 2 m, constant 20 kN·m between the loads (pure bending, V = 0), back to 0 at 8 m.</details></div>
+<div class="pq" id="c09-p4"><span class="lv l4">L4</span> In Example 9.3, where should the 10 kN load be placed (between A and B) so that the sagging and hogging moments are equal in magnitude?
+<details><summary>Show worked answer</summary>Load at $x=a$: $4y_B=10a+36\Rightarrow y_B=2.5a+9$; $y_A=7-2.5a$. Sagging $M(a)=a(7-2.5a)$; hogging at B $=-6(2)=-12$ (from the overhang alone). Set $a(7-2.5a)=12\Rightarrow2.5a^2-7a+12=0$: discriminant $49-120&lt;0$, no solution: max sagging is at most $7^2/(4\times2.5)=4.9$ kN·m (at $a=1.4$ m), so hogging always governs.</details></div>
+</section>
+<p class="src">Sources: Lecture W3 (11) Internal forces distributions: shear force and bending, slides 5–19 (Example 1 on slides 17–19). Krenk &amp; Høgsberg §3.1–3.2.</p>

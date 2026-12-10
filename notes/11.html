@@ -1,0 +1,179 @@
+<section id="c11-obj">
+<h2>Learning objectives</h2>
+<ul class="obj">
+<li>Draw N, V and M diagrams for frames with rigid corners and inclined members.</li>
+<li>Treat every change of shape (corner, hinge) as a point of interest and use local axes along each member.</li>
+<li>Recognise two-force members in a three-hinge frame (only N, no V or M).</li>
+<li>Combine load cases by superposition (Krenk Ex. 3.18–3.20).</li>
+<li>Solve the Examples Class problems: inclined load on a frame, beam with an applied couple, full beam with couple + inclined load + UDL.</li>
+</ul>
+</section>
+
+<section id="c11-idea">
+<h2>The big idea</h2>
+<div class="plain">
+<p><b>In plain words.</b> A frame is a structure of members joined by <b>rigid connections</b>: a corner keeps its angle, so it can pass bending moment from one member to the next (a pin cannot). To draw internal force diagrams for a frame you do exactly what you did for beams, member by member, but for each member you measure N along that member and V perpendicular to it. The dashed reference line is drawn on the inside of the frame and moves round the corners with it.</p>
+<p><b>Rigid corner rule:</b> with no couple applied at the corner, the bending moment just before the corner equals the bending moment just after it. Axial force in one member becomes shear in the other (they swap at a 90° corner).</p>
+</div>
+<p class="bm"><b>BM:</b> Kerangka (frame) = anggota disambung tegar. Titik penting baru: di mana bentuk struktur berubah (bucu). Di bucu tegar, M sama di kedua-dua belah. Untuk anggota condong, uraikan semua daya selari (N) dan serenjang (V) dengan paksi anggota.</p>
+</section>
+
+<section id="c11-steps">
+<h2>Step-by-step: internal forces in frames</h2>
+<ol class="steps">
+<li><b>Reactions</b> of the whole frame. For a three-hinge frame, add the extra equation $M=0$ at the internal hinge (take moments of one part about the hinge).</li>
+<li><b>Points of interest:</b> supports, loads, ends of distributed loads, and every <b>change of shape</b> (corners, hinges).</li>
+<li><b>Draw the reference line</b> (dashed) along the inside of the frame; it defines which side is "bottom" for each member.</li>
+<li><b>For each member</b> choose a local $x$ along it. Cut, keep the simpler part, draw N along the member (tension +), V perpendicular, M with the sign convention relative to the reference line.</li>
+<li><b>Resolve</b> every force on the kept part into components along and perpendicular to the member (for 45° members: factor $1/\sqrt2$).</li>
+<li>Equilibrium: $\sum F_\parallel\Rightarrow N$, $\sum F_\perp\Rightarrow V$, $\sum M_{\text{cut}}\Rightarrow M$.</li>
+<li><b>Plot</b> each diagram on its member; check M continuity at rigid corners, M = 0 at hinges and pin supports, and that the values at the ends match the reactions.</li>
+</ol>
+</section>
+
+<section id="c11-ex">
+<h2>Worked examples</h2>
+<figure class="dg">
+<svg viewBox="0 0 620 358" role="img" aria-label="L-shaped frame fixed at A with UDL on cantilever BC and its diagrams">
+<rect width="620" height="358" class="bgp"/>
+<path d="M60 260 V100 H260" class="mem2"/><path d="M70 260 V110 H260" class="dash"/>
+<path d="M30 262 H90" class="gnd"/><path d="M34 262 l-8 10 M50 262 l-8 10 M66 262 l-8 10 M82 262 l-8 10" class="hatch"/>
+<path d="M60 70 H260" class="d-q"/><path d="M80 70 V94 M120 70 V94 M160 70 V94 M200 70 V94 M240 70 V94" class="d-q" marker-end="url(#ao)"/>
+<text x="140" y="60" class="d-to">p (total 2pL)</text>
+<text x="40" y="258" class="d-t">A</text><text x="40" y="96" class="d-t">B</text><text x="268" y="104" class="d-t">C</text>
+<text x="20" y="180" class="d-tb">L</text><text x="150" y="130" class="d-tb">2L</text>
+<text x="70" y="300" class="d-tg">y_A = 2pL, M_A = 2pL², x_A = 0</text>
+<g transform="translate(320,30)">
+<text x="0" y="0" class="d-t">N(x)</text><path d="M20 120 V20 H110" class="mem"/><rect x="0" y="20" width="20" height="100" class="area-n"/><text x="-2" y="140" class="d-tr">−2pL</text><text x="60" y="14" class="d-ts">N = 0</text>
+<text x="150" y="0" class="d-t">V(x)</text><path d="M170 120 V20 H260" class="mem"/><path d="M170 20 V0 L260 20 Z" class="area-p"/><text x="140" y="16" class="d-tg">2pL</text><text x="176" y="80" class="d-ts">V = 0</text>
+<text x="0" y="180" class="d-t">M(x)</text><path d="M20 300 V200 H110" class="mem"/><rect x="0" y="200" width="20" height="100" class="area-n"/><path d="M20 200 V176 Q50 196 110 200 Z" class="area-n"/><text x="-10" y="318" class="d-tr">−2pL²</text><text x="40" y="172" class="d-tr">−2pL² (parabola)</text>
+</g>
+</svg>
+<figcaption>Fig 11.1 Lecture W4-13: L-frame with a rigid corner B. Hogging (−) plotted on the outside, away from the reference line.</figcaption>
+</figure>
+<div class="ex" id="c11-e1"><h4>Example 11.1 (lecture W4-13, simple): L-shaped frame with a cantilever UDL</h4>
+<div class="exq">Column AB (height L) fixed at A, rigidly connected at B to a horizontal arm BC of length 2L, which carries a UDL $p$. Find the reactions and the N, V, M diagrams.</div>
+<details><summary>Step-by-step solution</summary><ol class="sol">
+<li><b>Reactions:</b> $\sum F_x$: $x_A=0$. $\sum F_y$: $y_A-2pL=0\Rightarrow y_A=2pL$. $\sum M_A$: the resultant $2pL$ acts at $L$ from the column line: $M_A-2pL(L)=0\Rightarrow M_A=2pL^2$ (anticlockwise).</li>
+<li><b>Arm CB</b> (x from the free end C): keep the part from C to the cut. N: no horizontal force → $N=0$. V: $V-px=0\Rightarrow V=px$ (0 at C, $2pL$ at B). M: $-M-px\cdot\tfrac x2=0\Rightarrow M=-\tfrac{px^2}2$ (0 at C, $-2pL^2$ at B, parabola, hogging).</li>
+<li><b>Column AB</b> (keep the lower part with A; "use the right side of the sign convention"): along the column, $N+2pL=0\Rightarrow N=-2pL$ (compression). Perpendicular: no horizontal force → $V=0$. Moment: $M+2pL^2=0\Rightarrow M=-2pL^2$ (constant).</li>
+<li><b>Check at corner B:</b> M is $-2pL^2$ on both sides ✓ (rigid connection). The arm's shear $2pL$ at B becomes the column's axial force $2pL$ ✓.</li></ol></details></div>
+
+<figure class="dg">
+<svg viewBox="0 0 620 300" role="img" aria-label="Three-hinge frame with reactions and diagrams">
+<rect width="620" height="300" class="bgp"/>
+<path d="M60 200 L180 80 L300 200" class="mem2"/>
+<circle cx="180" cy="80" r="6" class="j"/><use href="#pin" x="60" y="200"/><use href="#pin" x="300" y="200"/>
+<path d="M240 90 V136" class="d-f" marker-end="url(#ar)"/><text x="248" y="104" class="d-tr">F</text>
+<text x="44" y="196" class="d-t">A</text><text x="172" y="70" class="d-t">C</text><text x="310" y="196" class="d-t">B</text>
+<path d="M20 230 H54" class="d-r" marker-end="url(#ag)"/><text x="16" y="250" class="d-tg">F/4</text>
+<path d="M60 266 V232" class="d-r" marker-end="url(#ag)"/><text x="66" y="262" class="d-tg">F/4</text>
+<path d="M340 230 H306" class="d-r" marker-end="url(#ag)"/><text x="324" y="250" class="d-tg">F/4</text>
+<path d="M300 266 V232" class="d-r" marker-end="url(#ag)"/><text x="270" y="282" class="d-tg">3F/4</text>
+<text x="100" y="290" class="d-tb">L</text><text x="240" y="290" class="d-tb">L</text><text x="196" y="150" class="d-tb">height L</text>
+<g transform="translate(360,20)">
+<text x="0" y="12" class="d-t">Results</text>
+<text x="0" y="40" class="d-ts">AC: two-force member</text>
+<text x="0" y="58" class="d-tr">  N = −√2F/4 (C), V = 0, M = 0</text>
+<text x="0" y="86" class="d-ts">CB, from C to load:</text>
+<text x="0" y="104" class="d-tr">  N = 0, V = +√2F/4</text>
+<text x="0" y="132" class="d-ts">CB, from load to B:</text>
+<text x="0" y="150" class="d-tr">  N = −F/√2 (C), V = −√2F/4</text>
+<text x="0" y="178" class="d-ts">M: 0 at A, C, B;</text>
+<text x="0" y="196" class="d-tp">  max FL/4 under the load</text>
+</g>
+</svg>
+<figcaption>Fig 11.2 Lecture W4-14: three-hinge frame, members at 45°, load F at horizontal distance L/2 from C.</figcaption>
+</figure>
+<div class="ex" id="c11-e2"><h4>Example 11.2 (lecture W4-14, exam level): three-hinge frame</h4>
+<div class="exq">Pins at A $(0,0)$ and B $(2L,0)$, hinge at C $(L,L)$; members AC and CB at 45°. A vertical load F acts on CB at horizontal distance $L/2$ from C. Find all reactions and the N, V, M diagrams.</div>
+<details><summary>Step-by-step solution</summary><ol class="sol">
+<li><b>Global:</b> $\sum M_A$: $y_B(2L)-F(1.5L)=0\Rightarrow y_B=3F/4$; $y_A=F/4$.</li>
+<li><b>Hinge C</b> ($M=0$, part AC): $L\,x_A-L\,y_A=0\Rightarrow x_A=y_A=F/4$ (to the right). $\sum F_x$: $x_B=-F/4$ (to the left).</li>
+<li><b>Member AC</b>: no load along it and pinned at both ends → two-force member. The reaction at A $(F/4,F/4)$ points along AC with resultant $\sqrt2F/4$ → $N=-\sqrt2F/4$ (compression), $V=0$, $M=0$.</li>
+<li><b>Member CB, load → B</b> (keep the B part). Axis direction B→C: $(-1,1)/\sqrt2$. Reaction at B: $(-F/4,\,3F/4)$. $\sum F_\parallel$: $N+\tfrac{F/4+3F/4}{\sqrt2}=0\Rightarrow N=-F/\sqrt2$ (C). $\sum F_\perp$: $|V|=\tfrac{3F/4-F/4}{\sqrt2}=\tfrac{\sqrt2F}4$, negative by the convention.</li>
+<li><b>Member CB, C → load:</b> adding F gives $N=-F/\sqrt2+F/\sqrt2=0$ and $V=+\sqrt2F/4$.</li>
+<li><b>Moment under the load</b> (point $(1.5L,\,L/2)$, from the B part): $M=\tfrac{3F}{4}\cdot\tfrac L2-\tfrac F4\cdot\tfrac L2=\tfrac{FL}4$. Linear from 0 at C to $FL/4$ at the load and back to 0 at B.</li>
+<li>Note on lengths: along a 45° member, horizontal distance $x$ corresponds to length $\sqrt2x$; the moment arms in the equations above are horizontal/vertical distances.</li></ol></details></div>
+
+<div class="ex" id="c11-e3"><h4>Example 11.3 (Krenk Ex. 3.20, university level): three-hinge portal frame, superposition</h4>
+<div class="exq">Portal frame: pins A $(0,0)$ and D $(2a,0)$, columns AB and DC of height $a$, beam BC of length $2a$ with an internal hinge E at mid-span. UDL $p$ on BC; horizontal forces $P$ to the right at B and at C. Find the reactions and the moments at the corners B and C. Check by superposing Ex. 3.18 (UDL only) and 3.19 (P only).</div>
+<details><summary>Step-by-step solution</summary><ol class="sol">
+<li><b>Global:</b> $\sum F_x$: $x_A+x_D+2P=0$. $\sum F_y$: $y_A+y_D=2ap$. $\sum M_A$: $y_D(2a)-2ap(a)-2Pa=0\Rightarrow y_D=pa+P$, $y_A=pa-P$.</li>
+<li><b>Hinge E</b> (left part ABE, $M_E=0$): $y_A$: $-a\,y_A$; $x_A$ (at $a$ below E): $+a\,x_A$; UDL on BE ($pa$ at $a/2$ left of E): $+pa^2/2$; P at B is level with E: 0. $\Rightarrow x_A=y_A-\tfrac{pa}2=\tfrac{pa}2-P$. Then $x_D=-2P-x_A=-\tfrac{pa}2-P$.</li>
+<li><b>Superposition check.</b> UDL only (3.18): $y_A=y_D=pa$, $x_A=pa/2$, $x_D=-pa/2$. P only (3.19): $y_A=-P$, $y_D=P$, $x_A=x_D=-P$. Sum: $y_A=pa-P$, $y_D=pa+P$, $x_A=pa/2-P$, $x_D=-pa/2-P$ ✓ identical.</li>
+<li><b>Corner B</b> (beam just right of B; keep the column AB): $M_B=-a\,x_A=Pa-\tfrac{pa^2}2$.</li>
+<li><b>Corner C</b> (keep the column DC): $M_C=a\,x_D=-Pa-\tfrac{pa^2}2$.</li>
+<li><b>Interpretation:</b> the UDL alone gives equal hogging corners $-pa^2/2$; the horizontal forces add $\pm Pa$ (anti-symmetric sway). This is the lecture's link to "vertical loads + seismic action" combinations: the combined BMD is the sum of the symmetric and anti-symmetric diagrams. M = 0 at A, D and E (hinges).</li></ol></details></div>
+
+<figure class="dg">
+<svg viewBox="0 0 620 400" role="img" aria-label="Examples class final exercise beam and diagrams">
+<rect width="620" height="400" class="bgp"/>
+<path d="M80 80 H500" class="mem2"/><use href="#roller" x="80" y="80"/><use href="#pin" x="500" y="80"/>
+<path d="M136 96 A20 20 0 1 1 156 76" class="d-m" marker-end="url(#ap)"/><text x="110" y="40" class="d-tp">36 kN·m</text>
+<path d="M240 30 L276 74" class="d-f" marker-end="url(#ar)"/><text x="220" y="24" class="d-tr">40 kN @60°</text>
+<path d="M360 46 H500" class="d-q"/><path d="M380 46 V72 M420 46 V72 M460 46 V72 M496 46 V72" class="d-q" marker-end="url(#ao)"/><text x="400" y="38" class="d-to">15 kN/m</text>
+<text x="66" y="68" class="d-t">A</text><text x="148" y="110" class="d-t">C</text><text x="282" y="100" class="d-t">D</text><text x="354" y="100" class="d-t">E</text><text x="508" y="68" class="d-t">B</text>
+<text x="100" y="130" class="d-tb">1</text><text x="210" y="130" class="d-tb">2</text><text x="320" y="130" class="d-tb">1</text><text x="420" y="130" class="d-tb">2 m</text>
+<path d="M80 180 H500" class="d-ax"/><text x="20" y="184" class="d-t">N</text><rect x="290" y="180" width="210" height="16" class="area-n"/><text x="370" y="212" class="d-tr">−20 kN</text>
+<path d="M80 260 H500" class="d-ax"/><text x="20" y="264" class="d-t">V</text>
+<rect x="80" y="236" width="210" height="24" class="area-p"/><path d="M290 260 V278 H360 L500 308 V260 Z" class="area-n"/>
+<text x="140" y="230" class="d-tg">+16.32</text><text x="290" y="294" class="d-tr">−18.32</text><text x="450" y="324" class="d-tr">−48.32</text>
+<path d="M80 340 H500" class="d-ax"/><text x="20" y="344" class="d-t">M</text>
+<path d="M80 340 L150 348 V366 L290 380 L360 374 Q440 360 500 340 Z" class="area-p"/>
+<text x="110" y="360" class="d-tp">16.32</text><text x="150" y="384" class="d-tp">52.32</text><text x="272" y="396" class="d-tp">84.96</text><text x="360" y="394" class="d-tp">66.64</text>
+</svg>
+<figcaption>Fig 11.3 Examples Class W4-15 final exercise: beam with a couple, an inclined load and a UDL.</figcaption>
+</figure>
+<div class="ex" id="c11-e4"><h4>Example 11.4 (Examples Class W4-15 final exercise, exam level)</h4>
+<div class="exq">Beam AB, 6 m: roller at A ($x=0$), pin at B ($x=6$). Clockwise couple 36 kN·m at C ($x=1$); 40 kN at 60° to the beam, down and to the right, at D ($x=3$); UDL 15 kN/m from E ($x=4$) to B. (i) Reactions; (ii) equations for N, V, M; (iii) diagrams.</div>
+<details><summary>Step-by-step solution</summary><ol class="sol">
+<li><b>Load components at D:</b> $40\cos60^\circ=20$ kN (→), $40\sin60^\circ=34.64$ kN (↓).</li>
+<li><b>(i) Reactions.</b> $\sum F_x$: $x_B+20=0\Rightarrow x_B=-20$ kN (to the left; the roller at A takes none). $\sum M_B$ (anticlockwise +): $-6y_A-36+34.64(3)+30(1)=0\Rightarrow y_A=97.92/6=16.32$ kN. $\sum F_y$: $y_B=34.64+30-16.32=48.32$ kN.</li>
+<li><b>(ii) A–C</b> ($0&lt;x&lt;1$): $N=0$, $V=16.32$, $M=16.32x$ → $M(1)=16.32$ kN·m.</li>
+<li><b>C–D</b> ($1&lt;x&lt;3$): $N=0$, $V=16.32$, $M=16.32x+36$ (clockwise couple → jump of +36) → $M(1^+)=52.32$, $M(3)=84.96$ kN·m.</li>
+<li><b>D–E</b> ($3&lt;x&lt;4$): $N+20=0\Rightarrow N=-20$ kN (C). $V=16.32-34.64=-18.32$ kN. $M=16.32x+36-34.64(x-3)$ → $M(4)=66.64$ kN·m.</li>
+<li><b>E–B</b> ($4&lt;x&lt;6$): $N=-20$ kN. $V=-18.32-15(x-4)$ → $V(6)=-48.32$ kN ✓ $=-y_B$. $M=16.32x+36-34.64(x-3)-7.5(x-4)^2$ → $M(6)=97.92+36-103.92-30=0$ ✓.</li>
+<li><b>(iii)</b> Max M = 84.96 kN·m at D (V changes sign from +16.32 to −18.32). Diagrams as in Fig 11.3.</li></ol></details></div>
+
+<div class="ex" id="c11-e5"><h4>Example 11.5 (Examples Class polls): quick diagram recognition</h4>
+<div class="exq">(a) L-frame: column AB fixed at A, beam BC with a 10 kN load at C inclined at 45° (down and towards B). Which N diagram is correct? (b) Beam: pin A ($x=0$), clockwise couple 60 kN·m at C ($x=3$), roller B ($x=6$), overhang to E ($x=9$) with UDL 10 kN/m on DE ($x=7$ to 9). Give the BMD values.</div>
+<details><summary>Step-by-step solution</summary><ol class="sol">
+<li>(a) Components: 7.07 kN horizontal (towards B), 7.07 kN down. The beam between B and C is pushed towards B: $N_{BC}=-7.1$ kN (C); beyond C, $N=0$. The column carries the vertical component: $N_{AB}=-7.1$ kN (C). → <b>Case 2</b> (80% of the class chose it).</li>
+<li>(b) Reactions: $\sum M_A$: $6y_B-20(8)-60=0\Rightarrow y_B=36.67$ kN; $y_A=20-36.67=-16.67$ kN (down).</li>
+<li>$M(3^-)=-16.67(3)=-50$ kN·m; the clockwise couple makes M jump by +60 → $M(3^+)=+10$; $M(6)=-16.67(6)+60=-40$; $M(7)=-20(1)=-20$ (from the overhang); $M(9)=0$. → <b>Case 1</b>: −50, +10, −40, −20, 0.</li></ol></details></div>
+</section>
+
+<section id="c11-mist">
+<h2>Common mistakes</h2>
+<ul class="mist">
+<li><b>Not making corners points of interest.</b> N and V swap at a 90° corner.</li>
+<li><b>Using horizontal/vertical components for N and V on an inclined member.</b> Resolve along and perpendicular to the member.</li>
+<li><b>Forgetting $M=0$ at an internal hinge</b>: it is the extra equation that makes a three-hinge frame solvable.</li>
+<li><b>Discontinuous M at a rigid corner</b> without an applied couple: a sign slip.</li>
+<li><b>Couple sign:</b> clockwise couple → M jumps up (+) when moving left to right.</li>
+</ul>
+</section>
+
+<section id="c11-sum">
+<h2>Summary</h2>
+<div class="sum"><ul>
+<li>Frames: rigid joints transmit M; every change in shape is a point of interest.</li>
+<li>Local axes per member; reference line inside the frame.</li>
+<li>Three-hinge frame: 4 reactions, 3 global equations + $M_{\text{hinge}}=0$. Unloaded hinged members are two-force members (N only).</li>
+<li>Superposition: symmetric (vertical) + anti-symmetric (horizontal) load cases add.</li>
+</ul></div>
+</section>
+
+<section id="c11-pq">
+<h2>Practice questions</h2>
+<div class="pq" id="c11-p1"><span class="lv l1">L1</span> In Example 11.1, what are N, V and M in the column if the UDL is replaced by a point load P at C?
+<details><summary>Show worked answer</summary>$N=-P$, $V=0$, $M=-2PL$ (constant); arm: $V=P$, $M=-Px$ from C.</details></div>
+<div class="pq" id="c11-p2"><span class="lv l2">L2</span> In Example 11.2 move F to the mid-point of AC (horizontal distance L/2 from A). Find the reactions.
+<details><summary>Show worked answer</summary>$\sum M_A$: $2Ly_B-F(L/2)=0\Rightarrow y_B=F/4$, $y_A=3F/4$. Hinge C, part CB (unloaded): B is at $(+L,-L)$ from C, so $M_C=L\,y_B+L\,x_B=0\Rightarrow x_B=-F/4$; then $x_A=F/4$. (Mirror image of the lecture example.)</details></div>
+<div class="pq" id="c11-p3"><span class="lv l3">L3</span> In Example 11.4, find the position of zero shear inside E–B if the UDL were 5 kN/m instead (all else equal).
+<details><summary>Show worked answer</summary>Now $y_A=(-36+103.92+10)/6=12.99$; V on D–E $=12.99-34.64=-21.65$ &lt; 0 and only gets more negative → no zero inside E–B. Max M stays at D: $M=12.99(3)+36=74.97$ kN·m.</details></div>
+<div class="pq" id="c11-p4"><span class="lv l4">L4</span> In Example 11.3 with $p=10$ kN/m, $a=4$ m, what P makes the corner B moment zero?
+<details><summary>Show worked answer</summary>$M_B=Pa-pa^2/2=0\Rightarrow P=pa/2=20$ kN. Then $M_C=-Pa-pa^2/2=-80-80=-160$ kN·m.</details></div>
+</section>
+<p class="src">Sources: Lecture W4 (13) Internal forces in frames (1), slides 2–5; W4 (14) Internal forces in frames (2): three-hinge frame and Krenk Ex. 3.20, slides 2–8; Examples Class W4 (15), polls and final exercise (slides 2–8). Krenk &amp; Høgsberg §3.5 (mandatory), Ex. 3.18–3.20.</p>

@@ -1,0 +1,82 @@
+<section id="t4-info">
+<h2>About this tutorial</h2>
+<p>Week 4: beams with overhangs, inclined beams and frames: reactions, N/V/M equations and diagrams (Chapters <a href="#c09">9</a>–<a href="#c11">11</a>). For frames, work member by member and check moment equilibrium at every rigid joint. Conventions: tension +; anticlockwise + in equilibrium equations; M + sagging (for vertical/inclined members, state which face is in tension).</p>
+<div class="db"><b>Data Book:</b> §1.6 Trigonometry pp.7–8 (resolving along inclined members); §7.2 Beam tables pp.121–123 (checks).</div>
+</section>
+
+<section id="t4-e1">
+<h2>Exercise 1: beam with an overhang and two UDLs [10 marks]</h2>
+<div class="ex" id="t4-q1"><div class="exq">Pin A (x = 0), roller B (x = 6 m), free end C (x = 9 m). 18 kN/m on AB and 30 kN/m on BC. (Ans. y<sub>B</sub> = 166 kN, y<sub>A</sub> = 31.5 kN)</div>
+<details><summary>Step-by-step solution</summary><ol class="sol">
+<li>$x_A=0$. Resultants: 108 kN at 3 m; 90 kN at 7.5 m. <span class="ms">1</span></li>
+<li>$\sum M_B$: $-6y_A+108(3)-90(1.5)=0$ ⇒ $y_A=31.5$ kN; $y_B=198-31.5=166.5$ kN. <span class="ms">2</span></li>
+<li>AB: $V=31.5-18x$, $M=31.5x-9x^2$. V = 0 at x = 1.75 m ⇒ $M_{max}=27.6$ kN·m; M = 0 again at x = 3.5 m; $M_B=189-324=-135$ kN·m. <span class="ms">3</span></li>
+<li>BC (u from C): $V=30u$, $M=-15u^2$ ⇒ $M_B=-135$ ✓. V jumps at B from −76.5 to +90 (= y<sub>B</sub> = 166.5). <span class="ms">2</span></li>
+<li>Diagrams: V linear +31.5 → −76.5, jump, +90 → 0; M parabola 0 → 27.6 → 0 (3.5 m) → −135 → 0. N = 0. <span class="ms">2</span></li></ol></details></div>
+</section>
+
+<section id="t4-e2">
+<h2>Exercise 2: inclined beam (30°) [12 marks]</h2>
+<div class="ex" id="t4-q2"><div class="exq">Inclined beam AB at 30°: pin at A, roller at B that resists horizontal force only (B is 8 m horizontally and $8\tan30°=4.62$ m vertically from A). Vertical (gravity) load 10 kN/m over the first 4 m of horizontal projection; 30 kN vertical at x = 6 m. (Ans. y<sub>A</sub> = 70 kN, x<sub>B</sub> = −x<sub>A</sub> = −56.3 kN)</div>
+<details><summary>Step-by-step solution</summary><ol class="sol">
+<li>$\sum F_y$: $y_A=40+30=70$ kN. <span class="ms">1</span></li>
+<li>$\sum M_A$: $-40(2)-30(6)-4.62x_B=0$ ⇒ $x_B=-56.3$ kN (←); $\sum F_x$ ⇒ $x_A=+56.3$ kN (→). <span class="ms">2</span></li>
+<li>Resolve the left-part resultant (H = 56.3 →, vertical R(x) ↑) along and perpendicular to the beam: $N=-(H\cos30°+R\sin30°)$, $V=R\cos30°-H\sin30°$. <span class="ms">2</span></li>
+<li>0 ≤ x ≤ 4 (R = 70 − 10x): $N=-(83.8-5x)$: −83.8 → −63.8 kN; $V=32.5-8.66x$: 32.5 → −2.2 kN (zero at x = 3.75 m). <span class="ms">2</span></li>
+<li>4 ≤ x ≤ 6 (R = 30): N = −63.8, V = −2.2 kN. 6 ≤ x ≤ 8 (R = 0): N = −48.8, V = −28.2 kN. <span class="ms">2</span></li>
+<li>M (taking moments of the left part, with $y=x\tan30°$): $M=70x-56.3(0.577x)-5x^2=37.5x-5x^2$ for x ≤ 4 (max 70.3 kN·m at 3.75 m; 70 at 4 m); $M=80-2.5x$ for 4–6 m (65 at 6 m); $M=65-32.5(x-6)$ ⇒ 0 at B ✓. <span class="ms">3</span></li></ol></details>
+<p class="tip">Check: $dM/ds=V$ along the member. On the last part $dM/dx=-32.5$ per horizontal metre, $ds=dx/\cos30°$, so $dM/ds=-28.2=V$ ✓.</p></div>
+</section>
+
+<section id="t4-e3">
+<h2>Exercise 3: frame with a hanging arm [14 marks]</h2>
+<figure class="dg">
+<svg viewBox="0 0 560 240" role="img" aria-label="Frame fixed at A, beam A B E F, column B C down 4 m, arm C D 4 m">
+<rect width="560" height="240" class="bgp"/>
+<path d="M60 60 H500 M260 60 V180 H380" class="mem"/>
+<rect x="48" y="30" width="12" height="60" class="fill-k"/>
+<path d="M260 40 H500" class="d-q"/><path d="M290 40 V56 M340 40 V56 M390 40 V56 M440 40 V56 M480 40 V56" class="d-q" marker-end="url(#ao)"/>
+<text x="290" y="32" class="d-to">7.5 kN/m (B–F) + 5 kN/m (E–F)</text>
+<path d="M230 80 H256 M230 120 H256 M230 160 H256" class="d-q" marker-end="url(#ao)"/><text x="170" y="124" class="d-to">10 kN/m</text>
+<path d="M380 184 V220" class="d-f" marker-end="url(#ar)"/><text x="386" y="220" class="d-tr">10 kN</text>
+<text x="40" y="104" class="d-t">A</text><text x="250" y="52" class="d-t">B</text><text x="426" y="78" class="d-t">E</text><text x="504" y="78" class="d-t">F</text><text x="244" y="196" class="d-t">C</text><text x="384" y="196" class="d-t">D</text>
+<text x="140" y="80" class="d-ts">6 m</text><text x="340" y="80" class="d-ts">4 m</text><text x="460" y="80" class="d-ts">2 m</text><text x="270" y="130" class="d-ts">4 m</text>
+</svg>
+<figcaption>Week 4 Tutorial Fig 3 (as used in the worked equations: 7.5 kN/m on B–F, an extra 5 kN/m on E–F, 10 kN/m horizontal on BC).</figcaption>
+</figure>
+<div class="ex" id="t4-q3"><div class="exq">Find the reactions (Ans. x<sub>A</sub> = −40 kN, y<sub>A</sub> = 65 kN, m<sub>A</sub> = 535 kN·m) and the N, V, M distributions.</div>
+<details><summary>Step-by-step solution</summary><ol class="sol">
+<li>$\sum F_x$: $x_A+40=0$ ⇒ $x_A=-40$ kN. $\sum F_y$: $y_A=10+45+10=65$ kN. <span class="ms">2</span></li>
+<li>$\sum M_A$: $m_A-45(9)-10(11)+40(2)-10(10)=0$ ⇒ $m_A=535$ kN·m (the horizontal 40 kN acts 2 m below the beam, so it turns anticlockwise about A). <span class="ms">2</span></li>
+<li>CD (cantilever arm): N = 0, V = 10 kN, M from 0 at D to −40 kN·m at C (hogging). <span class="ms">2</span></li>
+<li>BC (s up from C): N = −10 kN (C); shear = 10s (0 → 40 kN); moment of the lower part about the cut $=-40+5s^2$: −40 at C, 0 at s = 2.83 m, +40 at B (the face in tension swaps). <span class="ms">3</span></li>
+<li>F → E (u from F, 12.5 kN/m): V = 12.5u, M = −6.25u² ⇒ M<sub>E</sub> = −25. E → B (7.5 kN/m): V = 25 + 7.5(u − 2) ⇒ 55 kN at B; M<sub>B,right</sub> = −25 − 25(4) − 3.75(16) = −185 kN·m. N = 0. <span class="ms">2</span></li>
+<li>AB: N = +40 kN (T); V = 65 kN; $M=-535+65x$ ⇒ M<sub>B,left</sub> = −145 kN·m. <span class="ms">2</span></li>
+<li>Joint B checks: vertical 65 = 55 + 10 ✓; moments: M<sub>AB</sub> = −145 and M<sub>BE</sub> = −185 kN·m differ by 40 kN·m, exactly the column moment at B ✓. <span class="ms">1</span></li></ol></details></div>
+</section>
+
+<section id="t4-e4">
+<h2>Exercise 4: frame with an internal hinge and an inclined roller [14 marks]</h2>
+<figure class="dg">
+<svg viewBox="0 0 560 230" role="img" aria-label="Fixed A, inclined member to hinge C, horizontal CB to inclined roller B">
+<rect width="560" height="230" class="bgp"/>
+<path d="M80 190 L200 70 H460" class="mem"/><circle cx="200" cy="70" r="6" class="j"/>
+<rect x="60" y="190" width="40" height="10" class="fill-k"/>
+<path d="M98 110 L132 124" class="d-f" marker-end="url(#ar)"/><text x="70" y="106" class="d-tr">15 kN ⊥</text>
+<path d="M200 46 H280" class="d-q"/><path d="M220 46 V66 M250 46 V66 M278 46 V66" class="d-q" marker-end="url(#ao)"/><text x="206" y="40" class="d-to">8 kN/m</text>
+<path d="M360 50 A16 16 0 1 1 352 86" class="d-m" marker-end="url(#ap)"/><text x="370" y="44" class="d-tp">30 kN·m (cw)</text>
+<path d="M460 70 L430 100" class="d-r"/><path d="M500 30 L464 66" class="d-r" marker-end="url(#ag)"/><text x="480" y="22" class="d-tg">r_B at 45°</text>
+<text x="70" y="214" class="d-t">A</text><text x="190" y="60" class="d-t">C</text><text x="466" y="90" class="d-t">B</text>
+<text x="120" y="226" class="d-ts">3 m</text><text x="320" y="226" class="d-ts">4 m (2 + 1 + 1)</text><text x="16" y="140" class="d-ts">3 m high</text>
+</svg>
+<figcaption>Week 4 Tutorial Fig 4: hinge at C (M = 0), 15 kN perpendicular to AC at its midpoint, roller at B inclined at 45°.</figcaption>
+</figure>
+<div class="ex" id="t4-q4"><div class="exq">Find the reactions (Ans. x<sub>A</sub> = 0.9 kN, y<sub>A</sub> = 15.1 kN, m<sub>A</sub> = 10.8 kN·m, r<sub>B</sub> = 16.3 kN at 45°, up and to the left) and the N, V, M distributions.</div>
+<details><summary>Step-by-step solution</summary><ol class="sol">
+<li>Unknowns: $x_A,y_A,m_A,r_B$ (4) ⇒ need the hinge equation $M_C=0$ on part CB. <span class="ms">1</span></li>
+<li>Part CB, $\sum M_C=0$: $-16(1)-30+\dfrac{r_B}{\sqrt2}(4)=0$ ⇒ $\dfrac{r_B}{\sqrt2}=11.5$ ⇒ $r_B=16.3$ kN. <span class="ms">2</span></li>
+<li>15 kN components: (+10.61, −10.61). $\sum F_x$: $x_A+10.61-11.5=0$ ⇒ $x_A=0.89$ kN; $\sum F_y$: $y_A-10.61-16+11.5=0$ ⇒ $y_A=15.1$ kN. <span class="ms">2</span></li>
+<li>$\sum M_A$: $m_A-31.8-64-30+[7(11.5)+3(11.5)]=0$ ⇒ $m_A=10.8$ kN·m (anticlockwise). <span class="ms">2</span></li>
+<li>AC (s along the member, length 4.24 m): $N=-(0.89+15.1)(0.707)=-11.3$ kN; V = +10.05 up to the load, −4.95 after; $M=-10.8+10.05s$ ⇒ +10.5 at the load (s = 2.12), then down to 0 at the hinge C ✓. <span class="ms">3</span></li>
+<li>CB (x from C): N = −11.5 kN (C). Hinge force on CB: $y_C=16-11.5=4.5$ kN ↑. V = 4.5 − 8x (0 at 0.56 m) to −11.5 at x = 2, then −11.5 to B. M = 4.5x − 4x² (max 1.27), M(2) = −7, M(3⁻) = −18.5, jump +30 ⇒ M(3⁺) = +11.5, linear to 0 at B ✓. <span class="ms">4</span></li></ol></details></div>
+</section>

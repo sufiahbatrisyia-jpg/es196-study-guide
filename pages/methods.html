@@ -1,0 +1,389 @@
+<section id="m-info">
+<h2>How to use this page</h2>
+<p>This page collects every step-by-step procedure from the notes in one place, in lecture order (W1 → W10). Each block is the method the lecturer uses in the mark schemes. Learn the order of the steps: method marks are given for each step even if the arithmetic slips.</p>
+<div class="steps"><b>Which method? (exam decision map)</b><ul>
+<li><b>Reactions</b> → FBD, $\sum M$ about the pin first, then $\sum F_x$, $\sum F_y$; check with a second moment point (<a href="#c04">Ch.4</a>).</li>
+<li><b>Three-pinned frame</b> → global equilibrium (3 equations) + $M=0$ at the hinge from one part. An unloaded member pinned at both ends is a two-force member (<a href="#c11">Ch.11</a>).</li>
+<li><b>Truss, many members</b> → method of joints. <b>Truss, one or two members in the middle</b> → method of sections with moments about intersection points (<a href="#c06">Ch.6</a>, <a href="#c07">Ch.7</a>).</li>
+<li><b>N/V/M equations and diagrams</b> → points of interest, cut every segment, keep the simpler side (<a href="#c09">Ch.9</a>–<a href="#c11">11</a>).</li>
+<li><b>Bar extension</b> → $\delta=\sum NL/EA$; <b>3D stress</b> → generalised Hooke (<a href="#c13">Ch.13</a>, <a href="#c14">14</a>).</li>
+<li><b>Bending stress</b> → NA, I, $\sigma=My/I$ at both extreme fibres; <b>shear stress</b> → $\tau=VQ/It$ at the NA and at width changes (<a href="#c16">Ch.16</a>, <a href="#c19">19</a>).</li>
+<li><b>Deflection</b> → integrate $EIw''''=-q$ (or $EIw''=M$), with 4 (or 2) boundary conditions; check against the Data Book case (<a href="#c17">Ch.17</a>).</li>
+<li><b>Torsion</b> → internal torque per segment from the free end, $\tau=Tc/J$, $\phi=\sum TL/GJ$ (<a href="#c20">Ch.20</a>).</li>
+<li><b>Stress at a point</b> → transformation formulae or Mohr's circle, then principal stresses and a failure criterion (<a href="#c21">Ch.21</a>–<a href="#c24">24</a>).</li>
+<li><b>Compression member</b> → Euler about <i>both</i> axes, with $L_E$ from the end conditions (<a href="#c25">Ch.25</a>).</li></ul></div>
+</section>
+
+<section id="m-01">
+<h2>1. Forces & vectors</h2>
+<ol class="steps">
+<li>Draw clear $x$–$y$ axes and mark positive directions.</li>
+<li>For each force, find the angle to the $x$-axis; write $F_x=F\cos\theta$, $F_y=F\sin\theta$ with signs from the arrow's direction.</li>
+<li>Put them in a table and add each column: $\sum F_x$, $\sum F_y$.</li>
+<li>$F_R=\sqrt{(\sum F_x)^2+(\sum F_y)^2}$; direction $\tan^{-1}(\sum F_y/\sum F_x)$; state the quadrant in words.</li>
+<li>Check: rebuild the components from $F_R$ and the angle.</li>
+</ol>
+<p class="muted"><a href="#c01">Open Chapter 1 for worked examples →</a></p>
+</section>
+
+<section id="m-02">
+<h2>2. Moments & couples</h2>
+<ol class="steps">
+<li><b>Identify the centre of rotation</b> O (the point you are taking moments about).</li>
+<li><b>Draw the horizontal and vertical axes through O.</b></li>
+<li><b>Draw the distance vector</b> $\vec d$ from O to the line of action (perpendicular). Slide the force along its line until its tail touches the tip of $\vec d$.</li>
+<li><b>Follow the path</b> O → tip of $\vec d$ → tip of $F$. If that path turns anticlockwise the moment is <b>positive</b>; clockwise is <b>negative</b>.</li>
+</ol>
+<ol class="steps">
+<li>Choose O and draw $x$, $y$ axes through it. Write "anticlockwise +" next to your diagram.</li>
+<li>For each force write the coordinates $(x,y)$ of any point on its line of action, relative to O.</li>
+<li>Resolve each force into $F_x$, $F_y$ with signs.</li>
+<li>Moment of each: $M=xF_y-yF_x$ (or $F\,d$ with the 4-step sign trick).</li>
+<li>Add couples with their own sign (anticlockwise +).</li>
+<li>Sum; say "clockwise/anticlockwise" in words; check one term by the other method.</li>
+</ol>
+<p class="muted"><a href="#c02">Open Chapter 2 for worked examples →</a></p>
+</section>
+
+<section id="m-03">
+<h2>3. Equilibrium & loads</h2>
+<ol class="steps">
+<li><b>Isolate</b> the body (particle or rigid body) and draw its free body diagram: every load, every support reaction (unknown, with an assumed direction), weights, friction.</li>
+<li>Replace distributed loads by their resultants (area, at the centroid).</li>
+<li>Choose axes (along a slope if there is one). Resolve inclined forces.</li>
+<li>Count unknowns vs equations (2 for a particle, 3 for a rigid body in 2D).</li>
+<li>Write $\sum M=0$ about a point where most unknowns act, then $\sum F_x=0$, $\sum F_y=0$.</li>
+<li>A negative answer means the real direction is opposite to the one you assumed. Keep the sign; say it in words.</li>
+<li>Check with an equation you have not used (e.g. moments about a second point).</li>
+</ol>
+<p class="muted"><a href="#c03">Open Chapter 3 for worked examples →</a></p>
+</section>
+
+<section id="m-04">
+<h2>4. Supports & determinate beams</h2>
+<ol class="steps">
+<li><b>Identify the types of supports</b> and how many unknowns each gives.</li>
+<li><b>Define the unknown reactions</b> ($x_A$, $y_A$, $y_B$, $m_A$…) and draw them in an assumed direction. A negative answer later just means the opposite direction.</li>
+<li><b>Resolve forces</b> into components along perpendicular axes (inclined loads, inclined rollers). Replace distributed loads by their resultants.</li>
+<li><b>Apply equilibrium</b> in the resolved directions: $\sum F_x=0$, $\sum F_y=0$, $\sum M_A=0$ (take moments about the pin so that two unknowns drop out).</li>
+<li>Solve the 3 equations for the 3 unknowns, then check with $\sum M_B=0$.</li>
+</ol>
+<ol class="steps">
+<li>Draw the FBD: replace each support by its reactions (roller 1, pin 2, fixed 3, sliding clamp 2), assumed positive directions.</li>
+<li>Replace distributed loads by resultants (area, at centroid). Resolve inclined loads and inclined roller reactions.</li>
+<li>Count: unknown reactions $r$ vs $3\times$(number of parts). If $r>3$ for one body, look for internal hinges and two-force members.</li>
+<li>Take moments about the point with the most unknowns (usually the pin) → first unknown directly.</li>
+<li>$\sum F_y=0$, $\sum F_x=0$ for the rest. With a hinge, use the part with fewest unknowns first, taking $\sum M_{hinge}=0$ on it.</li>
+<li>Check with moments about a different point. State directions in words.</li>
+</ol>
+<p class="muted"><a href="#c04">Open Chapter 4 for worked examples →</a></p>
+</section>
+
+<section id="m-05">
+<h2>5. Free body diagrams & internal forces</h2>
+<ol class="steps">
+<li>Find all support reactions from global equilibrium (and local equilibrium of parts if there are hinges).</li>
+<li>Cut the member at the point of interest, perpendicular to its axis.</li>
+<li>Keep the simpler side. Draw $N$, $V$, $M$ on the cut face in their <b>positive</b> directions.</li>
+<li>$\sum F$ along the axis → $N$; $\sum F$ perpendicular to the axis → $V$.</li>
+<li>$\sum M$ about the cut point → $M$ (removes $N$ and $V$).</li>
+<li>Negative answer = acts opposite to the positive convention (e.g. compression, hogging).</li>
+<li>Check by repeating with the other side of the cut.</li>
+</ol>
+<p class="muted"><a href="#c05">Open Chapter 5 for worked examples →</a></p>
+</section>
+
+<section id="m-06">
+<h2>6. Trusses: method of joints</h2>
+<ol class="steps">
+<li><b>Reactions:</b> treat the whole truss as a rigid body; draw the FBD and apply $\sum F_x=0$, $\sum F_y=0$, $\sum M_A=0$.</li>
+<li><b>Find a joint with only two unknown members</b> (often a support joint). Draw its FBD with every unknown bar force pointing away from the joint (tension).</li>
+<li>Resolve each bar force with the bar's angle ($\cos\theta$ horizontal, $\sin\theta$ vertical). Apply $\sum F_x=0$, $\sum F_y=0$ and solve.</li>
+<li><b>Move to an adjacent joint</b> that now has at most two unknowns. Known forces enter with their signs (a compressive bar pushes on the joint).</li>
+<li>Keep going. It is always possible to solve every member; it is sometimes quicker to work in from both supports.</li>
+<li>Tabulate results: value, T or C. Use the last joint (or a spare equation) as a check.</li>
+</ol>
+<p class="muted"><a href="#c06">Open Chapter 6 for worked examples →</a></p>
+</section>
+
+<section id="m-07">
+<h2>7. Trusses: method of sections</h2>
+<ol class="steps">
+<li><b>Reactions</b> from the whole truss (sometimes not needed if you keep the free side, e.g. a cantilever).</li>
+<li><b>Choose the cut:</b> through the member you want and at most two other members with unknown forces; it must split the truss into two separate parts.</li>
+<li><b>Pick the simpler part</b> and draw its FBD: loads, reactions on that part, and each cut-member force pulling away from the part (tension).</li>
+<li><b>Moment equation about the intersection</b> of the other two unknown members' lines. Solve for the target member in one equation.</li>
+<li>Repeat with another intersection point, or use $\sum F_x$, $\sum F_y$, for the remaining forces.</li>
+<li><b>Interpret signs</b> (+ T, − C) and check with physical behaviour or one joint.</li>
+</ol>
+<p class="muted"><a href="#c07">Open Chapter 7 for worked examples →</a></p>
+</section>
+
+<section id="m-08">
+<h2>8. Axial force distributions</h2>
+<ol class="steps">
+<li><b>Determine the support reactions</b> (global equilibrium of the whole structure).</li>
+<li><b>Choose points of interest</b>: supports, points where loads are applied, where a distributed load starts or ends, and where the geometry changes (corners of a frame).</li>
+<li><b>Cut</b> in each segment between points of interest, draw the FBD of one part and draw N (and V, M) positive according to the sign convention.</li>
+<li><b>Apply equilibrium</b> ($\sum F_x=0$ for N) to get the internal force in that segment ("move from A through the beam, stop before the next point of interest, then continue from there").</li>
+<li><b>Plot</b> the values and join with lines: constant between point loads; a jump equal to the axial load component at each point load.</li>
+<li>Label the diagram with values, signs (+ T / − C) and the points.</li>
+</ol>
+<p class="muted"><a href="#c08">Open Chapter 8 for worked examples →</a></p>
+</section>
+
+<section id="m-09">
+<h2>9. Shear force & bending moment diagrams</h2>
+<ol class="steps">
+<li><b>Reactions</b> from $\sum F_y=0$ and $\sum M_A=0$.</li>
+<li><b>Points of interest:</b> supports and every point load (also couples).</li>
+<li><b>For each segment</b> cut at distance $x$ from A (keep the left part). Draw $V$ down and $M$ anticlockwise on the cut face.</li>
+<li>$\sum F_y=0\Rightarrow V(x)$; $\sum M_{\text{cut}}=0\Rightarrow M(x)$. Use $(x-a)$ as the lever arm for a load at $x=a$.</li>
+<li><b>Evaluate</b> at the segment ends; plot. SFD: horizontal lines with jumps. BMD: straight lines with kinks at loads.</li>
+<li><b>Check:</b> V at the right end equals minus the right reaction; M at the end supports is 0; $M_{\max}$ where $V$ changes sign; area of SFD between two points = change in M.</li>
+</ol>
+<p class="muted"><a href="#c09">Open Chapter 9 for worked examples →</a></p>
+</section>
+
+<section id="m-10">
+<h2>10. Distributed loads & q–V–M relations</h2>
+<ol class="steps">
+<li><b>Reactions:</b> replace each UDL by $qa$ at the centre of its length $a$ (for reactions only).</li>
+<li><b>Points of interest:</b> supports, point loads, couples, and where each distributed load <b>starts and ends</b>.</li>
+<li><b>Cut</b> inside each segment at $x$. On the kept part, the UDL portion of length $x$ (or $x-a$) has resultant $q\times$length acting at its own centre.</li>
+<li>$\sum F_y\Rightarrow V(x)$; $\sum M_{\text{cut}}\Rightarrow M(x)$ (e.g. UDL from 0 to $x$ gives $-qx\cdot\tfrac x2$).</li>
+<li><b>Find $M_{\max}$:</b> set $V(x)=0$, solve for $x$, substitute into $M(x)$ for that segment.</li>
+<li><b>Plot</b> linear V, parabolic M; mark values at points of interest and at $M_{\max}$; check M = 0 at end pins/rollers/free ends.</li>
+</ol>
+<p class="muted"><a href="#c10">Open Chapter 10 for worked examples →</a></p>
+</section>
+
+<section id="m-11">
+<h2>11. Internal forces in frames</h2>
+<ol class="steps">
+<li><b>Reactions</b> of the whole frame. For a three-hinge frame, add the extra equation $M=0$ at the internal hinge (take moments of one part about the hinge).</li>
+<li><b>Points of interest:</b> supports, loads, ends of distributed loads, and every <b>change of shape</b> (corners, hinges).</li>
+<li><b>Draw the reference line</b> (dashed) along the inside of the frame; it defines which side is "bottom" for each member.</li>
+<li><b>For each member</b> choose a local $x$ along it. Cut, keep the simpler part, draw N along the member (tension +), V perpendicular, M with the sign convention relative to the reference line.</li>
+<li><b>Resolve</b> every force on the kept part into components along and perpendicular to the member (for 45° members: factor $1/\sqrt2$).</li>
+<li>Equilibrium: $\sum F_\parallel\Rightarrow N$, $\sum F_\perp\Rightarrow V$, $\sum M_{\text{cut}}\Rightarrow M$.</li>
+<li><b>Plot</b> each diagram on its member; check M continuity at rigid corners, M = 0 at hinges and pin supports, and that the values at the ends match the reactions.</li>
+</ol>
+<p class="muted"><a href="#c11">Open Chapter 11 for worked examples →</a></p>
+</section>
+
+<section id="m-12">
+<h2>12. Stress</h2>
+<ol class="steps">
+<li><b>Internal force</b> at the section of interest: N (from equilibrium, truss analysis or the N diagram), V (shear on the joint/pin), etc.</li>
+<li><b>Identify the resisting area</b>: cross-section $A$ for direct stress; shear planes (count them!) or perimeter × thickness for shear.</li>
+<li><b>Convert units</b>: forces in N, lengths in mm → stress in MPa.</li>
+<li><b>Compute</b> $\sigma=N/A$ or $\tau=V/A$, with the sign (+ tension, − compression).</li>
+<li><b>Design form:</b> to size a member, rearrange: $A_{\text{req}}=N/\sigma_{\text{allow}}$, then $d=\sqrt{4A/\pi}$; round up.</li>
+<li><b>Compare</b> with the material strength (or allowable stress = strength / factor of safety) and state "safe" or "not safe".</li>
+</ol>
+<p class="muted"><a href="#c12">Open Chapter 12 for worked examples →</a></p>
+</section>
+
+<section id="m-13">
+<h2>13. Strain & Hooke's law</h2>
+<ol class="steps">
+<li>List the data with units; convert to N and mm (E in N/mm²: 200 GPa = 200 000 N/mm²).</li>
+<li>Stress: $\sigma=P/A$ (sign: compression −).</li>
+<li>Strain: $\varepsilon=\sigma/E$ (or $\delta/L_0$ if the elongation is given).</li>
+<li>Deformation: $\delta=\varepsilon L_0$; say "elongation" or "shortening".</li>
+<li>For shear: $\tau=G\gamma$, $\delta=L\gamma$ (γ in radians); $G=\tau/\gamma$ is the slope of the τ-γ diagram.</li>
+<li>Check that σ is below the yield stress, otherwise Hooke's law does not apply.</li>
+</ol>
+<p class="muted"><a href="#c13">Open Chapter 13 for worked examples →</a></p>
+</section>
+
+<section id="m-14">
+<h2>14. Deformation & Poisson's ratio</h2>
+<ol class="steps">
+<li>Write the stresses with signs (tension +, compression −) in MPa; E in MPa (35 GPa = 35 000 MPa).</li>
+<li>If all stresses are known: substitute into the three equations for $\varepsilon_x,\varepsilon_y,\varepsilon_z$.</li>
+<li>If some strains are known (restrained directions, e.g. $\varepsilon_x=\varepsilon_y=0$): write the equations for those directions, solve for the unknown stresses, then compute the remaining strain.</li>
+<li>Deformations: $\delta_i=\varepsilon_iL_i$ in each direction (e.g. change of height, change of diameter).</li>
+<li>State "elongation" (+) or "shortening" (−) for each.</li>
+</ol>
+<p class="muted"><a href="#c14">Open Chapter 14 for worked examples →</a></p>
+</section>
+
+<section id="m-15">
+<h2>15. Second moment of area</h2>
+<ol class="steps">
+<li><b>Sketch</b> the section with all dimensions; choose a datum (usually the bottom edge) and split the section into rectangles (or use a big rectangle minus holes).</li>
+<li><b>Table</b>: for each part write $A_i$, $y_i$ (centroid height from datum), $A_iy_i$.</li>
+<li><b>Centroid</b>: $\bar y=\sum A_iy_i/\sum A_i$ (skip if symmetric).</li>
+<li><b>Own I</b> of each part: $\bar I_i=b_ih_i^3/12$ (h measured perpendicular to the bending axis).</li>
+<li><b>Transfer</b>: $d_i=y_i-\bar y$; add $A_id_i^2$.</li>
+<li><b>Sum</b>: $I=\sum(\bar I_i+A_id_i^2)$; subtract parts for holes. State the axis and units (mm⁴).</li>
+<li><b>Check</b>: I must be less than that of the bounding rectangle; for a quick check split the section at the neutral axis and use $bh^3/3$ for each piece (lecture method).</li>
+</ol>
+<p class="muted"><a href="#c15">Open Chapter 15 for worked examples →</a></p>
+</section>
+
+<section id="m-16">
+<h2>16. Direct stress & bending</h2>
+<ol class="steps">
+<li><b>Reactions and BMD</b> → maximum |M| (largest sagging and largest hogging if both occur) and where.</li>
+<li><b>Section properties</b>: centroid (NA), $I_z$, distances $c_{\text{top}}$, $c_{\text{bot}}$.</li>
+<li><b>Stresses</b>: $\sigma=-My/I$ at the top ($y=+c_{\text{top}}$) and bottom ($y=-c_{\text{bot}}$). Units: M in N·mm, y in mm, I in mm⁴ → MPa.</li>
+<li><b>Signs</b>: sagging → top C, bottom T; hogging → top T, bottom C. For T-sections check both sagging and hogging peaks: the far fibre changes.</li>
+<li><b>Compare</b> with allowable stresses (tension and compression may differ, e.g. cast iron, concrete).</li>
+<li><b>Design</b>: required $W=M_{\max}/\sigma_{\text{allow}}$; for a rectangle $h=\sqrt{6M/(b\sigma_{\text{allow}})}$; round up.</li>
+</ol>
+<p class="muted"><a href="#c16">Open Chapter 16 for worked examples →</a></p>
+</section>
+
+<section id="m-17">
+<h2>17. Euler–Bernoulli & the elastic line</h2>
+<ol class="steps">
+<li><b>Set axes and convention:</b> x from one end, v up (lecture) or down (Data Book); write it down.</li>
+<li><b>Starting equation:</b> determinate beam → $M(x)$ from an FBD, start from $EIv''=M$. Otherwise $EIv''''=q(x)$.</li>
+<li><b>Integrate</b> once per order, adding $C_1, C_2,\dots$: $EIv'''$ (V), $EIv''$ (M), $EIv'$ (θ), $EIv$ (v).</li>
+<li><b>Boundary conditions:</b> list them at both ends (pin/roller: $v=0$, $M=0$; fixed: $v=0$, $v'=0$; free: $V=0$, $M=0$).</li>
+<li><b>Substitute</b> into the relevant equations (lowest power first: at $x=0$ many terms vanish) and solve for the constants.</li>
+<li><b>Final equations</b> θ(x), v(x); find the maximum where $v'=0$ (or at a free end); evaluate with units N, mm (EI in N·mm²).</li>
+<li><b>Check</b> against the Data Book table and the sign (a downward load should give downward deflection).</li>
+</ol>
+<p class="muted"><a href="#c17">Open Chapter 17 for worked examples →</a></p>
+</section>
+
+<section id="m-18">
+<h2>18. Axially loaded bars & eccentricity</h2>
+<ol class="steps">
+<li><b>Segments:</b> split the bar wherever load, area or material changes.</li>
+<li><b>Internal force per segment:</b> cut in each segment, keep one side, $\sum F_x=0$ (tension +). Draw the N diagram.</li>
+<li><b>Stress per segment:</b> $\sigma_i=N_i/A_i$; the largest |σ| is critical.</li>
+<li><b>Deformation:</b> $\delta=\sum N_iL_i/(A_iE_i)$ with signs; for assemblies add the movements of connected points (geometry/compatibility, e.g. similar triangles for a rigid beam).</li>
+<li><b>Eccentric loads:</b> $M_e=Pe$ (decide its sign from the rotation it causes); $\sigma(y)=N/A-M_ey/I$ at top and bottom; sketch uniform + linear = trapezoid/two triangles.</li>
+<li><b>State</b> max/min stresses with T/C, and whether tension appears (compare $e$ with $h/6$).</li>
+</ol>
+<p class="muted"><a href="#c18">Open Chapter 18 for worked examples →</a></p>
+</section>
+
+<section id="m-19">
+<h2>19. Shear stress due to shear force</h2>
+<ol class="steps">
+<li><b>V:</b> reactions → SFD (Ch.9–10). Use $V_{max}$ unless a specific section is asked.</li>
+<li><b>Neutral axis:</b> ȳ of the whole section (Ch.15).</li>
+<li><b>I</b> of the whole section about the NA (parallel axis theorem, or outer rectangle minus holes).</li>
+<li><b>A′:</b> shade the area between the level and the nearest free edge. Split into rectangles.</li>
+<li><b>Q</b> $=\sum \bar y_i'A_i'$ (each $\bar y_i'$ from the NA).</li>
+<li><b>t:</b> width at the level. At a junction, compute twice (flange width and web width).</li>
+<li>$\tau=VQ/(It)$; check units (N, mm → MPa). Sketch the distribution.</li>
+</ol>
+<p class="muted"><a href="#c19">Open Chapter 19 for worked examples →</a></p>
+</section>
+
+<section id="m-20">
+<h2>20. Torsion of circular shafts</h2>
+<ol class="steps">
+<li><b>Reaction:</b> if a support is fixed, $\sum T=0$ gives the reaction torque.</li>
+<li><b>Cut</b> in each segment (between applied torques / changes of section or material). Keep the free end side if possible (no reaction needed).</li>
+<li><b>Internal torque</b> $T_i$ from $\sum T=0$ on the free body, assuming positive (right-hand rule, thumb out of the cut). Draw the torque diagram.</li>
+<li><b>J</b> per segment; <b>τ<sub>max</sub></b> $=T_ic_i/J_i$ per segment; the largest |τ| governs.</li>
+<li><b>Angle of twist:</b> $\phi_{end/end}=\sum T_iL_i/(J_iG_i)$ with signs; state the sense.</li>
+<li><b>Units:</b> N·mm, mm, MPa → τ in MPa, φ in rad (× 180/π for degrees).</li>
+</ol>
+<p class="muted"><a href="#c20">Open Chapter 20 for worked examples →</a></p>
+</section>
+
+<section id="m-21">
+<h2>21. Stress transformation</h2>
+<ol class="steps">
+<li><b>Read σx, σy, τxy with signs</b> from the element (tension +; τxy + if up on the right face).</li>
+<li><b>θ:</b> the angle from x to the <b>normal</b> of the plane you want (not to the plane itself!); + anticlockwise.</li>
+<li>Compute the two constants $\dfrac{\sigma_x+\sigma_y}2$ and $\dfrac{\sigma_x-\sigma_y}2$, and $\cos2\theta$, $\sin2\theta$.</li>
+<li>Substitute into $\sigma_{x'}$, $\tau_{x'y'}$, $\sigma_{y'}$.</li>
+<li><b>Check</b> $\sigma_{x'}+\sigma_{y'}=\sigma_x+\sigma_y$.</li>
+<li><b>Sketch</b> the rotated element with arrows in the true directions (negative σ → arrows pointing in; negative τ → opposite to the positive sense).</li>
+</ol>
+<p class="muted"><a href="#c21">Open Chapter 21 for worked examples →</a></p>
+</section>
+
+<section id="m-22">
+<h2>22. Principal stresses</h2>
+<ol class="steps">
+<li>Read σx, σy, τxy with signs.</li>
+<li>$\sigma_{avg}=\dfrac{\sigma_x+\sigma_y}2$, $R=\sqrt{\left(\dfrac{\sigma_x-\sigma_y}2\right)^2+\tau_{xy}^2}$.</li>
+<li>$\sigma_1=\sigma_{avg}+R$, $\sigma_2=\sigma_{avg}-R$.</li>
+<li>$2\theta_p=\tan^{-1}\left(\dfrac{\tau_{xy}}{(\sigma_x-\sigma_y)/2}\right)$, so $\theta_p$.</li>
+<li><b>Substitute</b> $\theta_p$ into $\sigma_{x'}$ to identify σ₁ or σ₂; the other is at $\theta_p\pm90°$.</li>
+<li>Max shear: $\tau_{max}=R$ at $\theta_s=\theta_p\pm45°$ with normal stress $\sigma_{avg}$ on both faces. Check sign of τ by substituting $\theta_s$.</li>
+<li>Sketch both rotated elements (principal element: σ only; max-shear element: τ and σavg).</li>
+</ol>
+<p class="muted"><a href="#c22">Open Chapter 22 for worked examples →</a></p>
+</section>
+
+<section id="m-23">
+<h2>23. Mohr's circle</h2>
+<ol class="steps">
+<li><b>Axes:</b> σ positive to the right; τ positive <b>downward</b>.</li>
+<li><b>Centre</b> $C=(\sigma_{avg},0)$.</li>
+<li><b>Reference point</b> $A=(\sigma_x,\tau_{xy})$: the stresses on the x face (θ = 0). (Opposite end of the diameter: $G=(\sigma_y,-\tau_{xy})$, the y face.)</li>
+<li><b>Radius</b> R = CA (Pythagoras).</li>
+<li><b>Principal stresses</b> where the circle cuts the σ-axis: $B=(\sigma_1,0)$ with $\sigma_1=\sigma_{avg}+R$; $D=(\sigma_2,0)$ with $\sigma_2=\sigma_{avg}-R$. The angle from CA to CB (or CD) is $2\theta_p$; the element rotates $\theta_p$ in the <b>same sense</b>.</li>
+<li><b>Max shear</b> at the top and bottom of the circle: $\tau=\pm R$, $\sigma=\sigma_{avg}$; reached by rotating 90° on the circle from B/D (45° on the element).</li>
+<li><b>Arbitrary plane:</b> rotate CA by 2θ (same sense as θ) to point P; its coordinates are $(\sigma_{x'},\tau_{x'y'})$. The point opposite P gives $(\sigma_{y'},-\tau_{x'y'})$.</li>
+</ol>
+<p class="muted"><a href="#c23">Open Chapter 23 for worked examples →</a></p>
+</section>
+
+<section id="m-24">
+<h2>24. Ductile & brittle failure</h2>
+<ol class="steps">
+<li><b>External forces → internal forces</b> (N, V, M, T) at the critical section.</li>
+<li><b>Stresses</b> at the critical point(s): $\sigma=N/A\pm My/I$, $\tau=VQ/It$ or $Tc/J$ (watch signs).</li>
+<li><b>Principal stresses</b> σ₁, σ₂ (Ch.22 or Mohr, Ch.23); remember σ₃ = 0.</li>
+<li><b>Choose the criterion:</b> ductile → Tresca and/or von Mises; brittle → Rankine and/or Mohr.</li>
+<li><b>Compare</b>: Tresca with the sign-case table; von Mises $\sigma_1^2-\sigma_1\sigma_2+\sigma_2^2$ vs $Y^2$; Rankine $|\sigma_i|$ vs σ<sub>ult</sub>.</li>
+<li><b>Conclude</b> in words ("fails/does not fail according to …"); optionally give a factor of safety, e.g. $Y/\sigma_v$.</li>
+</ol>
+<p class="muted"><a href="#c24">Open Chapter 24 for worked examples →</a></p>
+</section>
+
+<section id="m-25">
+<h2>25. Buckling & instability</h2>
+<ol class="steps">
+<li>Find the compressive axial force N in the member (truss/frame analysis).</li>
+<li>Identify the end conditions in <b>each</b> plane ⇒ $K_x$, $K_y$.</li>
+<li>Compute $I_x$, $I_y$ (Ch.15; tube: $\pi(r_o^4-r_i^4)/4$).</li>
+<li>$P_{cr,x}=\pi^2EI_x/(K_xL)^2$, $P_{cr,y}=\pi^2EI_y/(K_yL)^2$; $P_{cr}=\min$.</li>
+<li>Units: E in N/mm², I in mm⁴, L in mm ⇒ N.</li>
+<li>Check $\sigma_{cr}=P_{cr}/A$ against yield (Euler valid?). Compare N with $P_{cr}$ (or $P_{cr}/\text{FS}$, Ch.26).</li>
+</ol>
+<p class="muted"><a href="#c25">Open Chapter 25 for worked examples →</a></p>
+</section>
+
+<section id="m-26">
+<h2>26. Design principles</h2>
+<ol class="steps">
+<li><b>Design loads:</b> apply the load factor ($q_{design}=q_0/\text{F.S.}$ or $\gamma q_0$).</li>
+<li><b>Analysis:</b> reactions, then N, V, M, T diagrams; find the critical section(s) (max |M|, max |V|, max compression).</li>
+<li><b>Section properties</b> (A, I, c, Q, J, r).</li>
+<li><b>Design stresses</b> $\sigma_D$, $\tau_D$ (and $P_{cr}$ for compression members).</li>
+<li><b>Allowable values</b>: $\sigma_{allow}=\sigma_{fail}/\text{F.S.}$.</li>
+<li><b>Verify</b> $\sigma_D\le\sigma_{allow}$ (state "OK / not OK"); for sizing, rearrange for the unknown (A, I, d) and round up to a practical size.</li>
+</ol>
+<p class="muted"><a href="#c26">Open Chapter 26 for worked examples →</a></p>
+</section>
+
+<section id="m-mohr-exam">
+<h2>Mohr's circle: exam layout (Tutorial 8)</h2>
+<div class="steps"><b>Mohr procedure (exam layout):</b> (1) centre $C=\frac{\sigma_x+\sigma_y}{2}$; (2) plot X(σ<sub>x</sub>, τ<sub>xy</sub>) and Y(σ<sub>y</sub>, −τ<sub>xy</sub>), with τ positive downward; (3) $R=CX$; (4) σ₁ = C + R and σ₂ = C − R, with 2θ<sub>p1</sub> the angle from X to σ₁ (same sense on circle and element); (5) rotate X by 2θ to X′ and read $\sigma_{x'}=C+R\cos(2\theta-2\theta_{p1})$, $\tau_{x'y'}=-R\sin(2\theta-2\theta_{p1})$; Y′ is diametrically opposite.</div>
+<p class="muted"><a href="#doc-tutorials-w8">Open Tutorial 8 →</a></p>
+</section>
+
+<section id="m-answer">
+<h2>Writing an answer that gets full marks</h2>
+<ol class="steps">
+<li>Draw the FBD with every force and every unknown, in an assumed direction, and state your sign convention.</li>
+<li>Write each equation symbolically first ($\sum M_A=0$: …), then substitute numbers with units.</li>
+<li>Box the answer with units and a word: "tension", "compression", "sagging", "downwards", "fails / is safe".</li>
+<li>Check with a spare equation or a Data Book case and write "✓". This catches most arithmetic slips.</li>
+<li>Keep 3–4 significant figures in working and give answers to 3 s.f.</li>
+</ol>
+</section>

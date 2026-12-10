@@ -1,0 +1,87 @@
+<section id="t6-info">
+<h2>About this tutorial</h2>
+<p>Week 6: axial deformation of connected bars, the flexure formula $\sigma=My/I$, and beam deflection (Chapters <a href="#c13">13</a>, <a href="#c16">16</a>–<a href="#c18">18</a>). Units: N, mm, MPa.</p>
+<div class="db"><b>Data Book:</b> §5.13 p.89 ($\delta=FL/EA$); §4.5 p.60 ($\sigma=My/I$); §4.6 pp.61–62 (I of rectangles); §7.1 p.119 ($EI\,v''=M$); §7.2 pp.121–123 (cantilever end load: $v(x)=\frac{Px^2}{6EI}(3L-x)$; simply supported UDL: $M_{\max}=wL^2/8$).</div>
+</section>
+
+<section id="t6-e1">
+<h2>Exercise 1: displacement through a rigid link [6 marks]</h2>
+<figure class="dg">
+<svg viewBox="0 0 520 230" role="img" aria-label="Bars AB and CD pinned at left to a rigid vertical BD; bar EF from midpoint E pulled right with 50 kN">
+<rect width="520" height="230" class="bgp"/>
+<path d="M80 50 H260 M80 190 H260 M260 120 H440" class="mem"/><path d="M260 50 V190" class="mem2"/>
+<use href="#pin" x="80" y="50"/><use href="#pin" x="80" y="190"/>
+<circle cx="260" cy="50" r="5" class="j"/><circle cx="260" cy="190" r="5" class="j"/><circle cx="260" cy="120" r="5" class="j"/>
+<text x="62" y="40" class="d-t">A</text><text x="62" y="180" class="d-t">C</text><text x="266" y="40" class="d-t">B</text><text x="266" y="212" class="d-t">D</text><text x="240" y="114" class="d-t">E</text><text x="436" y="110" class="d-t">F</text>
+<path d="M440 120 H500" class="d-f" marker-end="url(#ar)"/><text x="456" y="146" class="d-tr">50 kN</text>
+<text x="150" y="40" class="d-ts">4 m</text><text x="340" y="110" class="d-ts">4 m</text><text x="200" y="88" class="d-ts">1.75 m</text><text x="200" y="160" class="d-ts">1.75 m</text>
+<text x="270" y="140" class="d-tb">rigid</text>
+</svg>
+<figcaption>Week 6 Tutorial Fig 1. BD is rigid; E is at its midpoint.</figcaption>
+</figure>
+<div class="ex" id="t6-q1"><div class="exq">AB: E = 130 GPa, A = 500 mm²; CD: E = 180 GPa, A = 800 mm²; EF: E = 200 GPa, A = 700 mm². All bars 4 m long. 50 kN tension at F. Find the total displacement of F. (Ans. 2.54 mm)</div>
+<details><summary>Step-by-step solution</summary><ol class="sol">
+<li>FBD of the rigid bar BD: 50 kN acts at its midpoint E, so by moments about B (or D), $F_{AB}=F_{CD}=25$ kN (tension). EF carries 50 kN. <span class="ms">1</span></li>
+<li>$\delta_{AB}=\dfrac{25\,000(4000)}{130\,000(500)}=1.538$ mm. <span class="ms">1</span></li>
+<li>$\delta_{CD}=\dfrac{25\,000(4000)}{180\,000(800)}=0.694$ mm. <span class="ms">1</span></li>
+<li>BD moves rigidly (it translates and rotates slightly), so E, at its midpoint, moves the average: $\delta_E=\frac{1.538+0.694}{2}=1.116$ mm. <span class="ms">1</span></li>
+<li>$\delta_{EF}=\dfrac{50\,000(4000)}{200\,000(700)}=1.429$ mm. <span class="ms">1</span></li>
+<li>$\delta_F=\delta_E+\delta_{EF}=1.116+1.429=2.54$ mm (→). <span class="ms">1</span></li></ol></details>
+<p class="tip">ν is given but not needed: it only matters for lateral strains. Exam papers often include extra data like this.</p></div>
+</section>
+
+<section id="t6-e2">
+<h2>Exercise 2: moment from a stress distribution [3 marks]</h2>
+<div class="ex" id="t6-q2"><div class="exq">A rectangular section 60 mm wide and 120 mm deep has a linear bending stress varying from 20 MPa (compression) at the top to 20 MPa (tension) at the bottom, zero at the neutral axis. Find M. (Ans. 2.88 kN·m)</div>
+<details><summary>Step-by-step solution</summary><ol class="sol">
+<li>$I=\frac{bh^3}{12}=\frac{60(120)^3}{12}=8.64\times10^6$ mm⁴; $y_{\max}=60$ mm. <span class="ms">1</span></li>
+<li>$M=\dfrac{\sigma_{\max}I}{y_{\max}}=\dfrac{20(8.64\times10^6)}{60}=2.88\times10^6$ N·mm $=2.88$ kN·m. <span class="ms">2</span></li></ol></details>
+<p class="tip">Check using force resultants: each stress wedge gives $F=\frac12(20)(60)(60)=36$ kN, acting at $\frac23(60)=40$ mm from the NA. The couple is $36\times0.080=2.88$ kN·m ✓.</p></div>
+</section>
+
+<section id="t6-e3">
+<h2>Exercise 3: maximum bending stress in an I-beam [6 marks]</h2>
+<figure class="dg">
+<svg viewBox="0 0 545 230" role="img" aria-label="I-section 250 wide flanges 20 thick, web 20 thick, 150 mm each side of NA; linear stress distribution">
+<rect width="545" height="230" class="bgp"/>
+<rect x="60" y="20" width="200" height="16" class="fill-b"/><rect x="152" y="36" width="16" height="160" class="fill-b"/><rect x="60" y="196" width="200" height="16" class="fill-b"/>
+<path d="M40 116 H280" class="dash"/><text x="284" y="120" class="d-ts">NA</text>
+<text x="130" y="14" class="d-ts">250</text><text x="30" y="32" class="d-ts">20</text><text x="174" y="80" class="d-ts">150</text><text x="174" y="160" class="d-ts">150</text><text x="130" y="228" class="d-ts">web 20</text>
+<path d="M380 20 V212" class="d-ax"/><path d="M380 20 L320 20 L440 212 L380 212" class="area-p"/>
+<text x="296" y="16" class="d-tr">−12.7 (C)</text><text x="430" y="226" class="d-tg">+12.7 (T)</text><text x="440" y="44" class="d-ts">−11.2 at web top</text>
+</svg>
+<figcaption>Cross-section (mm; flanges are outside the ±150 mm web) and the bending stress at midspan (MPa).</figcaption>
+</figure>
+<div class="ex" id="t6-q3"><div class="exq">A simply supported beam, L = 6 m, carries w = 5 kN/m. The section is an I with 250 × 20 mm flanges and a 20 mm web extending 150 mm either side of the NA. Find the absolute maximum bending stress and sketch the distribution. (Answer sheet: 12.96 MPa; see the note below)</div>
+<details><summary>Step-by-step solution</summary><ol class="sol">
+<li>$M_{\max}=\dfrac{wL^2}{8}=\dfrac{5(6)^2}{8}=22.5$ kN·m at midspan. <span class="ms">1</span></li>
+<li>Total depth $h=2(150+20)=340$ mm, so $y_{\max}=170$ mm. <span class="ms">1</span></li>
+<li>$I=\dfrac{250(340)^3}{12}-\dfrac{230(300)^3}{12}=818.8\times10^6-517.5\times10^6=301.3\times10^6$ mm⁴. <span class="ms">2</span></li>
+<li>$\sigma_{\max}=\dfrac{My}{I}=\dfrac{22.5\times10^6(170)}{301.3\times10^6}=12.7$ MPa (compression at top, tension at bottom). <span class="ms">1</span></li>
+<li>Distribution: linear through zero at the NA; at the web–flange junction (y = 150) $\sigma=11.2$ MPa. <span class="ms">1</span></li></ol></details>
+<p class="warn">The answer sheet's 12.96 MPa looks like a digit swap of 12.69 MPa. The textbook source of this problem (Hibbeler) gives 12.7 MPa, and the parallel-axis method gives the same I. Write 12.7 MPa with full working.</p></div>
+</section>
+
+<section id="t6-e4">
+<h2>Exercise 4: deflection part-way along a cantilever [4 marks]</h2>
+<div class="ex" id="t6-q4"><div class="exq">A 6 m column fixed at A, free at B, carries a 30 kN horizontal load at B. E = 120 GPa, I = 4.2×10⁻⁴ m⁴. Find the horizontal deflection at C, 2 m above the base. (Ans. 6.3 mm)</div>
+<details><summary>Step-by-step solution</summary><ol class="sol">
+<li>Data Book §7.2, cantilever with end load: $v(x)=\dfrac{Px^2}{6EI}(3L-x)$, x measured from the fixed end. <span class="ms">1</span></li>
+<li>$EI=120\times10^9(4.2\times10^{-4})=5.04\times10^7$ N·m². <span class="ms">1</span></li>
+<li>$v_C=\dfrac{30\,000(2)^2(18-2)}{6(5.04\times10^7)}=\dfrac{1.92\times10^6}{3.024\times10^8}=6.35\times10^{-3}$ m $=6.35$ mm (in the direction of the load). <span class="ms">2</span></li></ol></details>
+<p class="warn">Do not use the tip formula $PL^3/3EI$ (that gives 53.6 mm at B). Also, $\frac{P}{3EI}x^3$ evaluated at x = 2 is wrong: the load is at L, not at x.</p></div>
+</section>
+
+<section id="t6-e5">
+<h2>Exercise 5: symmetric triangular load (high difficulty) [8 marks]</h2>
+<div class="ex" id="t6-q5"><div class="exq">A simply supported beam of span L carries a triangular load rising from 0 at each support to w₀ at midspan. EI is constant. Find the maximum deflection. (Ans. $v_{\max}=-\dfrac{w_0L^4}{120EI}$)</div>
+<details><summary>Step-by-step solution</summary><ol class="sol">
+<li>Total load $\frac12w_0L$; by symmetry $R_A=R_B=\frac{w_0L}{4}$. <span class="ms">1</span></li>
+<li>For $0\le x\le L/2$: $w(x)=\frac{2w_0x}{L}$. Load on the left part $=\frac{w_0x^2}{L}$, acting at $x/3$ from the cut. <span class="ms">1</span></li>
+<li>$M(x)=\frac{w_0L}{4}x-\frac{w_0x^2}{L}\cdot\frac{x}{3}=\frac{w_0Lx}{4}-\frac{w_0x^3}{3L}$. <span class="ms">1</span></li>
+<li>$EIv''=M$ ⇒ $EIv'=\frac{w_0Lx^2}{8}-\frac{w_0x^4}{12L}+C_1$. <span class="ms">1</span></li>
+<li>Symmetry: $v'(L/2)=0$ ⇒ $\frac{w_0L^3}{32}-\frac{w_0L^3}{192}+C_1=0$ ⇒ $C_1=-\frac{5w_0L^3}{192}$. <span class="ms">1</span></li>
+<li>$EIv=\frac{w_0Lx^3}{24}-\frac{w_0x^5}{60L}-\frac{5w_0L^3x}{192}+C_2$; $v(0)=0$ ⇒ $C_2=0$. <span class="ms">1</span></li>
+<li>At $x=L/2$: $EIv=w_0L^4\left(\frac{1}{192}-\frac{1}{1920}-\frac{5}{384}\right)=w_0L^4\frac{10-1-25}{1920}=-\frac{w_0L^4}{120}$. <span class="ms">2</span></li></ol></details>
+<p class="tip">Only half the beam needs to be integrated. Use the symmetry condition v′ = 0 at midspan instead of v(L) = 0, because the M(x) expression only holds for x ≤ L/2.</p></div>
+</section>

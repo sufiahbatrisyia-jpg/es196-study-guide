@@ -1,0 +1,174 @@
+<section id="c07-obj">
+<h2>Learning objectives</h2>
+<ul class="obj">
+<li>Find the force in a chosen member directly with the method of sections.</li>
+<li>Choose the moment point that eliminates two unknowns at once.</li>
+<li>Decide quickly between joints and sections.</li>
+<li>Compute stress, strain and elongation of a truss member: $\sigma=N/A$, $\varepsilon=\sigma/E$, $\delta=NL/EA$.</li>
+</ul>
+</section>
+
+<section id="c07-idea">
+<h2>The big idea</h2>
+<div class="plain">
+<p><b>In plain words.</b> If the whole truss is in equilibrium, then any piece of it is too. Cut the truss into two parts with an imaginary line through <b>at most three members</b> whose forces are unknown. Either part is a rigid body with 3 equations ($\sum F_x$, $\sum F_y$, $\sum M$), so three unknowns can be found. You get the force in a middle member without walking through every joint.</p>
+<p><b>Analogy.</b> Joints is like reading a book page by page; sections is like opening it at the chapter you need.</p>
+</div>
+<p class="bm"><b>BM:</b> Kaedah keratan: potong kekuda melalui maksimum 3 anggota, ambil satu bahagian sebagai jasad bebas, guna 3 persamaan keseimbangan. Ambil momen di titik persilangan dua daya yang tidak diketahui supaya hanya tinggal satu.</p>
+</section>
+
+<section id="c07-def">
+<h2>Method of sections: the ideas</h2>
+<ul>
+<li>The cut exposes the internal forces of the cut members; on each side they are equal and opposite (Newton's 3rd law).</li>
+<li>Draw the cut-member forces <b>pulling away from the part</b> (tension assumed). Positive = T, negative = C.</li>
+<li>Either side may be used; choose the side with fewer loads/reactions.</li>
+<li><b>The key trick:</b> take moments about the point where the lines of action of two of the unknown forces intersect. That point may lie outside the truss (Example 7.4). Then a single equation gives the third force.</li>
+<li>If two of the cut members are parallel, they have no intersection: use $\sum F$ perpendicular to them to find the third member directly.</li>
+</ul>
+<figure class="dg">
+<svg viewBox="0 -30 560 300" role="img" aria-label="Section cut through BC BE AE of the equilateral truss">
+<rect y="-30" width="560" height="300" class="bgp"/>
+<path d="M80 200 L180 27 L380 27 L480 200 Z M80 200 H480 M180 27 L280 200 L380 27" class="mem"/>
+<path d="M240 -10 L240 240" class="dash"/>
+<text x="246" y="-12" class="d-tp">cut</text>
+<g><circle cx="80" cy="200" r="6" class="j"/><circle cx="280" cy="200" r="6" class="j"/><circle cx="480" cy="200" r="6" class="j"/><circle cx="180" cy="27" r="6" class="j"/><circle cx="380" cy="27" r="6" class="j"/></g>
+<use href="#pin" x="80" y="200"/><use href="#roller" x="480" y="200"/>
+<path d="M180 -25 V18" class="d-f" marker-end="url(#ar)"/><text x="190" y="-8" class="d-tr">16 kN</text>
+<path d="M200 27 H236" class="d-f" marker-end="url(#ar)"/><text x="196" y="18" class="d-ts">F_BC</text>
+<path d="M212 82 L232 117" class="d-f" marker-end="url(#ar)"/><text x="244" y="106" class="d-ts">F_BE</text>
+<path d="M200 200 H236" class="d-f" marker-end="url(#ar)"/><text x="196" y="190" class="d-ts">F_AE</text>
+<path d="M80 252 V214" class="d-r" marker-end="url(#ag)"/><text x="90" y="252" class="d-tg">12 kN</text>
+<text x="56" y="196" class="d-t">A</text><text x="160" y="24" class="d-t">B</text><text x="390" y="24" class="d-t">C</text><text x="490" y="196" class="d-t">D</text><text x="273" y="222" class="d-t">E</text>
+<circle cx="180" cy="27" r="12" class="dash"/><circle cx="280" cy="200" r="12" class="dash"/>
+<text x="330" y="130" class="d-ts">moments about B → F_AE only</text><text x="330" y="150" class="d-ts">moments about E → F_BC only</text><text x="330" y="170" class="d-ts">ΣFy → F_BE only</text>
+</svg>
+<figcaption>Fig 7.1 Section through BC, BE, AE (lecture W2-07). Left part shown with tension assumed in each cut member.</figcaption>
+</figure>
+</section>
+
+<section id="c07-choose">
+<h2>Joints or sections? (decision table)</h2>
+<div class="tbl"><table>
+<tr><th>Question asks for…</th><th>Best method</th><th>Why</th></tr>
+<tr><td>Every member force</td><td>Joints</td><td>Systematic; every joint gives two forces.</td></tr>
+<tr><td>One or a few members in the middle</td><td>Sections</td><td>One cut, often one moment equation per member.</td></tr>
+<tr><td>A member near a support or free end</td><td>Joints</td><td>Start at that joint; two unknowns.</td></tr>
+<tr><td>A diagonal in a parallel-chord truss</td><td>Sections + $\sum F_y$</td><td>Chords are horizontal; only the diagonal has a vertical component.</td></tr>
+<tr><td>Checking a result</td><td>The other method</td><td>Independent equations catch sign slips.</td></tr>
+</table></div>
+</section>
+
+<section id="c07-steps">
+<h2>Step-by-step: method of sections</h2>
+<ol class="steps">
+<li><b>Reactions</b> from the whole truss (sometimes not needed if you keep the free side, e.g. a cantilever).</li>
+<li><b>Choose the cut:</b> through the member you want and at most two other members with unknown forces; it must split the truss into two separate parts.</li>
+<li><b>Pick the simpler part</b> and draw its FBD: loads, reactions on that part, and each cut-member force pulling away from the part (tension).</li>
+<li><b>Moment equation about the intersection</b> of the other two unknown members' lines. Solve for the target member in one equation.</li>
+<li>Repeat with another intersection point, or use $\sum F_x$, $\sum F_y$, for the remaining forces.</li>
+<li><b>Interpret signs</b> (+ T, − C) and check with physical behaviour or one joint.</li>
+</ol>
+</section>
+
+<section id="c07-stiff">
+<h2>Truss stiffness: stress, strain and elongation of a member</h2>
+<p>Once you know the axial force $N$ in a member, the lecture links it to deformation (preview of Weeks 5–6):</p>
+<div class="key" data-copy="σ = N/A ; ε = δ/L ; σ = Eε ; δ = NL/(EA)">$$\sigma=\frac{N}{A}\qquad \varepsilon=\frac{\delta}{L}\qquad \sigma=E\varepsilon\qquad\Rightarrow\qquad \delta=\frac{NL}{EA}$$</div>
+<ul>
+<li>$\sigma$ normal stress (Pa = N/m², or MPa = N/mm²); $\varepsilon$ strain (dimensionless); $E$ Young's modulus; $\delta$ change of length.</li>
+<li>Typical $E$ (lecture): steel ~$10^{11}$ Pa (200 GPa), plastics ~$10^{9}$ Pa, rubber ~$10^{6}$ Pa, gels ~$10^{5}$ Pa.</li>
+<li>$EA/L$ is the <b>axial stiffness</b> $k$ of the member (N/m): $N=k\,\delta$, like a spring.</li>
+<li>Tension → elongation ($\delta&gt;0$); compression → shortening.</li>
+</ul>
+<div class="db"><b>Data Book:</b> §5.13 Linear elasticity, p.89 ($\sigma=F/A$, $\varepsilon$, $E$) · §3.3–3.7 Materials data, pp.42–46 (E for steels, aluminium, polymers…).</div>
+</section>
+
+<section id="c07-ex">
+<h2>Worked examples</h2>
+<div class="ex" id="c07-e1"><h4>Example 7.1 (simple): sections on the equilateral truss</h4>
+<div class="exq">Same truss as Example 6.1 (all members 2 m, 16 kN at B, $y_A=12$ kN, $y_D=4$ kN). Using a vertical cut through BC, BE, AE (Fig 7.1), find the three forces.</div>
+<details><summary>Step-by-step solution</summary><ol class="sol">
+<li>Left part: A, B; forces $y_A=12$ up at A$(0,0)$, 16 kN down at B$(1,\sqrt3)$, and $F_{BC}$, $F_{BE}$, $F_{AE}$ pulling away.</li>
+<li><b>$F_{AE}$:</b> BC and BE meet at B. $\sum M_B$ (anticlockwise +): $y_A$ at 1 m to the left of B: $-12(1)$; $F_{AE}$ (pointing right, $\sqrt3$ below B): $+\sqrt3F_{AE}$. $\Rightarrow F_{AE}=12/\sqrt3=6.93$ kN (T).</li>
+<li><b>$F_{BC}$:</b> BE and AE meet at E$(2,0)$. $\sum M_E$: $-12(2)+16(1)-\sqrt3F_{BC}=0\Rightarrow F_{BC}=-8/\sqrt3=-4.62$ kN (C).</li>
+<li><b>$F_{BE}$:</b> BC and AE are parallel → use $\sum F_y$: $12-16-\tfrac{\sqrt3}2F_{BE}=0\Rightarrow F_{BE}=-8/\sqrt3=-4.62$ kN (C).</li>
+<li>Same as joints (Example 6.1) ✓.</li></ol></details></div>
+
+<div class="ex" id="c07-e2"><h4>Example 7.2 (lecture W2-07 Example #1): cantilever truss, one equation</h4>
+<div class="exq">Cantilever truss fixed to a wall at A (top) and the lower support; top chord A–B–C, D directly below B at depth $L$, C a distance $L$ beyond B. Loads: $3F$ down at C, $F$ down at D, $F=20$ kN. Find $N_{AB}$.</div>
+<details><summary>Step-by-step solution</summary><ol class="sol">
+<li>Cut through AB, BD and the lower member leaving D towards the wall. Keep the <b>right (free) part</b>: no reactions needed.</li>
+<li>BD and the lower member both pass through D → take moments about D.</li>
+<li>$\sum M_D=0$: $N_{AB}$ acts horizontally (pulling left, towards A) at height $L$ above D; $3F$ acts at horizontal distance $L$ from D; $F$ at D has no arm. $N_{AB}\cdot L-3F\cdot L=0\Rightarrow N_{AB}=3F=60$ kN (T).</li>
+<li>Same answer as joints (Example 6.4), with one equation instead of two joints.</li></ol></details></div>
+
+<div class="ex" id="c07-e3"><h4>Example 7.3 (lecture W2-07 Example #2): stress, strain, deformation of AB</h4>
+<div class="exq">Same truss: $F=20$ kN, $A=400$ mm², $E=200$ GPa, $L=3$ m. Calculate the stress, strain and deformation of member AB.</div>
+<details><summary>Step-by-step solution</summary><ol class="sol">
+<li>From Example 7.2, $N_{AB}=3F=60$ kN (T).</li>
+<li>Stress: $\sigma=\dfrac{N}{A}=\dfrac{60\times10^3\ \text{N}}{400\ \text{mm}^2}=150$ N/mm² $=150$ MPa (tensile).</li>
+<li>Strain: $\varepsilon=\dfrac{\sigma}{E}=\dfrac{150\times10^6}{200\times10^9}=7.5\times10^{-4}$.</li>
+<li>Deformation: $\delta=\varepsilon L=7.5\times10^{-4}\times3000\ \text{mm}=2.25$ mm (elongation). Check: $NL/EA=60\,000\times3/(200\times10^9\times400\times10^{-6})=2.25\times10^{-3}$ m ✓.</li>
+<li>Units tip: N/mm² = MPa. Keep mm and N throughout, then E = 200 000 N/mm².</li></ol></details></div>
+
+<div class="ex" id="c07-e4"><h4>Example 7.4 (exam level): Examples Class Question 2, parallel-chord truss</h4>
+<div class="exq">Bottom chord A, B, C, D, E, F at 6 m spacing ($x=0,6,\dots,30$); top chord G, H, J, K at height 8 m above B, C, D, E. B pin, E roller. Loads: 30 kN down at A, 60 kN down at F. Find the forces in JK, DK and DE.</div>
+<details><summary>Step-by-step solution</summary><ol class="sol">
+<li><b>Reactions.</b> $\sum M_B$: $18y_E-60(24)+30(6)=0\Rightarrow y_E=70$ kN. $\sum F_y$: $y_B=90-70=20$ kN.</li>
+<li><b>Cut</b> through JK, DK, DE; keep the right part (E, F, K) with loads $y_E=70$ up at $(24,0)$ and 60 down at $(30,0)$.</li>
+<li><b>$F_{DE}$:</b> JK and DK meet at K$(24,8)$. $\sum M_K$: $y_E$ passes through K's vertical → 0; $60$ kN: $-60(6)=-360$; $F_{DE}$ (pulling left at 8 m below K): $-8F_{DE}$. $\Rightarrow F_{DE}=-45$ kN (C).</li>
+<li><b>$F_{JK}$:</b> DK and DE meet at D$(18,0)$. $\sum M_D$: $70(6)-60(12)+8F_{JK}=0\Rightarrow F_{JK}=37.5$ kN (T).</li>
+<li><b>$F_{DK}$:</b> DK length $\sqrt{6^2+8^2}=10$ m; force on the right part points K→D: $(-0.6,-0.8)$. $\sum F_y$: $70-60-0.8F_{DK}=0\Rightarrow F_{DK}=12.5$ kN (T).</li>
+<li>Physical check: the overhang load at F makes the span hog over E, so the top chord is in tension and the bottom in compression ✓.</li></ol></details></div>
+
+<div class="ex" id="c07-e5"><h4>Example 7.5 (university level): roof truss, moment point outside the truss</h4>
+<div class="exq">Bottom chord A$(0,0)$, C$(2,0)$, E$(4,0)$, G$(6,0)$, H$(8,0)$; top B$(2,1.5)$, D$(4,2.5)$, F$(6,1.5)$ (m). Loads 55 kN at B, 90 kN at E, 45 kN at F. A pin, H roller. Find the force in DG with <b>one</b> equation.</div>
+<details><summary>Step-by-step solution</summary><ol class="sol">
+<li><b>Reactions.</b> $\sum M_A$: $8y_H=55(2)+90(4)+45(6)=740\Rightarrow y_H=92.5$ kN; $y_A=190-92.5=97.5$ kN.</li>
+<li><b>Cut</b> through DF, DG, EG. Keep the right part (F, G, H).</li>
+<li><b>Intersection of DF and EG:</b> DF has slope $(1.5-2.5)/(6-4)=-0.5$; it reaches $y=0$ at $x=4+2.5/0.5=9$. EG lies on $y=0$. So they meet at I$(9,0)$, outside the truss.</li>
+<li>DG direction from G to D: $(-2,2.5)/\sqrt{10.25}=(-0.6247,\,0.7809)$.</li>
+<li>$\sum M_I=0$ (moment of a force at $(x,y)$: $(x-x_I)F_y-(y-y_I)F_x$):<br>$y_H$: $(8-9)(92.5)=-92.5$; 45 kN at F: $(6-9)(-45)=+135$; $F_{DG}$ at G: $(6-9)(0.7809F_{DG})=-2.343F_{DG}$.</li>
+<li>$-92.5+135-2.343F_{DG}=0\Rightarrow F_{DG}=18.14$ kN (T).</li></ol></details></div>
+</section>
+
+<section id="c07-further">
+<h2>Further reading: displacement of a truss joint (virtual work / unit load)</h2>
+<p>Lecture W2-08b slides 26–30 show how to find the displacement of a joint, using the member forces $N$ from the real loads and $n$ from a unit load at the joint in the direction wanted:</p>
+<div class="key">$$\Delta=\sum_{\text{members}}\frac{N\,n\,L}{EA}$$</div>
+<p>For the 11 m truss of Example 6.3 (horizontal displacement of roller F, member CE having stiffness $EA/2$): the unit horizontal load at F gives $n=1$ in AC, CE and EF only, so $\Delta_F=\dfrac{32(1)(4)}{EA}+\dfrac{30(1)(4)}{EA/2}+\dfrac{30(1)(3)}{EA}=\dfrac{128+240+90}{EA}=\dfrac{458}{EA}$ (kN·m units).</p>
+<p class="tip">This is beyond the core Term 1 exam content but appears in the Examples Class. Know that $\delta=NL/EA$ for one member is examinable.</p>
+</section>
+
+<section id="c07-mist">
+<h2>Common mistakes</h2>
+<ul class="mist">
+<li><b>Cutting more than three unknown members.</b> Only 3 equations per part.</li>
+<li><b>Mixing parts:</b> using a load from the left part in the right part's equations.</li>
+<li><b>Moment arm of an inclined member force:</b> slide the force along its line to a convenient point (e.g. where it meets a chord) and use components.</li>
+<li><b>MPa vs Pa:</b> 400 mm² = $400\times10^{-6}$ m². Forgetting this gives errors of $10^6$.</li>
+</ul>
+</section>
+
+<section id="c07-sum">
+<h2>Summary</h2>
+<div class="sum"><ul>
+<li>Sections: cut ≤3 unknown members; 3 equilibrium equations on one part.</li>
+<li>Moments about the intersection of two unknowns → third directly; parallel pair → $\sum F$ perpendicular.</li>
+<li>$\sigma=N/A$, $\varepsilon=\sigma/E$, $\delta=NL/EA$.</li>
+</ul></div>
+</section>
+
+<section id="c07-pq">
+<h2>Practice questions</h2>
+<div class="pq" id="c07-p1"><span class="lv l1">L1</span> A steel bar ($E=200$ GPa) of area 250 mm² and length 2 m carries 50 kN tension. Find σ and δ.
+<details><summary>Show worked answer</summary>$\sigma=50\,000/250=200$ MPa; $\delta=\sigma L/E=200\times2000/200\,000=2.0$ mm.</details></div>
+<div class="pq" id="c07-p2"><span class="lv l2">L2</span> In Example 7.4 the diagonals run like DK (bottom-left to top-right), so the next panel's diagonal is CJ. Find $F_{HJ}$.
+<details><summary>Show worked answer</summary>Cut HJ, CJ, CD; keep the right part (D, E, F, J, K). CJ and CD meet at C$(12,0)$, so take $\sum M_C$: $y_E$: $70(12)=840$; 60 kN at F: $-60(18)=-1080$; $F_{HJ}$ pulling left at height 8: $+8F_{HJ}$. $840-1080+8F_{HJ}=0\Rightarrow F_{HJ}=30$ kN (T).</details></div>
+<div class="pq" id="c07-p3"><span class="lv l3">L3</span> In Example 7.5, find $F_{EG}$ by moments about D.
+<details><summary>Show worked answer</summary>Right part, $\sum M_D$ with D$(4,2.5)$: $y_H$: $(8-4)(92.5)=370$; 45 kN at F: $(6-4)(-45)=-90$; $F_{EG}$ at G pointing towards E (−x), $y-y_D=-2.5$: $-(-2.5)(-F_{EG})=-2.5F_{EG}$. $370-90-2.5F_{EG}=0\Rightarrow F_{EG}=112$ kN (T).</details></div>
+<div class="pq" id="c07-p4"><span class="lv l4">L4</span> Member AB of Example 7.3 must not stretch more than 1.5 mm. What minimum area is needed?
+<details><summary>Show worked answer</summary>$A=NL/(E\delta)=60\,000\times3000/(200\,000\times1.5)=600$ mm². Stress then $=100$ MPa.</details></div>
+</section>
+<p class="src">Sources: Lecture W2 (07) Trusses and method of sections, slides 2–16; Examples Class W2 (08b) Question 2, DG roof truss, slides 22–30. Krenk &amp; Høgsberg §2.3, 2.4.1–2.4.2. Hibbeler §5.3–5.4, 7.4, 9.2.</p>

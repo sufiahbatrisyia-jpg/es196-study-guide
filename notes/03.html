@@ -1,0 +1,198 @@
+<section id="c03-obj">
+<h2>Learning objectives</h2>
+<ul class="obj">
+<li>Find the resultant force and resultant moment of a force system.</li>
+<li>State the conditions of equilibrium for a particle and for a rigid body, in 2D and 3D, and count the equations available.</li>
+<li>Handle gravitational (weight), normal contact, fluid and friction forces.</li>
+<li>Solve the angle-of-friction problem.</li>
+<li>Classify the loads on a structure (dead, live, environmental; point and distributed) and compute self-weight.</li>
+</ul>
+</section>
+
+<section id="c03-idea">
+<h2>The big idea</h2>
+<div class="plain">
+<p><b>In plain words.</b> A structure that is standing still is in <b>equilibrium</b>: everything pushing on it adds up to nothing, and everything trying to turn it adds up to nothing. Writing those two facts as equations is how we find every unknown force in statics.</p>
+<p><b>Analogy.</b> A tug-of-war where the rope does not move: both teams pull equally hard (forces balance). A see-saw that stays level: the turning effects on each side balance (moments balance). A rigid body needs both.</p>
+</div>
+<p class="bm"><b>BM:</b> Keseimbangan (equilibrium): jumlah daya = 0 dan jumlah momen = 0. Zarah (particle) hanya perlu ΣF = 0; jasad tegar (rigid body) perlu ΣF = 0 dan ΣM = 0.</p>
+</section>
+
+<section id="c03-res">
+<h2>Resultants</h2>
+<div class="key">$$\vec F_R=\sum\vec F \qquad (F_R)_x=\sum F_x,\quad (F_R)_y=\sum F_y$$
+$$(M_R)_O=\sum M_O+\sum C \qquad\text{(moments of forces + couples, rigid body only)}$$</div>
+<p>The resultant force applies to particles and rigid bodies. The resultant moment only matters for a rigid body, because a particle has no size to rotate.</p>
+</section>
+
+<section id="c03-eq">
+<h2>Equilibrium</h2>
+<p><b>Definition.</b> A <b>particle</b> is in equilibrium if and only if the resultant force on it is zero. A <b>rigid body</b> is in equilibrium if and only if the resultant force <b>and</b> the resultant moment on it are both zero.</p>
+<div class="tblw"><table class="tbl">
+<thead><tr><th></th><th>Particle</th><th>Rigid body</th></tr></thead>
+<tbody>
+<tr><td>2D (in a plane)</td><td>2 equations: $\sum F_x=0,\ \sum F_y=0$</td><td>3 equations: $\sum F_x=0,\ \sum F_y=0,\ \sum M_z=0$</td></tr>
+<tr><td>3D (in space)</td><td>3 equations: $\sum F_x=\sum F_y=\sum F_z=0$</td><td>6 equations: three forces + $\sum M_x=\sum M_y=\sum M_z=0$</td></tr>
+</tbody></table></div>
+<div class="key">$$\textbf{2D rigid body:}\quad \sum F_x=0,\qquad \sum F_y=0,\qquad \sum M_O=0\ \ (\text{any point O})$$</div>
+<p>Why 3 in a plane? A rigid body can move in $x$, move in $y$, and rotate about $z$: three <b>degrees of freedom</b>. Each equation stops one of them. This is why a planar statics problem can have at most <b>3 unknown reactions per rigid body</b> to be solvable by equilibrium alone (Chapter 4).</p>
+<figure class="dg">
+<svg viewBox="0 0 560 200" role="img" aria-label="Three degrees of freedom of a rigid body in a plane">
+<rect width="560" height="200" class="bgp"/>
+<rect x="210" y="70" width="140" height="70" rx="8" class="fill-b"/>
+<path d="M350 105 H440" class="d-f" marker-end="url(#ar)"/><text x="400" y="95" class="d-tr">x</text>
+<path d="M280 70 V15" class="d-f" marker-end="url(#ar)"/><text x="290" y="30" class="d-tr">y</text>
+<path d="M190 150 a40 40 0 1 1 30 25" class="d-m" marker-end="url(#ap)"/><text x="110" y="190" class="d-tp">rotation (M)</text>
+<text x="380" y="170" class="d-t">ΣFx = 0, ΣFy = 0, ΣM = 0</text>
+</svg>
+<figcaption>Fig 3.1 Three in-plane degrees of freedom → three equilibrium equations.</figcaption>
+</figure>
+<div class="tip"><b>Tip.</b> You may replace one or both force equations by extra moment equations about other points (e.g. $\sum M_A=0$, $\sum M_B=0$, $\sum F_x=0$), as long as the moment points are not on a line parallel to the remaining force direction. Taking moments about a point where two unknowns act removes both of them from that equation.</div>
+<p>The coordinate system used in the lectures is right-handed and agrees with the Engineering Data Book.</p>
+</section>
+
+<section id="c03-forces">
+<h2>Where the forces come from</h2>
+<h3>Gravitational force and weight</h3>
+<p>Every body attracts every other (Newton's law of gravitation): $F=G\dfrac{m_1m_2}{r^2}$, with $G=6.673\times10^{-11}\ \text{m}^3/(\text{kg·s}^2)$ and $r$ the distance between the centres of mass. When one body is the Earth, its mass is constant and $r\approx$ Earth's radius, so this becomes the <b>weight</b>:</p>
+<div class="key">$$W=mg,\qquad g=9.807\ \text{m/s}^2$$</div>
+<h3>Normal contact force</h3>
+<p>When two solids touch, each pushes on the other perpendicular to the contact surface. A body resting on a support is in equilibrium because the normal force balances it.</p>
+<h3>Fluid force</h3>
+<p>A fluid at rest exerts only <b>normal</b> forces on its boundaries: hydrostatic pressure (liquids, e.g. water behind a retaining wall or dam) or aerostatic pressure (gases). Hydrostatic pressure grows with depth ($p=\rho g h$), so the load on a wall is triangular.</p>
+<div class="db"><b>Data Book</b> §6.13 Fluid Mechanics – Hydrostatics (p.110) for $p=\rho gh$ and forces on submerged surfaces.</div>
+<h3>Friction</h3>
+<p>Sliding one surface over another is resisted by friction, acting <b>along</b> the surface and opposing (tendency of) motion.</p>
+<ul>
+<li><b>Static friction</b> (no sliding, equilibrium): $F_s\le\mu_sN$. Friction takes whatever value is needed to hold the body, up to the limit $\mu_sN$. Typical $\mu_s$: dry steel on steel ≈ 0.78; greasy steel < 0.1; rubber on wet ice ≈ 0.04.</li>
+<li><b>Dynamic (kinetic) friction</b> (sliding, not equilibrium): $F_d=\mu_dN$, constant, with $\mu_d$ slightly smaller than $\mu_s$.</li>
+<li>Friction is proportional to the normal force $N$, not to contact area.</li>
+</ul>
+<p class="bm"><b>BM:</b> Geseran statik menahan objek daripada bergerak (maksimum $\mu_sN$). Geseran dinamik bertindak bila objek sudah menggelongsor.</p>
+</section>
+
+<section id="c03-loads">
+<h2>Loads on structures</h2>
+<div class="tblw"><table class="tbl">
+<thead><tr><th>Type</th><th>Meaning</th><th>Examples</th></tr></thead>
+<tbody>
+<tr><td><b>Dead</b></td><td>Permanent, act for the whole life. Self-weight = volume × unit weight.</td><td>Self-weight of members, permanent partitions, finishes</td></tr>
+<tr><td><b>Live</b></td><td>Temporary, change in size, duration, position. Minimum values from Design Standards, set by the building use (residential, school, industrial…).</td><td>People, cars, furniture, movable partitions</td></tr>
+<tr><td><b>Environmental</b></td><td>From weather, topography and natural events.</td><td>Wind, snow, earthquake, hydrostatic, temperature change</td></tr>
+</tbody></table></div>
+<h3>By shape</h3>
+<ul>
+<li><b>Concentrated (point) load:</b> acts at one point; units N or kN.</li>
+<li><b>Distributed load:</b> spread along a length (N/m, kN/m) or over an area (N/m², kN/m²). For equilibrium you replace it by its resultant: <b>magnitude = area under the load diagram</b>, acting <b>through the centroid</b> of that area (middle of a rectangle; one-third from the tall end of a triangle).</li>
+</ul>
+<figure class="dg">
+<svg viewBox="0 0 600 200" role="img" aria-label="Uniform and triangular distributed loads and their resultants">
+<rect width="600" height="200" class="bgp"/>
+<path d="M30 60 H270" class="d-q"/><g class="d-q">
+<path d="M40 60 V108" marker-end="url(#ao)"/><path d="M85 60 V108" marker-end="url(#ao)"/><path d="M130 60 V108" marker-end="url(#ao)"/><path d="M175 60 V108" marker-end="url(#ao)"/><path d="M220 60 V108" marker-end="url(#ao)"/><path d="M265 60 V108" marker-end="url(#ao)"/></g>
+<path d="M30 112 H270" class="mem"/>
+<path d="M150 18 V56" class="d-f" marker-end="url(#ar)"/><text x="158" y="30" class="d-tr">wL at L/2</text>
+<text x="40" y="50" class="d-to">w (N/m)</text>
+<path d="M30 140 H270" class="d-d" marker-start="url(#ab)" marker-end="url(#ab)"/><text x="145" y="158" class="d-tb">L</text>
+<path d="M330 108 L570 108 L570 50 Z" class="fill-o" opacity=".7"/>
+<path d="M330 112 H570" class="mem"/>
+<path d="M490 18 V70" class="d-f" marker-end="url(#ar)"/><text x="410" y="30" class="d-tr">wL/2 at 2L/3</text>
+<text x="540" y="45" class="d-to">w</text>
+<path d="M330 140 H490" class="d-d" marker-start="url(#ab)" marker-end="url(#ab)"/><text x="395" y="158" class="d-tb">2L/3</text>
+<path d="M490 140 H570" class="d-d" marker-start="url(#ab)" marker-end="url(#ab)"/><text x="515" y="158" class="d-tb">L/3</text>
+</svg>
+<figcaption>Fig 3.2 Distributed loads replaced by their resultant: area of the load diagram, through its centroid.</figcaption>
+</figure>
+<h3>Structural analysis principles</h3>
+<p>The chain you follow in every structures problem: <b>external loads</b> → <b>reactions at supports</b> (together these are the external forces) → <b>internal forces</b> in members (used to design beams, columns, connections). The <b>load path</b> carries the loads down to the foundations.</p>
+</section>
+
+<section id="c03-ex">
+<h2>Worked examples</h2>
+<div class="ex" id="c03-e1"><h4>Example 3.1 (simple): self-weight of a beam (lecture slide 26)</h4>
+<div class="exq">Find the self-weight per metre of a 5 m reinforced concrete beam with cross-section 0.25 m × 0.50 m. Unit weight of reinforced concrete 25 kN/m³.</div>
+<details><summary>Step-by-step solution</summary><ol class="sol">
+<li>Self-weight per metre = area × unit weight (the length cancels).</li>
+<li>$A=0.25\times0.50=0.125\ \text{m}^2$.</li>
+<li>$w=0.125\times25=3.125\ \text{kN/m}$ ✓ (slide answer).</li>
+<li>Total weight $=3.125\times5=15.6\ \text{kN}$, acting at mid-length.</li></ol></details></div>
+
+<div class="ex" id="c03-e2"><h4>Example 3.2 (harder): angle of friction (lecture slides 19–20)</h4>
+<div class="exq">A block of weight $mg$ rests on a slope at angle $\alpha$. The coefficient of static friction is $\mu$. What is the maximum angle at which the block can simply rest?</div>
+<details><summary>Step-by-step solution</summary><ol class="sol">
+<li>Treat the block as a particle. Choose $x$ along the slope (up) and $y$ normal to it. Forces: weight $mg$ (down), normal $N$ (along $+y$), friction $F$ (up the slope, opposing sliding).</li>
+<li>Resolve the weight: along the slope $mg\sin\alpha$ (down-slope), normal to slope $mg\cos\alpha$ (into the slope).</li>
+<li>$\sum F_x=0$: $F-mg\sin\alpha=0\Rightarrow F=mg\sin\alpha$.</li>
+<li>$\sum F_y=0$: $N-mg\cos\alpha=0\Rightarrow N=mg\cos\alpha$.</li>
+<li>Static friction limit: $F\le\mu N\Rightarrow mg\sin\alpha\le\mu\,mg\cos\alpha\Rightarrow\tan\alpha\le\mu$.</li>
+<li>Maximum angle: $\alpha_{max}=\tan^{-1}\mu$, called the <b>angle of friction</b>. Note the mass cancels: heavy and light blocks start sliding at the same angle.</li>
+<li>Numbers: dry steel ($\mu=0.78$): $\alpha_{max}=38.0^\circ$; rubber on wet ice ($\mu=0.04$): $2.3^\circ$.</li></ol></details></div>
+<figure class="dg">
+<svg viewBox="0 0 520 240" role="img" aria-label="Block on slope free body diagram">
+<rect width="520" height="240" class="bgp"/>
+<path d="M40 210 L440 210 L40 70 Z" class="fill-g" opacity=".55"/>
+<g transform="rotate(-19.3 220 140)"><rect x="180" y="96" width="80" height="50" rx="4" class="fill-b"/></g>
+<path d="M224 124 V200" class="d-f" marker-end="url(#ar)"/><text x="232" y="196" class="d-tr">mg</text>
+<path d="M216 114 L196 58" class="d-r" marker-end="url(#ag)"/><text x="160" y="58" class="d-tg">N</text>
+<path d="M250 128 L174 155" class="d-r" marker-end="url(#ag)" transform="translate(0,-3)"/><text x="126" y="165" class="d-tg">F (friction)</text>
+<path d="M380 210 a60 60 0 0 1 4 -20" class="d-m"/><text x="345" y="200" class="d-tp">α</text>
+<text x="300" y="60" class="d-t">tan α ≤ μ</text><text x="300" y="84" class="d-t">α_max = tan⁻¹ μ</text>
+</svg>
+<figcaption>Fig 3.3 Block on a slope: weight, normal force and friction.</figcaption>
+</figure>
+
+<div class="ex" id="c03-e3"><h4>Example 3.3 (exam level): pushing a crate on a floor</h4>
+<div class="exq">A 120 kg crate sits on a floor ($\mu_s=0.40$). You push it with a force $P$ directed $20^\circ$ <b>below</b> the horizontal. What $P$ just starts it moving? Compare with pulling at $20^\circ$ <b>above</b> the horizontal.</div>
+<details><summary>Step-by-step solution</summary><ol class="sol">
+<li>$W=120\times9.807=1176.8\ \text{N}$.</li>
+<li>Pushing down at 20°: $\sum F_y=0\Rightarrow N=W+P\sin20^\circ$. Sliding starts when $P\cos20^\circ=\mu_sN=0.40(1176.8+0.3420P)$.</li>
+<li>$0.9397P-0.1368P=470.7\Rightarrow P=586.3\ \text{N}$.</li>
+<li>Pulling up at 20°: $N=W-P\sin20^\circ$; $0.9397P=0.40(1176.8-0.3420P)\Rightarrow(0.9397+0.1368)P=470.7\Rightarrow P=437.3\ \text{N}$.</li>
+<li>Pulling upwards needs less force because it reduces $N$ and so the friction. <b>Check:</b> pull case $N=1176.8-149.6=1027.2$, $\mu N=410.9$, $P\cos20^\circ=410.9$ ✓.</li></ol></details></div>
+</section>
+
+<section id="c03-steps">
+<h2>Step-by-step: solving any equilibrium problem</h2>
+<ol class="steps">
+<li><b>Isolate</b> the body (particle or rigid body) and draw its free body diagram: every load, every support reaction (unknown, with an assumed direction), weights, friction.</li>
+<li>Replace distributed loads by their resultants (area, at the centroid).</li>
+<li>Choose axes (along a slope if there is one). Resolve inclined forces.</li>
+<li>Count unknowns vs equations (2 for a particle, 3 for a rigid body in 2D).</li>
+<li>Write $\sum M=0$ about a point where most unknowns act, then $\sum F_x=0$, $\sum F_y=0$.</li>
+<li>A negative answer means the real direction is opposite to the one you assumed. Keep the sign; say it in words.</li>
+<li>Check with an equation you have not used (e.g. moments about a second point).</li>
+</ol>
+</section>
+
+<section id="c03-mist">
+<h2>Common mistakes</h2>
+<ul class="mist">
+<li><b>Using $F=\mu N$ when the body is not sliding.</b> Static friction is only <i>up to</i> $\mu_sN$. Fix: find the friction needed from equilibrium, then compare with $\mu_sN$.</li>
+<li><b>Assuming $N=mg$ on a slope or with an inclined pull.</b> Fix: always get $N$ from $\sum F_y=0$.</li>
+<li><b>Putting a distributed load's resultant at the wrong place.</b> Triangle: one-third from the tall end (two-thirds from the point).</li>
+<li><b>Mass vs weight.</b> kg is not a force; multiply by $g$.</li>
+</ul>
+</section>
+
+<section id="c03-sum">
+<h2>Summary</h2>
+<div class="sum"><ul>
+<li>Particle: $\sum\vec F=0$ (2 eqs in 2D). Rigid body: $\sum\vec F=0$ and $\sum M=0$ (3 eqs in 2D, 6 in 3D).</li>
+<li>$W=mg$; normal force ⟂ surface; fluids push normally; friction along the surface, $F_s\le\mu_sN$, $F_d=\mu_dN$.</li>
+<li>Angle of friction $\alpha=\tan^{-1}\mu$.</li>
+<li>Loads: dead, live, environmental; point (N) or distributed (N/m, N/m²). Self-weight = area × unit weight.</li>
+</ul></div>
+</section>
+
+<section id="c03-pq">
+<h2>Practice questions</h2>
+<div class="pq" id="c03-p1"><span class="lv l1">L1</span> How many independent equilibrium equations does a rigid body in 3D have? A particle in 2D?
+<details><summary>Show worked answer</summary>Rigid body in 3D: 6 (three force, three moment). Particle in 2D: 2 ($\sum F_x=0$, $\sum F_y=0$).</details></div>
+<div class="pq" id="c03-p2"><span class="lv l2">L2</span> A steel I-beam has cross-sectional area 7600 mm². Unit weight of steel 77 kN/m³. Find its self-weight in kN/m.
+<details><summary>Show worked answer</summary>$A=7600\times10^{-6}=0.0076\ \text{m}^2$; $w=0.0076\times77=0.585\ \text{kN/m}$.</details></div>
+<div class="pq" id="c03-p3"><span class="lv l3">L3</span> A 50 kg box on a $25^\circ$ slope ($\mu_s=0.30$). Will it slide? If it stays, what friction force acts?
+<details><summary>Show worked answer</summary>$\tan25^\circ=0.466>0.30$, so it slides (angle of friction $16.7^\circ<25^\circ$). Friction needed to hold it would be $mg\sin25^\circ=207.2\ \text{N}$, but the maximum is $0.30\times50\times9.807\cos25^\circ=133.3\ \text{N}$: not enough.</details></div>
+<div class="pq" id="c03-p4"><span class="lv l4">L4</span> A 3 m high vertical retaining wall holds water (ρ = 1000 kg/m³) up to its top. Find the hydrostatic resultant per metre width and the height at which it acts.
+<details><summary>Show worked answer</summary>Pressure at the base $p=\rho gh=1000(9.807)(3)=29.42\ \text{kPa}$. Triangular load: resultant $=\tfrac12(29.42)(3)=44.1\ \text{kN}$ per metre width, acting at $h/3=1.0\ \text{m}$ above the base (centroid of the triangle, one-third from the wide end).</details></div>
+</section>
+<p class="src">Sources: Lecture W1 (03) Equilibrium and loads on structures, slides 2–33 (friction slides 16–21; loads slides 25–33). Krenk &amp; Høgsberg §1.3 (excluding virtual work). Hibbeler Ch.4, §4.7–4.8 mandatory.</p>

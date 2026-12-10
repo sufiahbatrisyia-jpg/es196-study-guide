@@ -1,0 +1,207 @@
+<section id="c18-obj">
+<h2>Learning objectives</h2>
+<ul class="obj">
+<li>State the assumptions for axially loaded bars and the sign conventions for N and δ.</li>
+<li>Find axial forces, stresses and the total deformation of bars with several loads, segments or materials: $\delta=\sum N_iL_i/(A_iE_i)$, or $\int N\,dx/(EA)$.</li>
+<li>Find displacements in simple assemblies (rod + tube, rigid beam on posts).</li>
+<li>Combine axial force and bending: $\sigma(y)=\pm\dfrac PA\mp\dfrac{My}{I}$, for all four sign cases.</li>
+<li>Replace an eccentric load by a centric load plus $M_e=Pe$, and check for tension (kern, $e\le h/6$).</li>
+</ul>
+</section>
+
+<section id="c18-idea">
+<h2>The big idea</h2>
+<div class="plain">
+<p><b>In plain words.</b> A bar pulled or pushed along its axis carries a uniform stress $N/A$ and changes length by $NL/EA$. If the force, the area or the material changes along the bar, treat each piece separately and add up the length changes. If the load is <b>off-centre</b> (eccentric), it both squashes and bends the member: move the load to the centroid and add the moment $Pe$ that this move creates, then add the two stress patterns (uniform + linear).</p>
+</div>
+<p class="bm"><b>BM:</b> Untuk bar berbilang segmen, kira daya dalaman N dalam setiap segmen (bukan beban luar!), kemudian δ = Σ NL/(AE). Beban sipi (eccentric): pindahkan beban ke paksi dan tambah momen M<sub>e</sub> = Pe. Tegasan = P/A ± My/I.</p>
+</section>
+
+<section id="c18-ass">
+<h2>Assumptions and sign conventions</h2>
+<ol>
+<li>The bar is <b>prismatic</b> (same cross-section along its length).</li>
+<li>For pure axial force, the load P acts through the <b>centroid</b> of the section (otherwise: eccentricity).</li>
+<li>The bar deforms uniformly in its central region (ε constant), so the normal stress is uniform: $\sigma=P/A$.</li>
+<li>Linear elastic, homogeneous and isotropic material.</li>
+</ol>
+<ul>
+<li>Axial force positive if it causes tension, negative if compression.</li>
+<li>Displacement (change of length) positive for elongation, negative for contraction.</li>
+</ul>
+</section>
+
+<section id="c18-def">
+<h2>Non-uniform bars: several loads, varying area or material</h2>
+<p>Stress and axial force change along the bar when (1) several external loads act along the axis, or (2) the cross-section varies. Draw the axial force diagram first (Ch.8).</p>
+<p>For an element dx with area $A(x)$, modulus $E(x)$ and force $P(x)$: $\sigma=P/A$, $\varepsilon=d\delta/dx$, $\sigma=E\varepsilon$ ⇒</p>
+<div class="key" data-copy="dδ = P(x) dx / (A(x) E(x)) ; δ = ∫ P(x)/(A(x)E(x)) dx ; δ = Σ P_i L_i/(A_i E_i)">$$d\delta=\frac{P(x)\,dx}{A(x)E(x)}\quad\Rightarrow\quad\delta=\int_0^L\frac{P(x)}{A(x)E(x)}dx\qquad\text{discrete: }\ \delta=\sum_{i=1}^n\frac{P_iL_i}{A_iE_i}$$</div>
+<p class="warn">For $P_i$ use the <b>internal forces</b> in each segment, not the applied loads (lecture slide 15). If $\delta_{A/D}&gt;0$, end A moves away from end D; if negative, towards it.</p>
+</section>
+
+<section id="c18-nm">
+<h2>Combined axial force and bending</h2>
+<p>By superposition, the direct stress at height y (from the NA) is the uniform part plus the linear bending part. With tension N positive and the lecture's moment convention:</p>
+<div class="key" data-copy="σ(y) = N/A − M y / I  (N: + tension; M: + sagging)">$$\sigma(y)=\frac{N}{A}-\frac{M\,y}{I}$$</div>
+<div class="tbl"><table>
+<tr><th>Case</th><th>σ(y)</th><th>Top (y &gt; 0)</th><th>Bottom (y &lt; 0)</th></tr>
+<tr><td>Tension + positive M</td><td>$\dfrac PA-\dfrac{My}I$</td><td>reduced (may become −)</td><td>increased +</td></tr>
+<tr><td>Compression + positive M</td><td>$-\dfrac PA-\dfrac{My}I$</td><td>more compressive</td><td>less compressive (may become +)</td></tr>
+<tr><td>Compression + negative M</td><td>$-\dfrac PA+\dfrac{My}I$</td><td>less compressive</td><td>more compressive</td></tr>
+<tr><td>Tension + negative M</td><td>$\dfrac PA+\dfrac{My}I$</td><td>increased +</td><td>reduced</td></tr>
+</table></div>
+<p>(P and M here are magnitudes; the signs in the formula carry the cases.) The neutral axis (σ = 0) moves away from the centroid: $y_0=\dfrac{N\,I}{M\,A}$.</p>
+<h3>Eccentricity</h3>
+<figure class="dg">
+<svg viewBox="0 0 640 230" role="img" aria-label="Eccentric load equals centric load plus moment">
+<rect width="640" height="230" class="bgp"/>
+<rect x="60" y="50" width="160" height="90" class="fill-gr"/><path d="M40 95 H240" class="d-ax dash"/>
+<path d="M10 120 H56" class="d-f" marker-end="url(#ar)"/><path d="M270 120 H224" class="d-f" marker-end="url(#ar)"/><text x="10" y="114" class="d-tr">P</text>
+<path d="M250 95 V120" class="d-d" marker-start="url(#ab)" marker-end="url(#ab)"/><text x="256" y="112" class="d-tb">e</text>
+<text x="300" y="100" class="d-t">=</text>
+<rect x="360" y="50" width="160" height="90" class="fill-gr"/><path d="M340 95 H540" class="d-ax dash"/>
+<path d="M310 95 H356" class="d-f" marker-end="url(#ar)"/><path d="M570 95 H524" class="d-f" marker-end="url(#ar)"/>
+<path d="M340 60 A36 36 0 0 0 336 130" class="d-m" marker-end="url(#ap)"/><path d="M544 60 A22 22 0 0 1 548 130" class="d-m" marker-end="url(#ap)"/>
+<text x="380" y="166" class="d-tp">M_e = P·e</text><text x="340" y="184" class="d-ts">sign from the sense of rotation</text>
+<text x="40" y="200" class="d-ts">Used on purpose in pre-stressed structures (tendon below the axis lifts the beam).</text>
+</svg>
+<figcaption>Fig 18.1 Eccentric load: translate P to the axis and add the couple $M_e=Pe$ (lecture W6-23 slide 23).</figcaption>
+</figure>
+<p><b>Kern (no-tension rule) for a rectangle:</b> a compressive load P at eccentricity e gives $\sigma_{\text{far}}=-\dfrac PA+\dfrac{Pe\,(h/2)}{bh^3/12}=-\dfrac PA\left(1-\dfrac{6e}{h}\right)$. No tension anywhere if $e\le h/6$ (the "middle third" rule), important for masonry and concrete.</p>
+<div class="db"><b>Data Book:</b> §5.13 p.89 ($\sigma=F/A$, $\delta$); §4.5 p.60 ($\sigma=My/I$); §4.6 pp.61–62 (A, I). Materials §3.3–3.7 pp.42–46 for E.</div>
+</section>
+
+<section id="c18-steps">
+<h2>Step-by-step: axially loaded bars and combined N–M</h2>
+<ol class="steps">
+<li><b>Segments:</b> split the bar wherever load, area or material changes.</li>
+<li><b>Internal force per segment:</b> cut in each segment, keep one side, $\sum F_x=0$ (tension +). Draw the N diagram.</li>
+<li><b>Stress per segment:</b> $\sigma_i=N_i/A_i$; the largest |σ| is critical.</li>
+<li><b>Deformation:</b> $\delta=\sum N_iL_i/(A_iE_i)$ with signs; for assemblies add the movements of connected points (geometry/compatibility, e.g. similar triangles for a rigid beam).</li>
+<li><b>Eccentric loads:</b> $M_e=Pe$ (decide its sign from the rotation it causes); $\sigma(y)=N/A-M_ey/I$ at top and bottom; sketch uniform + linear = trapezoid/two triangles.</li>
+<li><b>State</b> max/min stresses with T/C, and whether tension appears (compare $e$ with $h/6$).</li>
+</ol>
+</section>
+
+<section id="c18-ex">
+<h2>Worked examples</h2>
+<figure class="dg">
+<svg viewBox="0 0 620 170" role="img" aria-label="Bar with loads at A B C D">
+<rect width="620" height="170" class="bgp"/>
+<rect x="100" y="70" width="420" height="20" class="fill-b"/>
+<path d="M98 80 H40" class="d-f" marker-end="url(#ar)"/><text x="40" y="70" class="d-tr">12 kN</text>
+<path d="M240 60 H200" class="d-f" marker-end="url(#ar)"/><path d="M240 100 H200" class="d-f" marker-end="url(#ar)"/><text x="196" y="50" class="d-tr">9 kN ×2</text>
+<path d="M370 60 H410" class="d-f" marker-end="url(#ar)"/><path d="M370 100 H410" class="d-f" marker-end="url(#ar)"/><text x="370" y="50" class="d-tr">4 kN ×2</text>
+<path d="M522 80 H580" class="d-f" marker-end="url(#ar)"/><text x="540" y="70" class="d-tr">22 kN</text>
+<text x="96" y="120" class="d-t">A</text><text x="236" y="120" class="d-t">B</text><text x="366" y="120" class="d-t">C</text><text x="512" y="120" class="d-t">D</text>
+<text x="140" y="150" class="d-tg">N = 12</text><text x="280" y="150" class="d-tg">N = 30 kN (max)</text><text x="420" y="150" class="d-tg">N = 22</text>
+</svg>
+<figcaption>Fig 18.2 Lecture Example 1 (W6-23 slides 8–9): uniform section 35 × 10 mm.</figcaption>
+</figure>
+<div class="ex" id="c18-e1"><h4>Example 18.1 (lecture Example 1, simple): portion with the highest stress</h4>
+<div class="exq">A bar of constant section 35 mm × 10 mm carries 12 kN (left) at A, two 9 kN loads (left) at B, two 4 kN loads (right) at C and 22 kN (right) at D. Find N and σ in each portion.</div>
+<details><summary>Step-by-step solution</summary><ol class="sol">
+<li>Check balance: $-12-18+8+22=0$ ✓.</li>
+<li>AB (left part): $P_{AB}-12=0\Rightarrow P_{AB}=12$ kN. BC: $P_{BC}-9-9-12=0\Rightarrow30$ kN. CD (right part): $-P_{CD}+22=0\Rightarrow22$ kN. All tension.</li>
+<li>$A=350$ mm²: $\sigma_{AB}=34.3$ MPa, $\sigma_{BC}=85.7$ MPa (max), $\sigma_{CD}=62.9$ MPa.</li></ol></details></div>
+
+<div class="ex" id="c18-e2"><h4>Example 18.2 (lecture Example 2): displacement of A relative to D</h4>
+<div class="exq">Bar ABCD: 5 kN (left) at A, 8 kN (right) at B, 4 kN (right) at C, 7 kN (left) at D. Same A and E throughout. Write $\delta_{A/D}$. Then evaluate for $L_{AB}=L_{BC}=L_{CD}=1$ m, $A=100$ mm², $E=200$ GPa.</div>
+<details><summary>Step-by-step solution</summary><ol class="sol">
+<li>Internal forces: $P_{AB}=5$ kN (T); $P_{BC}+8-5=0\Rightarrow P_{BC}=-3$ kN (C); $-P_{CD}-7=0\Rightarrow P_{CD}=-7$ kN (C).</li>
+<li>$\delta_{A/D}=\dfrac{(5)L_{AB}+(-3)L_{BC}+(-7)L_{CD}}{AE}$.</li>
+<li>Numbers: $\delta=\dfrac{(5-3-7)\times10^3(1000)}{100(200\,000)}=-0.25$ mm: A moves 0.25 mm towards D.</li></ol></details></div>
+
+<figure class="dg">
+<svg viewBox="0 0 600 190" role="img" aria-label="Aluminium tube AB with steel rod CB through it">
+<rect width="600" height="190" class="bgp"/>
+<rect x="470" y="30" width="30" height="130" class="fill-gr"/><path d="M500 34 l10 8 M500 60 l10 8 M500 86 l10 8 M500 112 l10 8 M500 138 l10 8" class="hatch"/>
+<rect x="100" y="70" width="370" height="50" class="fill-o"/><text x="200" y="64" class="d-to">aluminium tube AB, 400 mm²</text>
+<rect x="80" y="88" width="460" height="14" class="fill-b"/><rect x="80" y="62" width="20" height="66" class="fill-k"/>
+<path d="M542 95 H590" class="d-f" marker-end="url(#ar)"/><text x="548" y="86" class="d-tr">80 kN</text>
+<text x="74" y="56" class="d-t">B (collar)</text><text x="474" y="24" class="d-t">A (fixed)</text><text x="540" y="120" class="d-t">C</text>
+<path d="M100 150 H470" class="d-d" marker-start="url(#ab)" marker-end="url(#ab)"/><text x="260" y="168" class="d-tb">400 mm</text>
+<path d="M90 176 H540" class="d-d"/><text x="300" y="188" class="d-tb">rod CB 600 mm, d = 10 mm</text>
+</svg>
+<figcaption>Fig 18.3 Lecture Example 3 (slides 16–18).</figcaption>
+</figure>
+<div class="ex" id="c18-e3"><h4>Example 18.3 (lecture Example 3, exam level): rod through a tube</h4>
+<div class="exq">Aluminium tube AB ($A=400$ mm², 400 mm, $E_{al}=70$ GPa) fixed at A; steel rod CB ($d=10$ mm, 600 mm, $E_{st}=200$ GPa) attached to a rigid collar at B passes through the tube. 80 kN tension on the rod at C. Find the displacement of C.</div>
+<details><summary>Step-by-step solution</summary><ol class="sol">
+<li>Rod CB in tension: $P_{CB}=+80$ kN. The collar pushes the tube towards A: $P_{BA}=-80$ kN (compression).</li>
+<li>Rod: $\delta_{C/B}=\dfrac{80\,000(600)}{\tfrac\pi4(10)^2(200\,000)}=\dfrac{48\times10^6}{15.71\times10^6}=3.056$ mm.</li>
+<li>Tube: $\delta_{B/A}=\dfrac{-80\,000(400)}{400(70\,000)}=-1.143$ mm (the tube shortens, so the collar B moves 1.143 mm towards A, i.e. in the direction of the load).</li>
+<li>Both movements are in the same direction (to the right): $\delta_C=3.056+1.143=4.20$ mm.</li></ol></details></div>
+
+<figure class="dg">
+<svg viewBox="0 0 576 220" role="img" aria-label="Rigid beam on two posts with 90 kN load">
+<rect width="576" height="220" class="bgp"/>
+<rect x="100" y="60" width="300" height="12" class="fill-k"/>
+<rect x="104" y="72" width="10" height="110" class="fill-b"/><rect x="380" y="72" width="20" height="110" class="fill-gr"/>
+<path d="M60 182 H440" class="gnd"/>
+<path d="M200 10 V56" class="d-f" marker-end="url(#ar)"/><text x="208" y="24" class="d-tr">90 kN</text>
+<text x="90" y="54" class="d-t">A</text><text x="196" y="90" class="d-t">F</text><text x="404" y="54" class="d-t">B</text>
+<text x="120" y="130" class="d-ts">steel, d = 20</text><text x="408" y="130" class="d-ts">aluminium, d = 40</text>
+<text x="130" y="40" class="d-tb">200</text><text x="290" y="40" class="d-tb">400 mm</text><text x="440" y="160" class="d-tb">posts 300 mm</text>
+<path d="M100 200 L400 200" class="d-ax"/><path d="M109 200 L390 196" class="d-d dash"/><text x="420" y="206" class="d-ts">δ_A = 0.286, δ_B = 0.102</text>
+</svg>
+<figcaption>Fig 18.4 Examples Class W7-24, Example 1: rigid beam on two posts.</figcaption>
+</figure>
+<div class="ex" id="c18-e4"><h4>Example 18.4 (Examples Class W7-24 Ex 1, exam level): rigid beam on posts</h4>
+<div class="exq">Rigid beam AB (600 mm) rests on posts AC (steel, d = 20 mm) and BD (aluminium, d = 40 mm), both 300 mm long. 90 kN acts at F, 200 mm from A. $E_{st}=200$ GPa, $E_{al}=70$ GPa. Find the displacement of F.</div>
+<details><summary>Step-by-step solution</summary><ol class="sol">
+<li>Equilibrium of AB: $\sum M_A$: $600y_B-200(90)=0\Rightarrow y_B=30$ kN; $y_A=60$ kN (post forces, compressive).</li>
+<li>$\delta_A=\dfrac{60\,000(300)}{\pi(10)^2(200\,000)}=0.286$ mm (down).</li>
+<li>$\delta_B=\dfrac{30\,000(300)}{\pi(20)^2(70\,000)}=0.102$ mm (down).</li>
+<li>Rigid beam → straight line between A and B (similar triangles): $\delta_F=\delta_B+(\delta_A-\delta_B)\dfrac{400}{600}=0.102+0.184(0.667)=0.225$ mm (down).</li></ol></details></div>
+
+<div class="ex" id="c18-e5"><h4>Example 18.5 (Examples Class W7-24 Ex 4, exam level): eccentric compressive load</h4>
+<div class="exq">A 200 kN compressive load acts 80 mm below the longitudinal axis of a member with a 150 mm (wide) × 200 mm (deep) rectangular section. (a) $I_z$; (b) $M_e$; (c) $\sigma_{\max}$, $\sigma_{\min}$ and the distribution $\sigma_x(y)$.</div>
+<details><summary>Step-by-step solution</summary><ol class="sol">
+<li>(a) $I_z=\dfrac{150(200)^3}{12}=1\times10^8$ mm⁴; $A=30\,000$ mm².</li>
+<li>(b) $M_e=200(0.08)=16$ kN·m; the load below the axis makes the member hog (bottom more compressed): with the lecture's convention $M_e=-16$ kN·m ("be careful with the direction: this moment is negative").</li>
+<li>(c) $\sigma_x(y)=-\dfrac{N}{A}-\dfrac{M_ey}{I_z}=-\dfrac{200\,000}{30\,000}-\dfrac{(-16\times10^6)y}{10^8}=-6.7+0.16y$ MPa (y in mm).</li>
+<li>Top ($y=+100$): $\sigma_{\max}=-6.7+16=+9.3$ MPa (tension). Bottom ($y=-100$): $\sigma_{\min}=-6.7-16=-22.7$ MPa (compression). Linear in between; σ = 0 at $y=41.7$ mm.</li>
+<li>Kern check: $h/6=33.3$ mm &lt; $e=80$ mm → tension must appear ✓.</li></ol></details></div>
+
+<div class="ex" id="c18-e6"><h4>Example 18.6 (Examples Class W7-24 Ex 2): bending stress in a cantilever</h4>
+<div class="exq">Cantilever, fixed at A ($x=0$), length $L=4$ m, P = 100 kN at $L/4$ from the free end. Section b = 0.2 m, h = 0.3 m. (a) M(x); (b) $I_z$; (c) max |σ| at $x=L/2$.</div>
+<details><summary>Step-by-step solution</summary><ol class="sol">
+<li>(a) Reactions: $y_A=P$, $M_A=3PL/4$. For $0&lt;x&lt;3L/4$: $M(x)=Px-\dfrac{3PL}{4}$ (hogging, negative); $M=0$ beyond the load.</li>
+<li>(b) $I_z=\dfrac{200(300)^3}{12}=4.5\times10^8$ mm⁴.</li>
+<li>(c) $M(L/2)=\dfrac{PL}2-\dfrac{3PL}4=-\dfrac{PL}{4}=-100$ kN·m (the slide writes the magnitude PL/4). $|\sigma|_{\max}=\dfrac{100\times10^6(150)}{4.5\times10^8}=33.3$ MPa: tension at the top, compression at the bottom.</li></ol></details></div>
+<p class="tip">Examples Class Ex 3 (cantilever with end couple $M_0$: $v(L)=M_0L^2/2EI$) is solved in Chapter 17, practice L3.</p>
+</section>
+
+<section id="c18-mist">
+<h2>Common mistakes</h2>
+<ul class="mist">
+<li><b>Using applied loads instead of internal forces</b> in $\sum PL/AE$.</li>
+<li><b>Forgetting that a compressed segment shortens</b> (negative δ) when adding.</li>
+<li><b>Assemblies:</b> displacements add along the load path (rod + tube), not just one member.</li>
+<li><b>Sign of $M_e$:</b> decide from which side of the axis the load acts; draw the stress blocks to check.</li>
+<li><b>Using $d$ instead of $d/2$</b> in $\pi r^2$.</li>
+</ul>
+</section>
+
+<section id="c18-sum">
+<h2>Summary</h2>
+<div class="sum"><ul>
+<li>$\sigma=N/A$; $\delta=\sum N_iL_i/(A_iE_i)$ or $\int N/(EA)dx$.</li>
+<li>$\sigma(y)=N/A-My/I$; four sign cases.</li>
+<li>Eccentric load: $M_e=Pe$; rectangle has no tension if $e\le h/6$.</li>
+</ul></div>
+</section>
+
+<section id="c18-pq">
+<h2>Practice questions</h2>
+<div class="pq" id="c18-p1"><span class="lv l1">L1</span> A 2 m steel bar ($E=200$ GPa) has two segments: 1 m of 400 mm² and 1 m of 200 mm², with 40 kN tension throughout. Find δ.
+<details><summary>Show worked answer</summary>$\delta=\dfrac{40\,000(1000)}{200\,000}\left(\dfrac1{400}+\dfrac1{200}\right)=200(0.0025+0.005)=1.5$ mm.</details></div>
+<div class="pq" id="c18-p2"><span class="lv l2">L2</span> In Example 18.4, where should the 90 kN be placed so that the beam stays horizontal?
+<details><summary>Show worked answer</summary>Need $\delta_A=\delta_B$ (equal post lengths): $y_A/(A_{st}E_{st})=y_B/(A_{al}E_{al})$; $A_{st}E_{st}=62.83\times10^6$, $A_{al}E_{al}=87.96\times10^6$ (N) → $y_A/y_B=0.714$; $y_A+y_B=90$ → $y_B=52.5$, $y_A=37.5$ kN. $\sum M_A$: $90a=600(52.5)\Rightarrow a=350$ mm from A.</details></div>
+<div class="pq" id="c18-p3"><span class="lv l3">L3</span> A 300 × 300 mm short concrete column carries 900 kN at an eccentricity of 40 mm about one axis. Max and min stresses? Any tension?
+<details><summary>Show worked answer</summary>$A=90\,000$, $I=300^4/12=6.75\times10^8$. $P/A=10$ MPa; $M=36$ kN·m; $My/I=36\times10^6(150)/6.75\times10^8=8$ MPa. σ = −18 and −2 MPa: no tension ($e=40&lt;h/6=50$).</details></div>
+<div class="pq" id="c18-p4"><span class="lv l4">L4</span> A tapered bar has area varying linearly from $A_0$ at x = 0 to $2A_0$ at x = L and carries a constant force P. Find δ.
+<details><summary>Show worked answer</summary>$A(x)=A_0(1+x/L)$. $\delta=\dfrac{P}{EA_0}\int_0^L\dfrac{dx}{1+x/L}=\dfrac{PL}{EA_0}\ln2=0.693\dfrac{PL}{EA_0}$.</details></div>
+</section>
+<p class="src">Sources: Lecture W6 (23) Axially loaded bars and combined N–M, slides 3–23 (Examples 1–3); Examples Class W7 (24), Examples 1–4. Krenk &amp; Høgsberg §2.4.1–2.4.2 (mandatory). Hibbeler §7.4, Ch.9 to §9.4 (Examples 9.1, 9.2).</p>

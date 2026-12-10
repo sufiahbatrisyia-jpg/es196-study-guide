@@ -1,0 +1,178 @@
+<section id="c15-obj">
+<h2>Learning objectives</h2>
+<ul class="obj">
+<li>Explain what the second moment of area I measures and why the axis must be specified.</li>
+<li>Locate the centroid (neutral axis) of a composite section.</li>
+<li>Compute I for rectangles ($bh^3/12$, $bh^3/3$) and other standard shapes (Data Book).</li>
+<li>Apply the parallel axis theorem $I=\bar I+Ad^2$ to T, I and box sections, by adding or subtracting parts.</li>
+<li>Explain flexural rigidity EI and why I-beams are efficient.</li>
+</ul>
+</section>
+
+<section id="c15-idea">
+<h2>The big idea</h2>
+<div class="plain">
+<p><b>In plain words.</b> How stiff a beam is in bending depends on the material (E) and on the <b>shape</b> of its cross-section. What matters is not just how much material there is, but <b>how far it is from the neutral axis</b>: material far away counts with distance squared. The second moment of area $I=\int y^2\,dA$ adds this up. A ruler bends easily flat-wise but hardly at all edge-wise: same area, very different I.</p>
+<p><b>Terminology:</b> some textbooks call I the "moment of inertia". Same thing in this module.</p>
+</div>
+<p class="bm"><b>BM:</b> Momen luas kedua I mengukur rintangan keratan terhadap lenturan. Bahan yang jauh dari paksi neutral menyumbang lebih banyak (jarak kuasa dua). Teorem paksi selari: I = Ī + Ad². Sentiasa nyatakan paksi yang digunakan.</p>
+</section>
+
+<section id="c15-why">
+<h2>Where I appears: deflection and flexural rigidity</h2>
+<ul>
+<li><b>Deflection</b> is the degree to which a beam is displaced under load. Assumptions of beam theory: linear elastic, homogeneous, isotropic material; plane sections normal to the axis remain plane and normal after deformation; small deflections; long slender beam (length ≫ width and depth).</li>
+<li><b>Flexural rigidity EI</b>: the resistance of a member while bending. The orientation of the beam defines its flexural rigidity: a plank on edge has a much larger EI than lying flat.</li>
+<li>I appears in: bending stress $\sigma=-My/I$ (Ch.16), the elastic line $EI\,v''''=q(x)$ (Ch.17), buckling $P_{cr}=\pi^2EI/(KL)^2$ (Ch.25), shear stress $\tau=VQ/(Ib)$ (Ch.19).</li>
+</ul>
+</section>
+
+<section id="c15-def">
+<h2>Definitions</h2>
+<div class="key" data-copy="Ix = ∫ y² dA ; Iy = ∫ x² dA ; rectangle Ix' = bh³/12 ; about base = bh³/3">$$I_x=\int_A y^2\,dA\qquad I_y=\int_A x^2\,dA\qquad I_{x'}=\int_{-h/2}^{h/2}y'^2\,b\,dy'=\frac{bh^3}{12}$$</div>
+<ul>
+<li>I is a measure of the section's resistance to rotation (bending) about the given axis; units mm⁴ (or m⁴; 1 cm⁴ = 10⁴ mm⁴).</li>
+<li>Rectangle about its centroidal axes: $I_{x'}=\dfrac{bh^3}{12}$ (h = dimension perpendicular to the axis, i.e. in the bending direction), $I_{y'}=\dfrac{hb^3}{12}$.</li>
+<li>Rectangle about its base: $I=\dfrac{bh^3}{12}+bh\left(\dfrac h2\right)^2=\dfrac{bh^3}{3}$.</li>
+</ul>
+<div class="tbl"><table>
+<tr><th>Shape (centroidal axis)</th><th>Area</th><th>I</th></tr>
+<tr><td>Rectangle $b\times h$</td><td>$bh$</td><td>$bh^3/12$</td></tr>
+<tr><td>Solid circle, diameter d</td><td>$\pi d^2/4$</td><td>$\pi d^4/64$</td></tr>
+<tr><td>Hollow circle $D$, $d$</td><td>$\pi(D^2-d^2)/4$</td><td>$\pi(D^4-d^4)/64$</td></tr>
+<tr><td>Triangle base b, height h</td><td>$bh/2$</td><td>$bh^3/36$</td></tr>
+<tr><td>Polar (circle, torsion)</td><td>—</td><td>$J=\pi d^4/32=2I$</td></tr>
+</table></div>
+<div class="db"><b>Data Book:</b> §4.5 Geometrical properties, p.60 (parallel axis theorem, section modulus $Z=I/y_{\max}$, $\sigma=My/I$); §4.6 Plane sections table, pp.61–62 (A, centroid, I for rectangles, circles, triangles, hollow sections). Open these for any section-property question.</div>
+<figure class="dg">
+<svg viewBox="0 0 600 200" role="img" aria-label="Same plank flat and on edge">
+<rect width="600" height="200" class="bgp"/>
+<rect x="60" y="70" width="100" height="24" class="fill-b"/><path d="M40 82 H180" class="d-ax dash"/><text x="60" y="130" class="d-ts">b = 100, h = 24</text><text x="60" y="150" class="d-tb">I = 115 200 mm⁴</text>
+<rect x="300" y="30" width="24" height="100" class="fill-o"/><path d="M270 80 H360" class="d-ax dash"/><text x="270" y="160" class="d-ts">b = 24, h = 100</text><text x="270" y="180" class="d-tb">I = 2 000 000 mm⁴</text>
+<text x="400" y="80" class="d-tp">17× stiffer</text><text x="400" y="100" class="d-ts">same area, same mass</text>
+</svg>
+<figcaption>Fig 15.1 Lecture example (slide 14): orientation matters because I grows with h³.</figcaption>
+</figure>
+</section>
+
+<section id="c15-pat">
+<h2>Centroid and parallel axis theorem</h2>
+<div class="key" data-copy="ȳ = Σ A_i y_i / Σ A_i ; I = Ī + A d²">$$\bar y=\frac{\sum A_i\,y_i}{\sum A_i}\qquad I=\sum\left(\bar I_i+A_i\,d_i^2\right)\qquad d_i=y_i-\bar y$$</div>
+<ul>
+<li>$\bar I_i$ is the part's own I about <b>its own centroid</b>; $d_i$ is the distance from the part's centroid to the axis of interest (normally the section's neutral axis through $\bar y$).</li>
+<li>Parallel axis theorem: the I of a composite area about an axis is the sum of the I's of the component areas about the same axis.</li>
+<li><b>Alternative method (subtraction):</b> $I_{\text{tot}}=I_1-(I_2+I_3)$: take a big rectangle and subtract the missing parts (all about the same axis).</li>
+<li>Symmetric sections: the centroid is on the axis of symmetry, no calculation needed.</li>
+</ul>
+<figure class="dg">
+<svg viewBox="0 0 620 230" role="img" aria-label="I-section split into web and flanges with distances">
+<rect width="620" height="230" class="bgp"/>
+<path d="M60 30 H200 V50 H140 V170 H200 V190 H60 V170 H120 V50 H60 Z" class="fill-b"/>
+<path d="M30 110 H230" class="d-ax dash"/><text x="236" y="114" class="d-ts">NA</text>
+<text x="260" y="110" class="d-t">=</text>
+<rect x="300" y="50" width="20" height="120" class="fill-b"/><text x="292" y="190" class="d-ts">web A₄</text>
+<text x="340" y="110" class="d-t">+</text>
+<rect x="370" y="30" width="100" height="20" class="fill-o"/><path d="M420 40 V110" class="d-f" marker-end="url(#ar)"/><text x="426" y="80" class="d-tr">d₅</text>
+<text x="490" y="110" class="d-t">+</text>
+<rect x="510" y="170" width="100" height="20" class="fill-o"/><path d="M560 180 V112" class="d-f" marker-end="url(#ar)"/><text x="566" y="150" class="d-tr">d₆</text>
+<path d="M360 110 H610" class="d-ax dash"/>
+<text x="300" y="220" class="d-tp">I_tot = I₄ + (I₅ + A₅d₅²) + (I₆ + A₆d₆²)</text>
+</svg>
+<figcaption>Fig 15.2 Composite shapes and the parallel axis theorem (lecture slide 17).</figcaption>
+</figure>
+</section>
+
+<section id="c15-steps">
+<h2>Step-by-step: second moment of area of a composite section</h2>
+<ol class="steps">
+<li><b>Sketch</b> the section with all dimensions; choose a datum (usually the bottom edge) and split the section into rectangles (or use a big rectangle minus holes).</li>
+<li><b>Table</b>: for each part write $A_i$, $y_i$ (centroid height from datum), $A_iy_i$.</li>
+<li><b>Centroid</b>: $\bar y=\sum A_iy_i/\sum A_i$ (skip if symmetric).</li>
+<li><b>Own I</b> of each part: $\bar I_i=b_ih_i^3/12$ (h measured perpendicular to the bending axis).</li>
+<li><b>Transfer</b>: $d_i=y_i-\bar y$; add $A_id_i^2$.</li>
+<li><b>Sum</b>: $I=\sum(\bar I_i+A_id_i^2)$; subtract parts for holes. State the axis and units (mm⁴).</li>
+<li><b>Check</b>: I must be less than that of the bounding rectangle; for a quick check split the section at the neutral axis and use $bh^3/3$ for each piece (lecture method).</li>
+</ol>
+</section>
+
+<section id="c15-ex">
+<h2>Worked examples</h2>
+<div class="ex" id="c15-e1"><h4>Example 15.1 (lecture, simple): orientation of a rectangle</h4>
+<div class="exq">A 24 × 100 mm section bends about the horizontal centroidal axis. Find $I_x$ with the 100 mm side vertical, and with it horizontal.</div>
+<details><summary>Step-by-step solution</summary><ol class="sol">
+<li>On edge: $b=24$, $h=100$: $I_x=24(100)^3/12=2\,000\,000$ mm⁴.</li>
+<li>Flat: $b=100$, $h=24$: $I_x=100(24)^3/12=115\,200$ mm⁴.</li>
+<li>Ratio ≈ 17: the same plank is 17 times stiffer in bending on edge.</li></ol></details></div>
+
+<figure class="dg">
+<svg viewBox="0 0 560 260" role="img" aria-label="T-section 200 by 10 flange and 20 by 120 web">
+<rect width="560" height="260" class="bgp"/>
+<rect x="100" y="30" width="200" height="10" class="fill-o"/><rect x="190" y="40" width="20" height="120" class="fill-b"/>
+<path d="M60 160 H340" class="d-ax"/><text x="40" y="164" class="d-t">n</text>
+<path d="M60 70.4 H340" class="d-ax dash"/><text x="346" y="74" class="d-ts">neutral axis, ȳ = 89.6 mm</text>
+<path d="M330 160 V70" class="d-d" marker-start="url(#ab)" marker-end="url(#ab)"/><text x="336" y="120" class="d-tb">89.6</text>
+<path d="M330 70 V30" class="d-d" marker-start="url(#ab)" marker-end="url(#ab)"/><text x="336" y="50" class="d-tb">40.4</text>
+<text x="180" y="24" class="d-tb">200 × 10 flange</text><text x="216" y="120" class="d-tb">20 × 120 web</text>
+<text x="60" y="200" class="d-ts">Scale: 1 px = 1 mm vertically (flange drawn at true thickness)</text>
+</svg>
+<figcaption>Fig 15.3 Lecture T-section (slides 19–24). Total height 130 mm.</figcaption>
+</figure>
+<div class="ex" id="c15-e2"><h4>Example 15.2 (lecture, exam level): T-section</h4>
+<div class="exq">Flange 200 × 10 mm on top of a web 20 × 120 mm (total height 130 mm). Find the centroid and $I_z$ about the centroidal axis.</div>
+<details><summary>Step-by-step solution</summary><ol class="sol">
+<li>Datum at the bottom. Web: $A=2400$, $y=60$; flange: $A=2000$, $y=125$.</li>
+<li>$\bar y=\dfrac{2400(60)+2000(125)}{4400}=\dfrac{394\,000}{4400}=89.6$ mm (40.4 mm from the top).</li>
+<li><b>Lecture method</b> (split at the neutral axis, $bh^3/3$ about the axis): web below NA: $\dfrac{20(89.6)^3}{3}=4.79\times10^6$; web above NA (30.4 mm): $\dfrac{20(30.4)^3}{3}=0.19\times10^6$.</li>
+<li>Flange: $\dfrac{200(10)^3}{12}+2000(35.4)^2=0.017\times10^6+2.506\times10^6=2.52\times10^6$ ($d=125-89.6=35.4$).</li>
+<li>$I_z=(4.79+0.19+2.52)\times10^6=7.5\times10^6$ mm⁴.</li>
+<li>Check with the standard method: web $\bar I=20(120)^3/12=2.88\times10^6$, $d=29.6$: $+2400(29.6)^2=2.10\times10^6$ → $4.98\times10^6$; plus flange $2.52\times10^6$ → $7.50\times10^6$ ✓.</li></ol></details></div>
+
+<div class="ex" id="c15-e3"><h4>Example 15.3 (lecture, exam level): symmetric I-section, both axes</h4>
+<div class="exq">I-section: flanges 120 × 20 mm, web 20 mm thick, overall depth 200 mm. Find $I_x$ (horizontal NA) and $I_y$ (vertical axis).</div>
+<details><summary>Step-by-step solution</summary><ol class="sol">
+<li>Symmetric → NA at mid-depth (100 mm). Web height $200-2(20)=160$ mm.</li>
+<li>Web (part 4): $I=\dfrac{20(160)^3}{12}=6.83\times10^6$ mm⁴, $d=0$.</li>
+<li>Each flange: $\bar I=\dfrac{120(20)^3}{12}=8\times10^4$; $A=2400$; $d=100-10=90$ mm: $A d^2=19.44\times10^6$.</li>
+<li>$I_x=6.83\times10^6+2(0.08+19.44)\times10^6=45.9\times10^6$ mm⁴ (lecture: 45.8 × 10⁶).</li>
+<li>$I_y$ (all centroids on the y-axis, d = 0): web $\dfrac{160(20)^3}{12}=0.107\times10^6$; flanges $2\times\dfrac{20(120)^3}{12}=5.76\times10^6$ → $I_y=5.87\times10^6$ mm⁴. The beam is ~8× stiffer about x.</li></ol></details></div>
+
+<div class="ex" id="c15-e4"><h4>Example 15.4 (university level): box section by subtraction, and efficiency</h4>
+<div class="exq">(a) A rectangular hollow section 200 mm wide × 300 mm deep with 10 mm walls. Find $I_x$. (b) Compare the I-section of Example 15.3 with a solid 120 × 200 rectangle: area and I.</div>
+<details><summary>Step-by-step solution</summary><ol class="sol">
+<li>(a) Outer: $200(300)^3/12=450\times10^6$; inner hole: $180(280)^3/12=329.3\times10^6$. $I_x=120.7\times10^6$ mm⁴ (same axis, so subtraction is valid).</li>
+<li>(b) Solid: $A=24\,000$ mm², $I=120(200)^3/12=80\times10^6$ mm⁴. I-section: $A=2(2400)+3200=8000$ mm², $I=45.9\times10^6$.</li>
+<li>Mass reduced by 67%, I reduced by only 43%: material far from the neutral axis does most of the work, so I-beams give high stiffness with much less material (lecture slide 15: cost, transport, handling).</li></ol></details></div>
+</section>
+
+<section id="c15-mist">
+<h2>Common mistakes</h2>
+<ul class="mist">
+<li><b>Swapping b and h:</b> h is the dimension perpendicular to the bending axis (it is cubed).</li>
+<li><b>Forgetting $Ad^2$</b> for parts whose centroid is not on the axis.</li>
+<li><b>Using $d$ from the datum</b> instead of from the section's centroid.</li>
+<li><b>Adding I's about different axes</b>: transfer everything to the same axis first.</li>
+<li><b>Units</b>: mm⁴ (×10⁶ typical for beams); 1 m⁴ = 10¹² mm⁴.</li>
+</ul>
+</section>
+
+<section id="c15-sum">
+<h2>Summary</h2>
+<div class="sum"><ul>
+<li>$I=\int y^2dA$; specify the axis. Rectangle $bh^3/12$; about base $bh^3/3$; circle $\pi d^4/64$.</li>
+<li>Centroid $\bar y=\sum A_iy_i/\sum A_i$; $I=\sum(\bar I_i+A_id_i^2)$; holes subtract.</li>
+<li>EI = flexural rigidity; material far from the NA is most effective.</li>
+</ul></div>
+</section>
+
+<section id="c15-pq">
+<h2>Practice questions</h2>
+<div class="pq" id="c15-p1"><span class="lv l1">L1</span> I of a solid circular bar, d = 50 mm?
+<details><summary>Show worked answer</summary>$\pi(50)^4/64=306\,800$ mm⁴ ($3.07\times10^5$).</details></div>
+<div class="pq" id="c15-p2"><span class="lv l2">L2</span> A 50 × 150 mm rectangle (150 vertical). I about its base?
+<details><summary>Show worked answer</summary>$bh^3/3=50(150)^3/3=56.25\times10^6$ mm⁴ (4× the centroidal value $14.06\times10^6$).</details></div>
+<div class="pq" id="c15-p3"><span class="lv l3">L3</span> T-section: flange 150 × 20, web 20 × 180 (total 200 mm). Find $\bar y$ and $I$.
+<details><summary>Show worked answer</summary>Flange $A=3000$, $y=190$; web $A=3600$, $y=90$. $\bar y=894\,000/6600=135.5$ mm. Flange: $1.0\times10^5+3000(54.5)^2=9.03\times10^6$; web: $9.72\times10^6+3600(45.5)^2=17.16\times10^6$. $I=26.2\times10^6$ mm⁴.</details></div>
+<div class="pq" id="c15-p4"><span class="lv l4">L4</span> A hollow circular tube must have the same I as a 60 mm solid bar but with outer diameter 80 mm. Find the inner diameter and the area saving.
+<details><summary>Show worked answer</summary>$80^4-d^4=60^4\Rightarrow d^4=40\,960\,000-12\,960\,000=28\,000\,000\Rightarrow d=72.7$ mm. Areas: solid 2827 mm², tube $\pi(80^2-72.7^2)/4=876$ mm² → 69% less material.</details></div>
+</section>
+<p class="src">Sources: Lecture W5 (19) Second Moment of Area, slides 2–24 (rectangle example slide 14; I-section worked by hand slide 18; T-section slides 19–24). Krenk &amp; Høgsberg §10.2.2 (mandatory). Hibbeler Ch.6. Data Book §4.5–4.6 pp.60–62.</p>

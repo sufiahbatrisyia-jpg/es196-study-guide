@@ -1,0 +1,212 @@
+<section id="e19-info">
+<h2>About this paper (January 2019)</h2>
+<p>This is the real ES1960 <b>Statics and Structures</b> paper from January 2019: four questions, all compulsory, each worth 25 marks. It was <b>3 hours</b> long then; yours is 2 hours. No official mark scheme was released. Every number below was worked out independently and checked by a second route (a moment check, a section check or a substitution check). The mark badges follow the marks printed on the paper.</p>
+<div class="tip"><b>Topics:</b> Q1 is an overhanging beam with an inclined load (Chapters <a href="#c09">9</a>, <a href="#c10">10</a>). Q2 is a truss and the strain in one bar (<a href="#c06">6</a>, <a href="#c07">7</a>, <a href="#c13">13</a>). Q3 covers Mohr's circle with von Mises (<a href="#c23">23</a>, <a href="#c24">24</a>) and an eccentric axial load (<a href="#c18">18</a>). Q4 is the elastic line of a cantilever (<a href="#c15">15</a>, <a href="#c17">17</a>).</div>
+</section>
+
+<section id="e19-q1">
+<h2>Question 1: overhanging beam, inclined load and UDL [25 marks]</h2>
+<figure class="dg">
+<svg viewBox="0 0 440 200" role="img" aria-label="Beam A to E 9 m: pin at A, roller at B (7 m), UDL 5 kN/m from A to C (3 m), 15 kN at 45 degrees down-left at D (8 m), free end E (9 m)">
+<rect width="440" height="200" class="bgp"/>
+<path d="M40 110 H400" class="mem"/>
+<use href="#pin" x="40" y="110"/><use href="#roller" x="320" y="110"/>
+<path d="M40 72 H160" class="d-d"/>
+<path d="M50 72 V104" class="d-d" marker-end="url(#ab)"/><path d="M80 72 V104" class="d-d" marker-end="url(#ab)"/><path d="M110 72 V104" class="d-d" marker-end="url(#ab)"/><path d="M140 72 V104" class="d-d" marker-end="url(#ab)"/>
+<text x="64" y="64" class="d-tb">5 kN/m</text>
+<path d="M404 66 L362 108" class="d-f" marker-end="url(#ar)"/><text x="360" y="56" class="d-tr">15 kN</text>
+<path d="M380 110 A18 18 0 0 0 372.7 97.3" class="d-ax"/><text x="372" y="128" class="d-ts">45°</text>
+<text x="26" y="104" class="d-t">A</text><text x="154" y="130" class="d-t">C</text><text x="306" y="104" class="d-t">B</text><text x="354" y="130" class="d-t">D</text><text x="404" y="104" class="d-t">E</text>
+<path d="M40 180 H400" class="d-ax"/><path d="M160 174 V186 M320 174 V186 M360 174 V186" class="d-ax"/>
+<text x="90" y="196" class="d-ts">3 m</text><text x="230" y="196" class="d-ts">4 m</text><text x="330" y="196" class="d-ts">1 m</text><text x="370" y="196" class="d-ts">1 m</text>
+</svg>
+<figcaption>Figure 1, redrawn (40 px/m). The pin is at A and the roller at B. DE is an unloaded overhang.</figcaption>
+</figure>
+<div class="ex" id="e19-q1a"><div class="exq">(i) Determine the reaction forces at A and B. <b>[6]</b></div>
+<details><summary>Step-by-step solution</summary><ol class="sol">
+<li>Resolve: $15\cos45°=15\sin45°=10.607$ kN, acting ← and ↓ at D. UDL resultant: $5(3)=15$ kN ↓ at x = 1.5 m. <span class="ms">1</span></li>
+<li>$\sum F_x$: $x_A-10.607=0$ ⇒ $x_A=10.607$ kN →. <span class="ms">1</span></li>
+<li>$\sum M_A$: $7y_B-15(1.5)-10.607(8)=0$ ⇒ $y_B=\frac{22.5+84.85}{7}=15.336$ kN ↑. <span class="ms">2</span></li>
+<li>$\sum F_y$: $y_A=15+10.607-15.336=10.270$ kN ↑. <span class="ms">1</span></li>
+<li>Check $\sum M_B$: $-7(10.270)+15(5.5)-10.607(1)=-71.89+82.5-10.61=0$ ✓ <span class="ms">1</span></li></ol></details></div>
+
+<div class="ex" id="e19-q1b"><div class="exq">(ii) Derive the equations for N, V and M along the beam. <b>[10]</b></div>
+<details><summary>Step-by-step solution</summary><ol class="sol">
+<li><b>Axial</b>: for any cut left of D, the left part carries $x_A=10.607$ → so $N=-10.607$ kN (compression) on 0 &lt; x &lt; 8. On DE, N = 0. <span class="ms">2</span></li>
+<li><b>AC, 0 ≤ x ≤ 3</b>: $V=10.270-5x$, $M=10.270x-2.5x^2$. V = 0 at x = 2.054 m, giving <b>M<sub>max</sub> = 10.55 kN·m</b>. M(3) = 8.31 kN·m. <span class="ms">3</span></li>
+<li><b>CB, 3 ≤ x ≤ 7</b>: $V=10.270-15=-4.730$ kN, $M=10.270x-15(x-1.5)=22.5-4.730x$. M(3) = 8.31 ✓ and M(7) = −10.61 kN·m (hogging). M = 0 at x = 4.757 m (point of contraflexure). <span class="ms">2</span></li>
+<li><b>BD, 7 ≤ x ≤ 8</b>: use the right part. $V=+10.607$ kN, $M=-10.607(8-x)=10.607x-84.85$, so M(7) = −10.61 ✓ and M(8) = 0. <span class="ms">2</span></li>
+<li><b>DE, 8 ≤ x ≤ 9</b>: nothing acts to the right of the cut, so N = V = M = 0. <span class="ms">1</span></li></ol></details>
+<p class="tip">Check the jumps: V goes from −4.730 to +10.607 at B, a step of +15.336 = y<sub>B</sub> ✓. At D, V steps by −10.607, which is the vertical part of the 15 kN load ✓.</p></div>
+
+<div class="ex" id="e19-q1c"><div class="exq">(iii) Draw the N, V and M diagrams. <b>[9]</b></div>
+<figure class="dg">
+<svg viewBox="0 0 440 380" role="img" aria-label="N minus 10.61 from A to D; V from 10.27 to minus 4.73 linear, minus 4.73 to B, plus 10.61 to D, zero on DE; M parabola peak 10.55, 8.31 at C, linear to minus 10.61 at B, back to 0 at D">
+<rect width="440" height="380" class="bgp"/>
+<text x="10" y="20" class="d-to">N (kN)</text>
+<path d="M40 50 H400" class="d-ax"/>
+<path d="M40 50 V71 H360 V50 Z" class="area-p fill-o"/><text x="160" y="88" class="d-tr">−10.61 (C) from A to D</text>
+<text x="10" y="116" class="d-tb">V (kN)</text>
+<path d="M40 170 H400" class="d-ax"/>
+<path d="M40 170 V139.2 L160 184.2 H320 V138.2 H360 V170 Z" class="area-p fill-b"/>
+<text x="44" y="132" class="d-tb">+10.27</text><text x="200" y="202" class="d-tr">−4.73</text><text x="300" y="130" class="d-tb">+10.61</text><text x="110" y="166" class="d-ts">2.05 m</text>
+<text x="10" y="236" class="d-tp">M (kN·m, sagging below)</text>
+<path d="M40 300 H400" class="d-ax"/>
+<path d="M40 300 Q100 361.6 160 333.2 L320 257.6 L360 300 Z" class="area-p fill-p"/>
+<text x="96" y="362" class="d-tp">10.55</text><text x="164" y="352" class="d-tp">8.31</text><text x="296" y="250" class="d-tp">−10.61</text><text x="214" y="294" class="d-ts">x = 4.76</text>
+<text x="26" y="305" class="d-t">A</text><text x="314" y="318" class="d-t">B</text><text x="404" y="305" class="d-t">E</text>
+</svg>
+<figcaption>N, V and M (40 px/m). The moment is sagging under the UDL and hogging over support B, changing sign at x = 4.757 m.</figcaption>
+</figure>
+<details><summary>Marking points</summary><ol class="sol">
+<li>N: constant −10.61 kN on AD, zero on DE. <span class="ms">2</span></li>
+<li>V: linear on AC through zero at 2.054 m, constant −4.73, step +15.34 at B, +10.61 to D, zero on DE. <span class="ms">3</span></li>
+<li>M: parabola with its peak 10.55 at 2.054 m, 8.31 at C, linear to −10.61 at B, back to 0 at D, zero on DE. Mark the contraflexure point. <span class="ms">4</span></li></ol></details></div>
+</section>
+
+<section id="e19-q2">
+<h2>Question 2: truss and member strain [25 marks]</h2>
+<figure class="dg">
+<svg viewBox="0 0 440 220" role="img" aria-label="Truss: A(0,0) pin, B(1.8,0) roller, C(1.8,2.25), E(3.6,2.25), G(5.4,2.25), H(7.2,2.25), D(3.6,0.75), F(5.4,1.5); 15 kN at H, 5 kN at F">
+<rect width="440" height="220" class="bgp"/>
+<path d="M40 160 H130 M40 160 L130 47.5 M130 160 V47.5 M130 47.5 H400 M130 160 L220 47.5 M220 47.5 V122.5 M130 160 L220 122.5 M220 122.5 L310 47.5 M220 122.5 L310 85 M310 47.5 V85 M310 85 L400 47.5" class="mem"/>
+<circle cx="40" cy="160" r="5" class="j"/><circle cx="130" cy="160" r="5" class="j"/><circle cx="130" cy="47.5" r="5" class="j"/><circle cx="220" cy="47.5" r="5" class="j"/><circle cx="310" cy="47.5" r="5" class="j"/><circle cx="400" cy="47.5" r="5" class="j"/><circle cx="220" cy="122.5" r="5" class="j"/><circle cx="310" cy="85" r="5" class="j"/>
+<use href="#pin" x="40" y="160"/><use href="#roller" x="130" y="160"/>
+<path d="M400 56 V100" class="d-f" marker-end="url(#ar)"/><text x="364" y="116" class="d-tr">15 kN</text>
+<path d="M310 94 V134" class="d-f" marker-end="url(#ar)"/><text x="316" y="134" class="d-tr">5 kN</text>
+<text x="24" y="156" class="d-t">A</text><text x="138" y="176" class="d-t">B</text><text x="122" y="36" class="d-t">C</text><text x="214" y="36" class="d-t">E</text><text x="304" y="36" class="d-t">G</text><text x="404" y="38" class="d-t">H</text><text x="200" y="140" class="d-t">D</text><text x="290" y="80" class="d-t">F</text>
+<text x="40" y="214" class="d-ts">bays 1.8 m · top chord at 2.25 m · D at 0.75 m · F at 1.5 m</text>
+</svg>
+<figcaption>Figure 2, redrawn (50 px/m). A = 250 mm², E = 210 GPa.</figcaption>
+</figure>
+<div class="ex" id="e19-q2a"><div class="exq">(i) Determine the reaction forces at A and B. <b>[6]</b></div>
+<details><summary>Step-by-step solution</summary><ol class="sol">
+<li>m = 13, j = 8, r = 3: 13 + 3 = 16 = 2j ✓ (determinate). <span class="ms">1</span></li>
+<li>$\sum F_x$: $x_A=0$ (no horizontal loads). <span class="ms">1</span></li>
+<li>$\sum M_A$: $1.8y_B-15(7.2)-5(5.4)=0$ ⇒ $y_B=\frac{108+27}{1.8}=75$ kN ↑. <span class="ms">2</span></li>
+<li>$\sum F_y$: $y_A=20-75=-55$ kN, so <b>55 kN ↓</b>. <span class="ms">2</span></li></ol></details></div>
+
+<div class="ex" id="e19-q2b"><div class="exq">(ii) Find the forces in AB, AC, EG, DF, GH and FH (T or C). <b>[14]</b></div>
+<details><summary>Step-by-step solution (joints H → F → G, then A)</summary><ol class="sol">
+<li>Geometry: FH and DF both run 1.8 m across and 0.75 m up, so $L=1.95$ m with cos = 0.923 and sin = 0.385. DG runs (1.8, 1.5): $L=2.343$ m, cos = 0.768, sin = 0.640. AC runs (1.8, 2.25): $L=2.881$ m, cos = 0.625, sin = 0.781. <span class="ms">2</span></li>
+<li><b>Joint H</b> (members GH ←, FH toward F ↙, load 15 ↓): $\sum F_y$: $-0.385\,FH-15=0$ ⇒ <b>FH = −39 kN (C)</b>. $\sum F_x$: $-GH-0.923\,FH=0$ ⇒ <b>GH = +36 kN (T)</b>. <span class="ms">3</span></li>
+<li><b>Joint F</b> (FH, GF ↑, DF ↙, load 5 ↓): the compressed FH pushes on F with $(-36,\,-15)$ kN. $\sum F_x$: $-36-0.923\,DF=0$ ⇒ <b>DF = −39 kN (C)</b>. $\sum F_y$: $-15+GF+15-5=0$ ⇒ GF = +5 kN (T). <span class="ms">3</span></li>
+<li><b>Joint G</b> (GH +36 →, GF pulls ↓ 5, EG ←, GD ↙): $\sum F_y$: $-5-0.640\,GD=0$ ⇒ GD = −7.81 kN (C). $\sum F_x$: $36-EG-0.768(-7.81)=0$ ⇒ <b>EG = +42 kN (T)</b>. <span class="ms">3</span></li>
+<li><b>Joint A</b> ($y_A=-55$, $x_A=0$; AB →, AC ↗): $\sum F_y$: $-55+0.781\,AC=0$ ⇒ <b>AC = +70.43 kN (T)</b>. $\sum F_x$: $AB+0.625(70.43)=0$ ⇒ <b>AB = −44 kN (C)</b>. <span class="ms">2</span></li>
+<li>Section check: cut EG, DG and DF, then take moments about D(3.6, 0.75) for the right part. Only EG has a lever arm (1.5 m) besides the loads: $-1.5\,EG+15(3.6)+5(1.8)=0$ ⇒ EG = 42 ✓ <span class="ms">1</span></li></ol></details>
+<div class="tbl"><table>
+<tr><th>AB</th><th>AC</th><th>EG</th><th>DF</th><th>GH</th><th>FH</th><th>GD</th><th>GF</th></tr>
+<tr><td>−44 C</td><td>+70.43 T</td><td>+42 T</td><td>−39 C</td><td>+36 T</td><td>−39 C</td><td>−7.81 C</td><td>+5 T</td></tr>
+</table></div></div>
+
+<div class="ex" id="e19-q2c"><div class="exq">(iii) Calculate the strain in GD (contracting or extending?). <b>[5]</b></div>
+<details><summary>Step-by-step solution</summary><ol class="sol">
+<li>$\sigma_{GD}=\frac{N}{A}=\frac{-7810}{250}=-31.24$ MPa. <span class="ms">2</span></li>
+<li>$\varepsilon_{GD}=\frac{\sigma}{E}=\frac{-31.24}{210\,000}=\mathbf{-1.49\times10^{-4}}$. The strain is negative, so the bar is <b>contracting</b> (compression). <span class="ms">2</span></li>
+<li>Extra: $\delta=\varepsilon L=-1.488\times10^{-4}(2343)=-0.349$ mm (shortening). <span class="ms">1</span></li></ol></details></div>
+</section>
+
+<section id="e19-q3">
+<h2>Question 3: Mohr's circle with von Mises; eccentric axial load [13 + 12 marks]</h2>
+<div class="ex" id="e19-q3a"><div class="exq">(a)(i) σ<sub>x</sub> = −300 MPa, σ<sub>y</sub> = +180 MPa, τ<sub>xy</sub> = +75 MPa (Figure 3a). Find σ₁, σ₂ and the principal orientation, and sketch the rotated element. <b>[10]</b></div>
+<figure class="dg">
+<svg viewBox="0 0 440 300" role="img" aria-label="Mohr circle centre -60 radius 251.45; X(-300,75) below axis left; Y(180,-75) above right; sigma1 191.45, sigma2 -311.45">
+<rect width="440" height="300" class="bgp"/>
+<path d="M20 150 H430" class="d-ax"/><path d="M270 14 V290" class="d-ax"/>
+<text x="420" y="142" class="d-ts">σ</text><text x="276" y="286" class="d-ts">τ (+ down)</text>
+<circle cx="240" cy="150" r="125.7" fill="none" class="d-d"/>
+<path d="M120 187.5 L360 112.5" class="d-m"/>
+<circle cx="120" cy="187.5" r="4" class="j"/><text x="40" y="210" class="d-tp">X (−300, 75)</text>
+<circle cx="360" cy="112.5" r="4" class="j"/><text x="300" y="100" class="d-tp">Y (180, −75)</text>
+<circle cx="365.7" cy="150" r="4" class="j"/><text x="356" y="172" class="d-tg">σ₁ = 191.45</text>
+<circle cx="114.3" cy="150" r="4" class="j"/><text x="30" y="140" class="d-tg">σ₂ = −311.45</text>
+<circle cx="240" cy="150" r="3" class="j"/><text x="200" y="140" class="d-ts">C(−60, 0)</text>
+<text x="180" y="28" class="d-tb">R = 251.45</text>
+</svg>
+<figcaption>Mohr's circle (0.5 px/MPa). X lies just below the axis, close to σ₂, so a small turn of 2θ = 17.35° takes it to σ₂.</figcaption>
+</figure>
+<details><summary>Step-by-step solution</summary><ol class="sol">
+<li>$C=\frac{-300+180}{2}=-60$ MPa; $R=\sqrt{(-240)^2+75^2}=\sqrt{57\,600+5625}=251.45$ MPa. <span class="ms">3</span></li>
+<li>$\sigma_1=-60+251.45=\mathbf{191.45}$ MPa and $\sigma_2=-60-251.45=\mathbf{-311.45}$ MPa. <span class="ms">2</span></li>
+<li>$\tan2\theta_p=\frac{2(75)}{-300-180}=-0.3125$ ⇒ $2\theta_p=-17.35°$, so $\theta_p=-8.68°$. <span class="ms">2</span></li>
+<li>Test: $\sigma(-8.68°)=-60+(-240)\cos(-17.35°)+75\sin(-17.35°)=-60-229.1-22.4=-311.45$ ⇒ this angle gives σ₂. <span class="ms">1</span></li>
+<li><b>θ<sub>p2</sub> = 8.68° clockwise</b> gives σ₂ = −311.45 MPa. <b>θ<sub>p1</sub> = 81.32° anticlockwise</b> gives σ₁ = 191.45 MPa (90° apart). Sketch below. <span class="ms">2</span></li></ol></details>
+<figure class="dg">
+<svg viewBox="0 0 300 200" role="img" aria-label="Element rotated 8.68 degrees clockwise: compression 311.45 on x prime faces, tension 191.45 on y prime faces">
+<rect width="300" height="200" class="bgp"/>
+<path d="M150 100 H270" class="d-ax dash"/>
+<g transform="translate(150 100) rotate(8.68)">
+<rect x="-30" y="-30" width="60" height="60" class="fill-gr" stroke="currentColor"/>
+<path d="M72 0 H34" class="d-d" marker-end="url(#ab)"/><path d="M-72 0 H-34" class="d-d" marker-end="url(#ab)"/>
+<path d="M0 -32 V-70" class="d-f" marker-end="url(#ar)"/><path d="M0 32 V70" class="d-f" marker-end="url(#ar)"/>
+</g>
+<text x="190" y="140" class="d-tb">σ₂ = −311.45</text><text x="160" y="22" class="d-tr">σ₁ = 191.45</text><text x="226" y="96" class="d-ts">8.68° ↻</text>
+</svg>
+<figcaption>Principal element: x′ is turned 8.68° clockwise. Compression σ₂ acts on the x′ faces (inward) and tension σ₁ on the y′ faces (outward).</figcaption>
+</figure></div>
+
+<div class="ex" id="e19-q3b"><div class="exq">(a)(ii) Use von Mises to check whether the beam yields (σ<sub>Y</sub> = 375 MPa). <b>[3]</b></div>
+<details><summary>Step-by-step solution</summary><ol class="sol">
+<li>$\sigma_v=\sqrt{\sigma_1^2-\sigma_1\sigma_2+\sigma_2^2}=\sqrt{191.45^2+191.45(311.45)+311.45^2}$ <span class="ms">1</span></li>
+<li>$=\sqrt{36\,653+59\,627+97\,001}=\sqrt{193\,281}=439.6$ MPa. <span class="ms">1</span></li>
+<li>439.6 &gt; 375 MPa, so <b>the beam yields (fails)</b>. <span class="ms">1</span></li></ol></details>
+<p class="warn">Watch the sign: $-\sigma_1\sigma_2=-(191.45)(-311.45)=+59\,627$. Stresses of opposite sign <i>increase</i> σ<sub>v</sub>. Here the principal stresses alone (311 MPa) are below 375, but the combined state still yields.</p></div>
+
+<div class="ex" id="e19-q3c"><div class="exq">(b) Rectangular section b = 0.15 m, h = 0.30 m. Compressive P = 100 kN applied 100 mm from the centroid. (i) Find I. (ii) Find M<sub>e</sub>. (iii) Find σ<sub>max</sub>, σ<sub>min</sub> and sketch σ(y). <b>[3 + 3 + 6]</b></div>
+<details><summary>Step-by-step solution</summary><ol class="sol">
+<li>(i) $I=\frac{bh^3}{12}=\frac{150(300)^3}{12}=\mathbf{3.375\times10^8}$ mm⁴. <span class="ms">3</span></li>
+<li>(ii) Moving P to the centroid adds a couple $M_e=Pe=100(0.1)=\mathbf{10}$ <b>kN·m</b>. <span class="ms">3</span></li>
+<li>(iii) $A=150(300)=45\,000$ mm², so $\sigma_P=-100\,000/45\,000=-2.222$ MPa (uniform). <span class="ms">2</span></li>
+<li>Bending: $\frac{M_e\,y}{I}=\frac{10\times10^6(150)}{3.375\times10^8}=4.444$ MPa at the extreme fibres. P sits on the top side, so the top is extra-compressed. <span class="ms">2</span></li>
+<li>$\sigma_{top}=-2.222-4.444=\mathbf{-6.67}$ MPa (σ<sub>min</sub>, compression) and $\sigma_{bottom}=-2.222+4.444=\mathbf{+2.22}$ MPa (σ<sub>max</sub>, tension). σ = 0 at y = 75 mm below the centroid. <span class="ms">2</span></li></ol></details>
+<figure class="dg">
+<svg viewBox="0 0 340 270" role="img" aria-label="Linear stress distribution: minus 6.67 at top, plus 2.22 at bottom, zero 75 mm below centroid">
+<rect width="340" height="270" class="bgp"/>
+<path d="M200 30 V250" class="d-ax"/><path d="M60 140 H300" class="d-ax dash"/>
+<path d="M200 40 L100 40 L200 190 Z" class="area-p fill-b"/><path d="M200 190 L233.3 240 L200 240 Z" class="area-p fill-r"/>
+<path d="M100 40 L233.3 240" class="d-m"/>
+<text x="50" y="34" class="d-tb">−6.67 (top)</text><text x="238" y="250" class="d-tr">+2.22</text>
+<text x="246" y="136" class="d-ts">centroid</text><text x="208" y="194" class="d-ts">σ = 0 (75 mm below)</text>
+<text x="210" y="24" class="d-ts">y</text>
+</svg>
+<figcaption>Combined normal stress across the depth: the uniform −2.22 MPa from P plus ±4.44 MPa from M<sub>e</sub>. Since e = 100 mm &gt; h/6 = 50 mm (outside the middle third), part of the section goes into tension.</figcaption>
+</figure>
+<p class="warn">If your figure shows P <i>below</i> the centroid, swap top and bottom; the numbers stay the same. Always state which face is which.</p></div>
+</section>
+
+<section id="e19-q4">
+<h2>Question 4: elastic line of a cantilever [25 marks]</h2>
+<figure class="dg">
+<svg viewBox="0 0 420 180" role="img" aria-label="Cantilever fixed at A, C at 2 m, B at 4 m with 20 kN upward point load; hollow box section 200 by 300 with 100 by 200 void">
+<rect width="420" height="180" class="bgp"/>
+<path d="M40 100 H240" class="mem"/><use href="#fixL" x="40" y="100"/>
+<path d="M240 160 V106" class="d-f" marker-end="url(#ar)"/><text x="248" y="150" class="d-tr">20 kN ↑</text>
+<circle cx="140" cy="100" r="4" class="j"/>
+<text x="26" y="80" class="d-t">A</text><text x="134" y="90" class="d-t">C</text><text x="240" y="90" class="d-t">B</text>
+<path d="M40 130 H240" class="d-ax"/><text x="80" y="146" class="d-ts">2 m</text><text x="180" y="146" class="d-ts">2 m</text>
+<rect x="310" y="40" width="60" height="90" class="fill-gr" stroke="currentColor"/><rect x="325" y="70" width="30" height="60" class="bgp" stroke="currentColor"/>
+<text x="300" y="30" class="d-ts">200 × 300 mm</text><text x="296" y="150" class="d-ts">void 100 × 200</text>
+</svg>
+<figcaption>Figure 4a, redrawn (50 px/m). On the paper's figure the load at B points <b>up</b>. E = 150 GPa. The section sketch is schematic: the void sits centrally, giving a symmetric hollow box.</figcaption>
+</figure>
+<div class="ex" id="e19-q4a"><div class="exq">(i) Determine the second moment of area. <b>[6]</b></div>
+<details><summary>Step-by-step solution</summary><ol class="sol">
+<li>The void is symmetric about the centroid, so subtract the void's I from the outer rectangle (same axis, no parallel-axis term). <span class="ms">2</span></li>
+<li>$I=\frac{200(300)^3}{12}-\frac{100(200)^3}{12}=4.5\times10^8-0.667\times10^8$ <span class="ms">2</span></li>
+<li>$I=\mathbf{3.833\times10^8}$ mm⁴ $=3.833\times10^{-4}$ m⁴. Then $EI=150\times10^6\,(3.833\times10^{-4})=57\,500$ kN·m². <span class="ms">2</span></li></ol></details></div>
+
+<div class="ex" id="e19-q4b"><div class="exq">(ii) State the boundary conditions and find the elastic line v(x), with C₁ and C₂. <b>[14]</b></div>
+<details><summary>Step-by-step solution</summary><ol class="sol">
+<li>Moment (x from A): take the right part. The upward 20 kN at distance (4 − x) bends the beam concave-up, which is sagging: $M(x)=+20(4-x)=80-20x$ kN·m. Check: M(4) = 0 at the free end ✓. <span class="ms">3</span></li>
+<li>Use $EI\,v''=M(x)$ with v positive upward (along y): $EI\,v''=80-20x$. <span class="ms">1</span></li>
+<li>Integrate once: $EI\,v'=80x-10x^2+C_1$. <span class="ms">2</span></li>
+<li>Integrate again: $EI\,v=40x^2-\frac{10}{3}x^3+C_1x+C_2$. <span class="ms">2</span></li>
+<li>BCs at the fixed end A: no slope, $v'(0)=0$ ⇒ <b>C₁ = 0</b>; no deflection, $v(0)=0$ ⇒ <b>C₂ = 0</b>. <span class="ms">4</span></li>
+<li>Elastic line: $\boxed{v(x)=\dfrac{1}{EI}\left(40x^2-\dfrac{10}{3}x^3\right)}$ with x in m, v in m and EI = 57 500 kN·m². Tip check: $v(4)=\frac{PL^3}{3EI}=\frac{20(64)}{3(57\,500)}=7.42$ mm ✓ (Data Book 7.2). <span class="ms">2</span></li></ol></details></div>
+
+<div class="ex" id="e19-q4c"><div class="exq">(iii) Calculate the vertical deflection of C (x = 2 m). <b>[5]</b></div>
+<details><summary>Step-by-step solution</summary><ol class="sol">
+<li>$EI\,v(2)=40(4)-\frac{10}{3}(8)=160-26.67=133.33$ kN·m³. <span class="ms">2</span></li>
+<li>$v_C=\frac{133.33}{57\,500}=2.32\times10^{-3}$ m = <b>2.32 mm upward</b>. <span class="ms">3</span></li></ol></details>
+<p class="warn"><b>Check the load direction on your copy of the paper.</b> Most textbook cantilevers are loaded downward. If you read the arrow as downward, every sign flips (M = −20(4 − x) hogging, and v<sub>C</sub> = −2.32 mm, i.e. 2.32 mm down). The magnitude is the same either way, so state the direction clearly.</p></div>
+</section>

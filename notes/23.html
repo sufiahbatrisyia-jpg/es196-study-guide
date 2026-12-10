@@ -1,0 +1,137 @@
+<section id="c23-obj">
+<h2>Learning objectives</h2>
+<ul class="obj">
+<li>Show that the transformation equations describe a circle: centre $(\sigma_{avg},0)$, radius R.</li>
+<li>Construct Mohr's circle with the lecture/Data Book convention (σ positive right, <b>τ positive downward</b>).</li>
+<li>Read principal stresses, maximum shear and their orientations from the circle (element rotation θ ↔ circle rotation 2θ, same sense).</li>
+<li>Find the stresses on any rotated element using the circle's geometry, and verify with the equations.</li>
+</ul>
+</section>
+
+<section id="c23-idea">
+<h2>The big idea</h2>
+<div class="plain">
+<p><b>In plain words.</b> Every orientation of the element gives a pair (σ, τ). Plot all those pairs and they fall on a circle. Each point on the circle is one face of the element. Turning the element by θ walks you round the circle by 2θ in the same direction. So instead of plugging numbers into long formulas, you can draw a circle and read everything off it with simple trigonometry: σ₁ and σ₂ are where the circle crosses the σ-axis, and the maximum shear is the radius.</p>
+</div>
+<p class="bm"><b>BM:</b> Pusat C = (σavg, 0), jejari R. Titik rujukan A = (σx, τxy) mewakili muka x. Paksi τ positif ke <b>bawah</b>. Pusingan elemen θ = pusingan 2θ pada bulatan, arah yang sama.</p>
+</section>
+
+<section id="c23-der">
+<h2>Derivation: why it is a circle</h2>
+<p>Rearrange the transformation equations:</p>
+<p>(1) $\sigma_{x'}-\dfrac{\sigma_x+\sigma_y}{2}=\dfrac{\sigma_x-\sigma_y}{2}\cos2\theta+\tau_{xy}\sin2\theta$ &nbsp;&nbsp; (2) $\tau_{x'y'}=-\dfrac{\sigma_x-\sigma_y}{2}\sin2\theta+\tau_{xy}\cos2\theta$</p>
+<p>Square and add: on the right the cross terms $\pm(\sigma_x-\sigma_y)\tau_{xy}\sin2\theta\cos2\theta$ cancel and $\sin^22\theta+\cos^22\theta=1$, so</p>
+<div class="key" data-copy="(σx' − σavg)² + τx'y'² = R² ; σavg = (σx+σy)/2 ; R = sqrt(((σx−σy)/2)² + τxy²)">$$(\sigma_{x'}-\sigma_{avg})^2+\tau_{x'y'}^2=R^2,\qquad \sigma_{avg}=\frac{\sigma_x+\sigma_y}{2},\qquad R=\sqrt{\left(\frac{\sigma_x-\sigma_y}{2}\right)^2+\tau_{xy}^2}$$</div>
+<p>Compare $(x-a)^2+(y-b)^2=r^2$: a circle with centre $(\sigma_{avg},0)$ (always on the σ-axis) and radius R. Named after Otto Mohr, German engineer.</p>
+<div class="db"><b>Data Book:</b> §5.11 "Mohr's circle (2D system)", p.87: points P(σx, τxy) and Q(σy, −τxy); <b>τ axis plotted positive downwards</b>, so a physical rotation θ corresponds to 2θ in the same sense; $\sigma_{av}$, $R=\tau_{max,in-plane}$, $\sigma_{1,2}=\sigma_{av}\pm R$, principal shear magnitudes and $\tau_{max,abs}=(\sigma_1-\sigma_3)/2$.</div>
+</section>
+
+<section id="c23-con">
+<h2>Construction</h2>
+<ol class="steps">
+<li><b>Axes:</b> σ positive to the right; τ positive <b>downward</b>.</li>
+<li><b>Centre</b> $C=(\sigma_{avg},0)$.</li>
+<li><b>Reference point</b> $A=(\sigma_x,\tau_{xy})$: the stresses on the x face (θ = 0). (Opposite end of the diameter: $G=(\sigma_y,-\tau_{xy})$, the y face.)</li>
+<li><b>Radius</b> R = CA (Pythagoras).</li>
+<li><b>Principal stresses</b> where the circle cuts the σ-axis: $B=(\sigma_1,0)$ with $\sigma_1=\sigma_{avg}+R$; $D=(\sigma_2,0)$ with $\sigma_2=\sigma_{avg}-R$. The angle from CA to CB (or CD) is $2\theta_p$; the element rotates $\theta_p$ in the <b>same sense</b>.</li>
+<li><b>Max shear</b> at the top and bottom of the circle: $\tau=\pm R$, $\sigma=\sigma_{avg}$; reached by rotating 90° on the circle from B/D (45° on the element).</li>
+<li><b>Arbitrary plane:</b> rotate CA by 2θ (same sense as θ) to point P; its coordinates are $(\sigma_{x'},\tau_{x'y'})$. The point opposite P gives $(\sigma_{y'},-\tau_{x'y'})$.</li>
+</ol>
+<p class="tip">Work with angles inside the circle: find the angle φ of CA from the σ-axis ($\tan\varphi=|\tau_{xy}|/|\sigma_x-\sigma_{avg}|$), add or subtract 2θ to get the angle α of CP, then $\sigma_{x'}=\sigma_{avg}\pm R\cos\alpha$, $|\tau_{x'y'}|=R\sin\alpha$. Signs from where P sits (left/right of C; below the axis = positive τ).</p>
+</section>
+
+<section id="c23-ex">
+<h2>Worked examples</h2>
+<figure class="dg">
+<svg viewBox="0 0 560 260" role="img" aria-label="Mohr's circle for sigma x minus 8, sigma y 12, tau xy minus 6">
+<rect width="560" height="260" class="bgp"/>
+<path d="M120 120 H470" class="d-ax" marker-end="url(#ak)"/><text x="474" y="124" class="d-ts">σ</text>
+<path d="M260 10 V250" class="d-ax" marker-end="url(#ak)"/><text x="266" y="250" class="d-ts">τ (+ down)</text>
+<circle cx="280" cy="120" r="116.6" class="d-d" fill="none"/>
+<path d="M180 60 L380 180" class="mem2"/><path d="M178 176.6 L382 63.4" class="d-f"/>
+<path d="M180 60 A116.6 116.6 0 0 0 178 176.6" class="d-m" marker-end="url(#ap)" fill="none"/>
+<circle cx="280" cy="120" r="3" class="j"/><text x="266" y="146" class="d-t">C</text>
+<circle cx="180" cy="60" r="4" class="j"/><text x="128" y="52" class="d-tb">A(−8, −6)</text>
+<circle cx="380" cy="180" r="4" class="j"/><text x="388" y="196" class="d-ts">G(12, 6)</text>
+<circle cx="178" cy="176.6" r="4" class="j"/><text x="100" y="200" class="d-tr">P(−8.20, 5.66)</text>
+<circle cx="382" cy="63.4" r="4" class="j"/><text x="390" y="56" class="d-tr">Q(12.20, −5.66)</text>
+<text x="84" y="116" class="d-tg">σ₂ = −9.66</text><text x="400" y="116" class="d-tg">σ₁ = 13.66</text>
+<text x="134" y="156" class="d-tp">60°</text>
+<text x="300" y="20" class="d-ts">C(2, 0), R = 11.66 MPa</text>
+</svg>
+<figcaption>Fig 23.1 Mohr's circle for Example 23.1 (scale 1 MPa = 10 px). Element 30° anticlockwise ⇒ CA rotates 60° anticlockwise to CP.</figcaption>
+</figure>
+<div class="ex" id="c23-e1"><h4>Example 23.1 (lecture W8-30)</h4>
+<div class="exq">$\sigma_x=-8$ MPa, $\sigma_y=12$ MPa, $\tau_{xy}=-6$ MPa. Using Mohr's circle, find the state of stress on an element oriented 30° anticlockwise from the position shown.</div>
+<details><summary>Step-by-step solution</summary><ol class="sol">
+<li>Centre: $\sigma_{avg}=(-8+12)/2=2$ ⇒ C(2, 0).</li>
+<li>Reference: A(−8, −6), above the axis because τ is negative and the τ-axis points down.</li>
+<li>Radius: $R=\sqrt{(-8-2)^2+(-6)^2}=\sqrt{136}=11.66$ MPa.</li>
+<li>Angle of CA above the negative σ direction: $\varphi=\tan^{-1}(6/10)=30.96°$.</li>
+<li>30° anticlockwise on the element ⇒ 60° anticlockwise on the circle from CA. P ends $60-30.96=29.04°$ <b>below</b> the σ-axis, on the left of C.</li>
+<li>$\sigma_{x'}=2-11.66\cos29.04°=2-10.20=-8.20$ MPa; $\tau_{x'y'}=+11.66\sin29.04°=+5.66$ MPa (below the axis ⇒ positive).</li>
+<li>Point Q opposite (the y′ face, 30° + 90°): $\sigma_{y'}=2+10.20=12.20$ MPa, $\tau=-5.66$ MPa.</li>
+<li>Check with equations: $\sigma_{x'}=2+(-10)\cos60°+(-6)\sin60°=-8.20$ ✓; $\tau_{x'y'}=10\sin60°-6\cos60°=5.66$ ✓.</li>
+<li>Also: $\sigma_1=13.66$, $\sigma_2=-9.66$ MPa; σ₂ is reached by rotating CA 30.96° anticlockwise ⇒ $\theta_{p2}=15.5°$ anticlockwise; $\tau_{max}=11.66$ MPa.</li></ol></details></div>
+
+<figure class="dg">
+<svg viewBox="0 0 560 260" role="img" aria-label="Mohr's circle for sigma x minus 80, sigma y 50, tau xy minus 25">
+<rect width="560" height="260" class="bgp"/>
+<path d="M140 140 H460" class="d-ax" marker-end="url(#ak)"/><text x="464" y="144" class="d-ts">σ</text>
+<path d="M300 20 V255" class="d-ax" marker-end="url(#ak)"/><text x="306" y="252" class="d-ts">τ (+ down)</text>
+<circle cx="277.5" cy="140" r="104.5" class="d-d" fill="none"/>
+<path d="M180 102.5 L375 177.5" class="mem2"/><path d="M261.2 36.8 L293.8 243.2" class="d-f"/>
+<path d="M180 102.5 A104.5 104.5 0 0 1 261.2 36.8" class="d-m" marker-end="url(#ap)" fill="none"/>
+<circle cx="277.5" cy="140" r="3" class="j"/><text x="258" y="162" class="d-t">C</text><text x="330" y="30" class="d-ts">C(−15, 0), R = 69.6 MPa</text>
+<circle cx="180" cy="102.5" r="4" class="j"/><text x="96" y="96" class="d-tb">A(−80, −25)</text>
+<circle cx="375" cy="177.5" r="4" class="j"/><text x="384" y="194" class="d-ts">G(50, 25)</text>
+<circle cx="261.2" cy="36.8" r="4" class="j"/><text x="150" y="30" class="d-tr">P(−25.9, −68.8)</text>
+<text x="84" y="134" class="d-tg">σ₂ = −84.6</text><text x="388" y="134" class="d-tg">σ₁ = 54.6</text>
+<text x="200" y="70" class="d-tp">60° cw</text>
+</svg>
+<figcaption>Fig 23.2 Mohr's circle for Example 23.2 (scale 1 MPa = 1.5 px). Element 30° clockwise ⇒ CA rotates 60° clockwise to CP.</figcaption>
+</figure>
+<div class="ex" id="c23-e2"><h4>Example 23.2 (Examples Class 31 / Stress-Strain sheet Q3)</h4>
+<div class="exq">$\sigma_x=-80$, $\sigma_y=50$, $\tau_{xy}=-25$ MPa. Using Mohr's circle: (a) stresses on an element oriented 30° clockwise; (b) principal stresses and angles; (c) validate with the transformation equations.</div>
+<details><summary>Step-by-step solution</summary><ol class="sol">
+<li>C(−15, 0); A(−80, −25) above the axis; $R=\sqrt{65^2+25^2}=69.64$ MPa.</li>
+<li>Angle of CA above the negative σ direction: $\varphi=\tan^{-1}(25/65)=21.04°$.</li>
+<li>(a) 30° clockwise ⇒ 60° clockwise on the circle: CA goes up and over, ending $21.04+60=81.04°$ above the negative σ direction.</li>
+<li>$\sigma_{x'}=-15-69.64\cos81.04°=-15-10.84=-25.8$ MPa; $\tau_{x'y'}=-69.64\sin81.04°=-68.8$ MPa (above the axis ⇒ negative). Opposite point: $\sigma_{y'}=-15+10.84=-4.2$ MPa.</li>
+<li>(b) $\sigma_1=-15+69.64=54.6$ MPa, $\sigma_2=-15-69.64=-84.6$ MPa.</li>
+<li>From A to D(σ₂): rotate 21.04° anticlockwise ⇒ $\theta_{p2}=10.5°$ anticlockwise. From A to B(σ₁): $180-21.04=158.96°$ clockwise ⇒ $\theta_{p1}=79.5°$ clockwise (= 100.5° anticlockwise).</li>
+<li>(c) Equations (Ch.21–22) give −25.9, −4.15, −68.8 MPa and 54.6, −84.6 MPa at 10.5°/100.5° ✓.</li></ol></details></div>
+</section>
+
+<section id="c23-why">
+<h2>Why 45° cracks?</h2>
+<p>For pure shear (torsion of a shaft, the web of a beam near a support) Mohr's circle is centred at the origin with radius τ. σ₁ = +τ and σ₂ = −τ occur at ±45°. Brittle materials (concrete, cast iron) are weak in tension and crack perpendicular to σ₁, i.e. at 45° to the axis: the diagonal shear cracks in concrete beams and the helical fracture of a twisted piece of chalk. Ductile metals are weak in shear and fail on the plane of τmax instead (Ch.24).</p>
+</section>
+
+<section id="c23-mist">
+<h2>Common mistakes</h2>
+<ul class="mist">
+<li>Plotting τ positive upward but still using "same sense" rotation: with τ up, the rotation reverses. Stick to τ positive down (lecture and Data Book).</li>
+<li>Rotating θ instead of 2θ on the circle (or 2θ on the element).</li>
+<li>Reading the sign of τ for P from the wrong side of the axis.</li>
+<li>Using the centre at the origin: C is at σavg.</li>
+</ul>
+</section>
+
+<section id="c23-sum">
+<h2>Summary</h2>
+<div class="key" data-copy="Mohr: C = (σavg, 0); A = (σx, τxy); R = CA; τ + downward; θ on element = 2θ on circle, same sense; σ1,2 = σavg ± R; τmax = R">$$C=(\sigma_{avg},0),\ A=(\sigma_x,\tau_{xy}),\ R=CA,\ \ \theta_{element}\leftrightarrow2\theta_{circle},\ \ \sigma_{1,2}=\sigma_{avg}\pm R,\ \ \tau_{max}=R$$</div>
+<p>Readings: Krenk & Høgsberg §8.4 (including Mohr's circle, mandatory); Hibbeler §14.4.</p>
+</section>
+
+<section id="c23-pq">
+<h2>Practice questions</h2>
+<div class="pq" id="c23-p1"><span class="lv l1">L1</span> $\sigma_x=40$, $\sigma_y=-20$, $\tau_{xy}=40$ MPa. C, A, R, σ₁, σ₂.
+<details><summary>Answer</summary>C(10, 0); A(40, 40) below the axis; R = √(30² + 40²) = 50; σ₁ = 60, σ₂ = −40 MPa.</details></div>
+<div class="pq" id="c23-p2"><span class="lv l2">L2</span> Same state: θp for σ₁ from the circle.
+<details><summary>Answer</summary>A is 53.13° below the positive σ direction ($\tan^{-1}(40/30)$). To reach B(σ₁) rotate CA 53.13° anticlockwise (upwards on screen) ⇒ $\theta_{p1}=26.6°$ anticlockwise. Check: $\sigma_{x'}=10+30\cos53.1°+40\sin53.1°=10+18+32=60$ ✓.</details></div>
+<div class="pq" id="c23-p3"><span class="lv l3">L3</span> Same state: stresses on an element rotated 45° clockwise.
+<details><summary>Answer</summary>90° clockwise on the circle from CA. CA at 53.13° below +σ; clockwise on screen moves it further down and left: new angle 143.13° from +σ, below the axis. $\sigma_{x'}=10+50\cos143.13°=-30$; $\tau=+50\sin143.13°=+30$ MPa. Check: $10+30\cos(-90°)+40\sin(-90°)=-30$ ✓, $\tau=-30\sin(-90°)+40\cos(-90°)=30$ ✓.</details></div>
+<div class="pq" id="c23-p4"><span class="lv l4">L4</span> Pure shear τxy = −50 MPa. Draw the circle and give σ₁, σ₂ and their angles.
+<details><summary>Answer</summary>C(0, 0), A(0, −50) at the top, R = 50. σ₁ = 50, σ₂ = −50. Going from A (top) to B (right end) is a 90° <b>clockwise</b> turn on the circle, so $\theta_{p1}=-45°$ (clockwise), $\theta_{p2}=+45°$. Check: $\sigma_{x'}(-45°)=-50\sin(-90°)=+50$ ✓.</details></div>
+</section>

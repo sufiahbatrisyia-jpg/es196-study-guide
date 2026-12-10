@@ -1,0 +1,71 @@
+<section id="t3-info">
+<h2>About this tutorial</h2>
+<p>Week 3: reactions, equations for N(x), V(x), M(x), and N/V/M diagrams for beams (Chapters <a href="#c08">8</a>–<a href="#c10">10</a>). Each exercise has three parts: (1) reactions, (2) equations, (3) diagrams. Conventions: tension +; V + when it acts down on the right-hand face of the left part; M + sagging; anticlockwise moments + in equilibrium equations.</p>
+<div class="db"><b>Data Book:</b> §7.2 Beam tables pp.121–123 (check reactions and maximum moments for standard cases, e.g. $qL^2/8$).</div>
+<div class="tip">Mark scheme pattern used for every exercise: reactions 3–4 marks; equations for each segment 1–2 marks each; diagrams with correct values, shape and signs 3 marks.</div>
+</section>
+
+<section id="t3-e1">
+<h2>Exercise 1: beam with overhang [10 marks]</h2>
+<figure class="dg">
+<svg viewBox="0 0 560 300" role="img" aria-label="Beam A pin, 30 kN at C, B roller, 10 kN at D; SFD and BMD">
+<rect width="560" height="300" class="bgp"/>
+<path d="M60 60 H480" class="mem"/><use href="#pin" x="60" y="60"/><use href="#roller" x="340" y="60"/>
+<path d="M200 20 V56" class="d-f" marker-end="url(#ar)"/><text x="206" y="26" class="d-tr">30 kN</text>
+<path d="M480 20 V56" class="d-f" marker-end="url(#ar)"/><text x="486" y="26" class="d-tr">10 kN</text>
+<text x="50" y="98" class="d-t">A</text><text x="194" y="80" class="d-t">C</text><text x="350" y="98" class="d-t">B</text><text x="486" y="80" class="d-t">D</text>
+<text x="120" y="98" class="d-ts">4 m</text><text x="260" y="98" class="d-ts">4 m</text><text x="400" y="98" class="d-ts">4 m</text>
+<path d="M60 160 H480" class="d-ax"/><path d="M60 160 V140 H200 V200 H340 V140 H480 V160" class="area-p"/>
+<text x="100" y="134" class="d-tg">+10</text><text x="250" y="216" class="d-tg">−20</text><text x="400" y="134" class="d-tg">+10</text><text x="496" y="164" class="d-ts">V (kN)</text>
+<path d="M60 250 H480" class="d-ax"/><path d="M60 250 L200 290 L270 250 L340 210 L480 250 Z" class="area-p"/>
+<text x="196" y="298" class="d-tp">+40</text><text x="330" y="204" class="d-tp">−40</text><text x="254" y="244" class="d-ts">0 at 6 m</text><text x="496" y="254" class="d-ts">M (kN·m)</text>
+</svg>
+<figcaption>Week 3 Tutorial Fig 1 with SFD and BMD (positive M plotted on the tension side, below).</figcaption>
+</figure>
+<div class="ex" id="t3-q1"><div class="exq">Pin A (x = 0), 30 kN ↓ at C (4 m), roller B (8 m), 10 kN ↓ at D (12 m, free end). (Ans. y<sub>A</sub> = 10 kN, y<sub>B</sub> = 30 kN, both ↑)</div>
+<details><summary>Step-by-step solution</summary><ol class="sol">
+<li>$x_A=0$. $\sum M_A$: $8y_B-30(4)-10(12)=0$ ⇒ $y_B=30$ kN; $y_A=40-30=10$ kN. <span class="ms">3</span></li>
+<li>N = 0 everywhere (no horizontal loads). <span class="ms">1</span></li>
+<li>AC (0 ≤ x ≤ 4): $V=10$, $M=10x$. <span class="ms">1</span></li>
+<li>CB (4 ≤ x ≤ 8): $V=10-30=-20$, $M=10x-30(x-4)=120-20x$. <span class="ms">2</span></li>
+<li>BD (8 ≤ x ≤ 12): $V=-20+30=+10$, $M=-10(12-x)$ (from the right). <span class="ms">1</span></li>
+<li>Diagrams: $M_C=+40$, $M_B=-40$ kN·m, $M_D=0$; contraflexure at x = 6 m. <span class="ms">2</span></li></ol></details></div>
+</section>
+
+<section id="t3-e2">
+<h2>Exercise 2: cantilever with inclined loads [12 marks]</h2>
+<div class="ex" id="t3-q2"><div class="exq">Cantilever fixed at A. At B (3 m): 15 kN at 45°, components 10.61 kN ← and 10.61 kN ↓. At C (6 m): 20 kN at 60°, components 10 kN → and 17.32 kN ↓. Free end D at 8 m. (Ans. x<sub>A</sub> = 0.61 kN →, y<sub>A</sub> = 27.93 kN ↑, m<sub>A</sub> = 135.74 kN·m anticlockwise)</div>
+<details><summary>Step-by-step solution</summary><ol class="sol">
+<li>$\sum F_x$: $x_A-10.61+10=0$ ⇒ $x_A=0.61$ kN →. <span class="ms">1</span></li>
+<li>$\sum F_y$: $y_A=10.61+17.32=27.93$ kN ↑. <span class="ms">1</span></li>
+<li>$\sum M_A$: $m_A-10.61(3)-17.32(6)=0$ ⇒ $m_A=135.74$ kN·m (anticlockwise). <span class="ms">2</span></li>
+<li>AB (0 ≤ x ≤ 3): $N=-0.61$ kN (C); $V=27.93$ kN; $M=27.93x-135.74$ ⇒ $M_A=-135.74$, $M_B=-51.95$ kN·m. <span class="ms">3</span></li>
+<li>BC (3 ≤ x ≤ 6): $N=-0.61+10.61=+10.0$ kN (T); $V=27.93-10.61=17.32$ kN; $M=-51.95+17.32(x-3)$ ⇒ $M_C=0$. <span class="ms">3</span></li>
+<li>CD: N = V = M = 0 (nothing beyond C). Diagrams: N steps −0.61 → +10 → 0; V steps 27.93 → 17.32 → 0; M linear −135.74 → −51.95 → 0 (hogging throughout). <span class="ms">2</span></li></ol></details></div>
+</section>
+
+<section id="t3-e3">
+<h2>Exercise 3: cantilever with an upward force and a partial UDL [12 marks]</h2>
+<div class="ex" id="t3-q3"><div class="exq">Cantilever fixed at A. 25 kN ↑ at B (2 m); 8 kN/m ↓ from C (3 m) to D (5 m); free end E at 6 m. (Ans. y<sub>A</sub> = 9 kN ↓, m<sub>A</sub> = 14 kN·m anticlockwise)</div>
+<details><summary>Step-by-step solution</summary><ol class="sol">
+<li>$x_A=0$; $\sum F_y$: $y_A+25-16=0$ ⇒ $y_A=-9$ kN (↓). <span class="ms">1</span></li>
+<li>$\sum M_A$: $m_A+25(2)-16(4)=0$ ⇒ $m_A=14$ kN·m (anticlockwise). <span class="ms">2</span></li>
+<li>N = 0 throughout. <span class="ms">1</span></li>
+<li>AB (0 ≤ x ≤ 2): $V=-9$; $M=-14-9x$ ⇒ $M_A=-14$, $M_B=-32$ kN·m. <span class="ms">2</span></li>
+<li>BC (2 ≤ x ≤ 3): $V=-9+25=16$; $M=-32+16(x-2)$ ⇒ $M_C=-16$. <span class="ms">2</span></li>
+<li>CD (u = x − 3, 0 ≤ u ≤ 2): $V=16-8u$; $M=-16+16u-4u^2$ ⇒ $M_D=0$ (parabola, V = 0 at D). <span class="ms">2</span></li>
+<li>DE: V = M = 0. Check from the right at C: $M_C=-16(1)=-16$ ✓. <span class="ms">2</span></li></ol></details></div>
+</section>
+
+<section id="t3-e4">
+<h2>Exercise 4: overhangs, a couple and a UDL [12 marks]</h2>
+<div class="ex" id="t3-q4"><div class="exq">Free end C (x = 0), pin A (1 m), anticlockwise couple 32 kN·m at D (2 m), roller B (3 m), 20 kN/m from B to the free end E (6 m). (Ans. y<sub>A</sub> = 29 kN ↓, y<sub>B</sub> = 89 kN ↑)</div>
+<details><summary>Step-by-step solution</summary><ol class="sol">
+<li>$x_B=0$. $\sum M_B$: $-2y_A+32-60(1.5)=0$ ⇒ $y_A=-29$ kN (↓). <span class="ms">2</span></li>
+<li>$\sum F_y$: $y_B=60+29=89$ kN ↑. <span class="ms">1</span></li>
+<li>CA: V = M = 0. <span class="ms">1</span></li>
+<li>AD (1 ≤ x ≤ 2): $V=-29$; $M=-29(x-1)$ ⇒ $M_{D^-}=-29$ kN·m. <span class="ms">2</span></li>
+<li>At D the anticlockwise couple makes M jump by −32: $M_{D^+}=-61$; DB: $M=-29(x-1)-32$ ⇒ $M_B=-90$ kN·m. <span class="ms">2</span></li>
+<li>BE (u = 6 − x from E): $V=20u$ (positive, e.g. +60 just right of B), $M=-10u^2$ ⇒ $M_B=-90$ ✓, $M_E=0$. <span class="ms">2</span></li>
+<li>Diagrams: V: 0, −29, jump +89 to +60, linear to 0; M: 0, −29, jump to −61, −90 at B, parabola to 0 (all hogging). <span class="ms">2</span></li></ol></details></div>
+</section>
